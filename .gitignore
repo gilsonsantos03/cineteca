@@ -29,11 +29,12 @@ functions/lib/
 .build/
 .swiftpm/
 Packages/
-Package.resolved
+# Package.resolved is versioned on purpose: it pins dependency versions
+# so every machine and CI resolves the same Firebase/Cartography builds.
 
 # CocoaPods
 Pods/
-*.xcworkspace
+/*.xcworkspace
 !default.xcworkspace
 
 # Carthage

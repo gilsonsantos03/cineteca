@@ -15,7 +15,26 @@ App iOS de catálogo de filmes integrado ao [TMDB](https://www.themoviedb.org/).
 2. Crie `cineteca/Keys.plist` com a chave `API_KEY` (token de leitura v4 do TMDB).
 3. Abra `cineteca.xcodeproj` e rode no simulador ou dispositivo.
 
-`Keys.plist` está no `.gitignore` — não commite o token.
+`Keys.plist` está no `.gitignore` — não commite o token. Sem ele o build falha
+em `Build input file cannot be found: '.../cineteca/Keys.plist'`.
+
+### Dependências
+
+As dependências SPM (Cartography e Firebase iOS SDK) são resolvidas
+automaticamente pelo Xcode. O `Package.resolved` é versionado de propósito: ele
+fixa as versões para que toda máquina e CI compile exatamente as mesmas, em vez
+de resolver versões livres a cada clone.
+
+O primeiro build baixa cerca de 14 pacotes do Firebase e demora mais que os
+seguintes.
+
+Se a resolução de pacotes falhar com `Missing package product` ou
+`fatal: unable to read tree`, o cache local do SwiftPM está corrompido. Corrija com:
+
+```bash
+rm -rf ~/Library/Caches/org.swift.swiftpm/repositories
+rm -rf ~/Library/Developer/Xcode/DerivedData/cineteca-*
+```
 
 ## Localização
 

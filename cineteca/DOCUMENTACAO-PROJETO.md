@@ -917,6 +917,22 @@ Documentadas em `view-conventions.md`:
 3. Abrir `cineteca.xcodeproj`
 4. Build & Run em simulador iOS 17+
 
+### Dependências SPM
+
+Cartography e Firebase iOS SDK são resolvidos automaticamente pelo Xcode. O
+`Package.resolved` (`cineteca.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/`)
+é versionado de propósito: fixa as versões de cada pacote para que toda máquina
+e CI compile as mesmas builds, em vez de resolver versões livres a cada clone.
+
+Sem esse arquivo, um resolve livre escolhia versões diferentes das validadas
+(ex.: `firebase-ios-sdk` 13.3.0 em vez de 13.2.0).
+
+O primeiro build baixa cerca de 14 pacotes do Firebase e demora mais que os
+seguintes. Se a resolução falhar com `Missing package product` ou
+`fatal: unable to read tree`, o cache local do SwiftPM está corrompido:
+remova `~/Library/Caches/org.swift.swiftpm/repositories` e
+`~/Library/Developer/Xcode/DerivedData/cineteca-*`, e deixe o Xcode resolver de novo.
+
 ### Configurações de build
 
 | Setting | Valor |
@@ -934,7 +950,6 @@ Documentadas em `view-conventions.md`:
 - CI/CD (GitHub Actions, GitLab CI)
 - TestFlight / App Store config
 - Target de testes (unit/UI)
-- `Package.resolved` commitado
 
 ---
 
