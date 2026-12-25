@@ -46,6 +46,11 @@ final class MovieRecommendationViewController: UIViewController {
             authGate.requestAuthentication()
         }
     }
+
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        view.endEditing(true)
+    }
 }
 
 extension MovieRecommendationViewController: MovieRecommendationDisplayLogic {

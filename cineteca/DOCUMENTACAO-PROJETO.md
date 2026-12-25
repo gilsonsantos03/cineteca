@@ -753,6 +753,8 @@ usado para decidir qual endpoint chamar.
 8. O Presenter formata o resultado; retry e nova recomendação retornam aos
    estados apropriados
 9. Falhas do TMDB/Gemini exibem o estado de erro sem persistir resultado
+10. Um toque fora do campo de texto dispensa o teclado, e sair da cena também
+    fecha o teclado; tocar dentro do campo mantém o foco para edição
 ```
 
 ---

@@ -78,6 +78,13 @@ final class MovieRecommendationView: UIView {
         return scrollView
     }()
 
+    private lazy var dismissKeyboardTapGesture: UITapGestureRecognizer = {
+        let gesture = UITapGestureRecognizer(target: self, action: #selector(dismissKeyboard))
+        gesture.cancelsTouchesInView = false
+        gesture.delegate = self
+        return gesture
+    }()
+
     private lazy var contentStack: UIStackView = {
         let stack = UIStackView(arrangedSubviews: [
             recommendationInputView,
@@ -104,9 +111,14 @@ final class MovieRecommendationView: UIView {
     private func setup() {
         backgroundColor = .appBackground
         navigationHeader.delegate = self
+        setupDismissKeyboardGesture()
         setupSubviews()
         setupConstraints()
         setState(.input)
+    }
+
+    private func setupDismissKeyboardGesture() {
+        addGestureRecognizer(dismissKeyboardTapGesture)
     }
 
     private func setupSubviews() {
@@ -205,6 +217,28 @@ final class MovieRecommendationView: UIView {
 
     @objc private func newRecommendationTapped() {
         delegate?.didRequestNewRecommendation()
+    }
+
+    @objc private func dismissKeyboard() {
+        endEditing(true)
+    }
+}
+
+// MARK: - UIGestureRecognizerDelegate
+
+extension MovieRecommendationView: UIGestureRecognizerDelegate {
+    func gestureRecognizer(
+        _ gestureRecognizer: UIGestureRecognizer,
+        shouldReceive touch: UITouch
+    ) -> Bool {
+        var touchedView = touch.view
+        while let view = touchedView {
+            if view is UITextView {
+                return false
+            }
+            touchedView = view.superview
+        }
+        return true
     }
 }
 
