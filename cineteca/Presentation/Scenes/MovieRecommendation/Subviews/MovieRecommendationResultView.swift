@@ -3,6 +3,7 @@ import Cartography
 
 protocol MovieRecommendationResultViewDelegate: AnyObject {
     func didSelectRecommendedMovie()
+    func didRequestNewRecommendation()
 }
 
 final class MovieRecommendationResultView: UIView {
@@ -57,21 +58,34 @@ final class MovieRecommendationResultView: UIView {
     }()
 
     private lazy var detailsButton: UIButton = {
-        var configuration = UIButton.Configuration.plain()
-        configuration.title = Strings.MovieRecommendationScene.detailsButton
-        configuration.contentInsets = NSDirectionalEdgeInsets(
-            top: 10,
-            leading: 8,
-            bottom: 10,
-            trailing: 8
-        )
-        configuration.baseForegroundColor = .accentYellow
-
-        let button = UIButton(configuration: configuration)
+        let button = UIButton(type: .system)
+        button.setTitle(Strings.MovieRecommendationScene.detailsButton, for: .normal)
+        button.setTitleColor(.black, for: .normal)
+        button.titleLabel?.font = .systemFont(ofSize: 16, weight: .semibold)
+        button.backgroundColor = .accentYellow
+        button.layer.cornerRadius = 22
         button.addTarget(self, action: #selector(detailsTapped), for: .touchUpInside)
         button.accessibilityIdentifier = "movieRecommendation.detailsButton"
-        button.heightAnchor.constraint(greaterThanOrEqualToConstant: 44).isActive = true
         return button
+    }()
+
+    private lazy var newRecommendationButton: UIButton = {
+        let button = UIButton(type: .system)
+        button.setTitle(Strings.MovieRecommendationScene.newRecommendation, for: .normal)
+        button.setTitleColor(.textPrimary, for: .normal)
+        button.titleLabel?.font = .systemFont(ofSize: 16, weight: .semibold)
+        button.backgroundColor = .cardBackground
+        button.layer.cornerRadius = 22
+        button.addTarget(self, action: #selector(newRecommendationTapped), for: .touchUpInside)
+        button.accessibilityIdentifier = "movieRecommendation.newRecommendationButton"
+        return button
+    }()
+
+    private lazy var buttonsStack: UIStackView = {
+        let stack = UIStackView(arrangedSubviews: [detailsButton, newRecommendationButton])
+        stack.axis = .vertical
+        stack.spacing = 12
+        return stack
     }()
 
     // MARK: - Initialization
@@ -97,12 +111,27 @@ final class MovieRecommendationResultView: UIView {
         contentStack.addArrangedSubview(titleLabel)
         contentStack.addArrangedSubview(metadataLabel)
         contentStack.addArrangedSubview(explanationLabel)
-        contentStack.addArrangedSubview(detailsButton)
+        contentStack.addArrangedSubview(buttonsStack)
+        contentStack.setCustomSpacing(24, after: explanationLabel)
     }
 
     private func setupConstraints() {
         constrainContentStack()
         constrainPosterImageView()
+        constrainDetailsButton()
+        constrainNewRecommendationButton()
+    }
+
+    private func constrainDetailsButton() {
+        constrain(detailsButton) { button in
+            button.height == 44
+        }
+    }
+
+    private func constrainNewRecommendationButton() {
+        constrain(newRecommendationButton) { button in
+            button.height == 44
+        }
     }
 
     private func constrainContentStack() {
@@ -140,6 +169,10 @@ final class MovieRecommendationResultView: UIView {
 
     @objc private func detailsTapped() {
         delegate?.didSelectRecommendedMovie()
+    }
+
+    @objc private func newRecommendationTapped() {
+        delegate?.didRequestNewRecommendation()
     }
 
     @objc private func resultTapped() {

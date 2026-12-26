@@ -46,24 +46,6 @@ final class MovieRecommendationView: UIView {
         return view
     }()
 
-    private lazy var newRecommendationButton: UIButton = {
-        var configuration = UIButton.Configuration.plain()
-        configuration.title = Strings.MovieRecommendationScene.newRecommendation
-        configuration.contentInsets = NSDirectionalEdgeInsets(
-            top: 10,
-            leading: 8,
-            bottom: 10,
-            trailing: 8
-        )
-        configuration.baseForegroundColor = .accentYellow
-
-        let button = UIButton(configuration: configuration)
-        button.addTarget(self, action: #selector(newRecommendationTapped), for: .touchUpInside)
-        button.accessibilityIdentifier = "movieRecommendation.newRecommendationButton"
-        button.heightAnchor.constraint(greaterThanOrEqualToConstant: 44).isActive = true
-        return button
-    }()
-
     private lazy var loader: UIActivityIndicatorView = {
         let indicator = UIActivityIndicatorView(style: .large)
         indicator.color = .accentYellow
@@ -89,8 +71,7 @@ final class MovieRecommendationView: UIView {
         let stack = UIStackView(arrangedSubviews: [
             recommendationInputView,
             resultView,
-            errorView,
-            newRecommendationButton
+            errorView
         ])
         stack.axis = .vertical
         stack.spacing = 20
@@ -210,14 +191,9 @@ final class MovieRecommendationView: UIView {
         recommendationInputView.isHidden = state != .input
         resultView.isHidden = state != .result
         errorView.isHidden = state != .error
-        newRecommendationButton.isHidden = state != .result
     }
 
     // MARK: - Actions
-
-    @objc private func newRecommendationTapped() {
-        delegate?.didRequestNewRecommendation()
-    }
 
     @objc private func dismissKeyboard() {
         endEditing(true)
