@@ -1,0 +1,23 @@
+---
+description: Do not add explanatory comments to code
+alwaysApply: true
+---
+
+# No explanatory comments
+
+Do not add comments that explain what the code does or why it was written that
+way, including doc comments (`///`, `/** */`). Use clear names and small
+functions instead. This applies to Swift, TypeScript, and tests.
+
+Allowed:
+
+- `// MARK: -` sections.
+- Temporary configuration that must be reverted, such as a disabled App Check.
+- Usage instructions at the top of a command-line script.
+
+Do not remove existing comments from code unrelated to the current change.
+
+## Example
+
+- ❌ `// The window lasts 24 hours, so the time alone is unambiguous.`
+- ✅ No comment. Explain the reasoning in the chat or in the documentation.
