@@ -560,7 +560,7 @@ Carregadas via `UIImageView.loadImage(from:)` com `URLSession.shared`.
 | `recommendMovie` | Callable Function regional `us-central1`; exige Firebase Auth; App Check está temporariamente sem enforcement em desenvolvimento |
 | TMDB `/discover/movie` | Candidatos populares para o modo “Meu momento” |
 | TMDB `/movie/{id}/similar` | Candidatos relacionados aos dois filmes do modo “Combinar filmes” |
-| Gemini `gemini-2.5-flash` | Escolhe exatamente um candidato e produz uma explicação curta |
+| Gemini `gemini-3.5-flash-lite` | Escolhe exatamente um candidato e produz uma explicação curta |
 
 O cliente envia `{ mode, prompt/movieIds, locale }`. Os únicos locales aceitos
 no backend são `en-US` e `pt-BR`. A resposta contém somente `movieId` e

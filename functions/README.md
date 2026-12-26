@@ -7,7 +7,8 @@ identity is required for all calls.
 
 ## Configuration
 
-- Runtime: Node.js 20
+- Runtime: Node.js 22
+- Model: `gemini-3.5-flash-lite`
 - Secrets, configured only in an explicitly authorized Firebase environment: `TMDB_READ_ACCESS_TOKEN`, `GEMINI_API_KEY`
 - Function region: `us-central1`
 - App Check enforcement: temporarily disabled for development; re-enable before production
@@ -30,7 +31,7 @@ environment.
 
 ## Local development
 
-1. Install Node 20, npm, and Firebase CLI.
+1. Install Node 22, npm, and Firebase CLI.
 2. From this directory, run `npm install` and `npm test`.
 3. Store test-only credentials in Firebase Emulator secrets/configuration, never commit them.
 4. Run emulators from the repository root with `firebase emulators:start --only auth,firestore,functions` after configuring local secrets.

@@ -18,7 +18,9 @@ initializeApp();
 const db = getFirestore();
 const tmdbToken = defineSecret("TMDB_READ_ACCESS_TOKEN");
 const geminiApiKey = defineSecret("GEMINI_API_KEY");
-const MODEL_NAME = "gemini-2.5-flash";
+const MODEL_NAME = "gemini-3.5-flash-lite";
+// Shared by thinking and response tokens, so leave headroom beyond the short JSON.
+const MAX_OUTPUT_TOKENS = 1024;
 const MAX_EXPLANATION_LENGTH = 500;
 const MAX_TMDB_CANDIDATES = 12;
 const MAX_CALLS_PER_MINUTE = 5;
@@ -162,13 +164,27 @@ async function generateRecommendation(
         },
         required: ["movieId", "explanation"],
       },
-      maxOutputTokens: 300,
-      temperature: 0.3,
+      maxOutputTokens: MAX_OUTPUT_TOKENS,
     },
+  }).catch((error: unknown) => {
+    logger.error("Gemini request failed", {
+      model: MODEL_NAME,
+      status: isRecord(error) ? error.status : undefined,
+      message: error instanceof Error ? error.message : String(error),
+    });
+    throw new HttpsError("unavailable", "Could not generate a recommendation.");
   });
 
   const raw = result.text;
-  if (!raw) throw new HttpsError("unavailable", "Could not generate a recommendation.");
+  if (!raw) {
+    logger.error("Gemini returned no text", {
+      model: MODEL_NAME,
+      finishReason: result.candidates?.[0]?.finishReason,
+      blockReason: result.promptFeedback?.blockReason,
+      usage: result.usageMetadata,
+    });
+    throw new HttpsError("unavailable", "Could not generate a recommendation.");
+  }
   let parsed: unknown;
   try {
     parsed = JSON.parse(raw);

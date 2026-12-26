@@ -1,7 +1,10 @@
 import FirebaseFunctions
 import Foundation
+import OSLog
 
 final class FirebaseMovieRecommendationRepository: MovieRecommendationRepositoryProtocol, @unchecked Sendable {
+    private static let logger = Logger(subsystem: "cineteca", category: "MovieRecommendation")
+
     private let functions: Functions
     private let localeProvider: LocaleProviderProtocol
 
@@ -51,6 +54,9 @@ final class FirebaseMovieRecommendationRepository: MovieRecommendationRepository
 
             return MovieRecommendation(movieID: movieID, explanation: explanation)
         } catch let error as NSError where error.domain == FunctionsErrorDomain {
+            Self.logger.error(
+                "recommendMovie failed: code=\(error.code, privacy: .public) message=\(error.localizedDescription, privacy: .public)"
+            )
             switch FunctionsErrorCode(rawValue: error.code) {
             case .aborted:
                 throw MovieRecommendationError.rateLimited

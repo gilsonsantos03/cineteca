@@ -37,6 +37,18 @@ Callable Function: `recommendMovie`.
   credenciais reais de TMDB/Gemini.
 - Ampliar cobertura de rate limit, rollback de cadastro e falhas externas.
 
+## Modelo, runtime e diagnóstico
+
+- O modelo é `gemini-3.5-flash-lite`, substituto do `gemini-2.5-flash`
+  descontinuado. O limite de saída é 1024 tokens, compartilhado entre raciocínio
+  e resposta; `temperature` não é enviada por estar descontinuada.
+- As Functions usam Node.js 22. O `predeploy` em `firebase.json` compila o
+  TypeScript antes de cada deploy.
+- Falhas do Gemini são registradas no Cloud Logging com status e motivo. No app,
+  o código e a mensagem da callable vão para o log (categoria
+  `MovieRecommendation`); o usuário continua vendo o erro genérico.
+- Essas mudanças só valem em produção após um novo deploy.
+
 ## Segurança e operações
 
 As chaves TMDB/Gemini são definidas como Firebase secrets e não devem ser incluídas no app/repositório. `firebase.json` registra Functions e emuladores. O deploy do ambiente de desenvolvimento e a configuração dos secrets são feitos manualmente no projeto Firebase selecionado; essas configurações não são reproduzidas pelo código-fonte.
