@@ -109,13 +109,15 @@ VIP Presenter and is not persisted by the View.
 
 Movie Recommendation follows the same repository-first boundary. The
 `MovieRecommendationRepositoryProtocol` hides the Firebase callable
-`recommendMovie`; the Cloud Function validates the request, obtains candidates
-from TMDB, asks Gemini to rank only those candidates, and returns a movie ID
-plus explanation. The iOS repository then fetches canonical movie details from
+`recommendMovie`; the Cloud Function validates the request, asks Gemini for
+movie suggestions, confirms them on TMDB, and returns one confirmed movie ID
+plus explanation. If none is confirmed after a second round, the call
+fails. The iOS repository then fetches canonical movie details from
 the existing `MovieRepositoryProtocol`. A registered Firebase Auth account is
 required by the callable; App Check enforcement is temporarily disabled in
-development and must be re-enabled before production. The server keeps only a
-hashed-UID rate-limit state.
+development and must be re-enabled before production. The server reads the user's
+rated movie IDs to exclude them, and stores only a hashed-UID daily-quota
+state.
 
 The Lists scene reads the `MovieActivityRepositoryProtocol.fetchActivities()`
 snapshot and projects it into three presentation tabs: `isInWatchlist`,

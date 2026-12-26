@@ -72,7 +72,8 @@
 "MovieRecommendationScene.NewRecommendation" = "Start a new recommendation";
 "MovieRecommendationScene.InvalidInput" = "Check your text or choose two different movies.";
 "MovieRecommendationScene.ErrorMessage" = "We couldn't make a recommendation right now. Please try again.";
-"MovieRecommendationScene.RateLimited" = "Too many requests. Wait a moment and try again.";
+"MovieRecommendationScene.DailyLimit" = "You've reached the daily recommendation limit. More will be available from %@.";
+"MovieRecommendationScene.DailyLimitWithoutTime" = "You've reached the daily recommendation limit. Try again tomorrow.";
 "MovieRecommendationScene.DuplicateMovieTitle" = "Choose different movies";
 "MovieRecommendationScene.DuplicateMovieMessage" = "Select a different movie to create a blend.";
 

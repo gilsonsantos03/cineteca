@@ -1,22 +1,31 @@
 # Firebase Functions
 
-`recommendMovie` is a Firebase Callable Function that uses popular TMDB
-movies for moment recommendations and TMDB similar-movie results for blends.
-Gemini ranks the candidates and writes the explanation. A Firebase Auth
-identity is required for all calls.
+`recommendMovie` is a Firebase Callable Function. Gemini suggests movies and
+writes the explanations, TMDB confirms each one by title and year, and one of
+the three best-fitting confirmed movies is picked at random. If none is confirmed
+after a second round, the call fails with `not-found`. A Firebase Auth identity is
+required for all calls.
+
+To try the real flow without deploying, set both secrets in the environment,
+run `npm run build`, then
+`node scripts/try-recommendation.mjs "a quiet movie for a rainy day"`.
 
 ## Configuration
 
 - Runtime: Node.js 22
-- Model: `gemini-3.5-flash-lite`
+- Model: `gemini-3.5-flash-lite`, alternating with `gemini-3.6-flash` on retries when it is overloaded
 - Secrets, configured only in an explicitly authorized Firebase environment: `TMDB_READ_ACCESS_TOKEN`, `GEMINI_API_KEY`
 - Function region: `us-central1`
 - App Check enforcement: temporarily disabled for development; re-enable before production
-- Rate limit: 5 calls per authenticated UID per minute
+- Quota: 10 recommendations per authenticated UID per 24 hours
 - A registered Firebase Auth account is required; anonymous Auth identities are rejected.
 
-Rate limiting is five calls per Firebase UID per minute. Rate-limit documents
-use a SHA-256 digest of the verified UID; client-provided identity fields are
+Each UID gets 10 recommendations per 24 hours, counted from the first call.
+Failed calls are refunded, up to 30 attempts in the same window. Past the limit,
+the call fails with `resource-exhausted` and `details.retryAt` (epoch
+milliseconds). Movies the user has rated are never recommended.
+
+Quota documents (`movieRecommendationRateLimits`) use a SHA-256 digest of the verified UID; client-provided identity fields are
 rejected.
 
 The callable requires Firebase Auth. App Check remains configured in the iOS

@@ -107,7 +107,12 @@ enum Strings {
         static var retryButton: String { Localization.string("MovieRecommendationScene.RetryButton") }
         static var errorTitle: String { Localization.string("MovieRecommendationScene.ErrorTitle") }
         static var newRecommendation: String { Localization.string("MovieRecommendationScene.NewRecommendation") }
-        static var rateLimited: String { Localization.string("MovieRecommendationScene.RateLimited") }
+        static func dailyLimit(renewalTime: String) -> String {
+            String(format: Localization.string("MovieRecommendationScene.DailyLimit"), renewalTime)
+        }
+        static var dailyLimitWithoutTime: String {
+            Localization.string("MovieRecommendationScene.DailyLimitWithoutTime")
+        }
         static var invalidInput: String { Localization.string("MovieRecommendationScene.InvalidInput") }
         static var errorMessage: String { Localization.string("MovieRecommendationScene.ErrorMessage") }
         static var duplicateMovieTitle: String { Localization.string("MovieRecommendationScene.DuplicateMovieTitle") }

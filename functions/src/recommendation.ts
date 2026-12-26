@@ -54,20 +54,88 @@ export function subjectForUid(uid: string): string {
   return createHash("sha256").update(uid).digest("hex");
 }
 
-export function mergeCandidateMovies<T extends { id: number }>(
-  resultSets: T[][],
-  excludedMovieIds: readonly number[],
-  limit: number
-): T[] {
-  const excluded = new Set(excludedMovieIds);
-  return Array.from(
-    new Map(
-      resultSets
-        .flat()
-        .filter((movie) => !excluded.has(movie.id))
-        .map((movie) => [movie.id, movie])
-    ).values()
-  ).slice(0, limit);
+export type Suggestion = {
+  title: string;
+  originalTitle: string;
+  year: number;
+  explanation: string;
+};
+
+const MAX_EXPLANATION_LENGTH = 500;
+
+function isValidExplanation(explanation: string): boolean {
+  return explanation.length > 0 && explanation.length <= MAX_EXPLANATION_LENGTH;
+}
+
+export type YearRange = { from?: number; to?: number };
+
+export function parseYearRange(data: unknown): YearRange {
+  if (!isRecord(data)) return {};
+  const readYear = (value: unknown): number | undefined =>
+    typeof value === "number" && Number.isInteger(value) && value >= 1870 && value <= 2100
+      ? value
+      : undefined;
+  const from = readYear(data.yearFrom);
+  const to = readYear(data.yearTo);
+  return from && to && from > to ? {} : { from, to };
+}
+
+export function isWithinYears(releaseDate: string | undefined, { from, to }: YearRange): boolean {
+  const year = Number(releaseDate?.slice(0, 4));
+  return (!from || year >= from) && (!to || year <= to);
+}
+
+export function parseMentionedTitles(data: unknown): string[] {
+  if (!isRecord(data) || !Array.isArray(data.mentionedTitles)) return [];
+  return data.mentionedTitles.filter((title): title is string => typeof title === "string");
+}
+
+export function hasAnyTitle(
+  movie: { title: string; original_title: string },
+  titles: readonly string[]
+): boolean {
+  const normalized = titles.map(normalizeTitle).filter(Boolean);
+  return [movie.title, movie.original_title].some((name) => normalized.includes(normalizeTitle(name)));
+}
+
+export function parseSuggestions(data: unknown): Suggestion[] {
+  if (!isRecord(data) || !Array.isArray(data.suggestions)) return [];
+  return data.suggestions.flatMap((item: unknown) => {
+    if (!isRecord(item) || item.fits !== true || typeof item.title !== "string" || typeof item.explanation !== "string") {
+      return [];
+    }
+    const title = item.title.trim();
+    const originalTitle = typeof item.originalTitle === "string" ? item.originalTitle.trim() : "";
+    const explanation = item.explanation.trim();
+    const year = item.year;
+    if (!title || typeof year !== "number" || !Number.isSafeInteger(year) || !isValidExplanation(explanation)) {
+      return [];
+    }
+    return [{ title, originalTitle, year, explanation }];
+  });
+}
+
+export function findSuggestedMovie<
+  T extends { title: string; original_title: string; release_date?: string }
+>(results: T[], suggestion: Suggestion): T | undefined {
+  const matches = results
+    .filter((movie) => hasAnyTitle(movie, [suggestion.title, suggestion.originalTitle]))
+    .map((movie) => ({
+      movie,
+      distance: Math.abs(Number(movie.release_date?.slice(0, 4)) - suggestion.year),
+    }))
+    .filter(({ distance }) => distance <= 1)
+    .sort((left, right) => left.distance - right.distance);
+  return matches[0]?.movie;
+}
+
+function normalizeTitle(title: string): string {
+  return title
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^\p{L}\p{N}]/gu, "");
 }
 
 export function isAnonymousAuthToken(token: Record<string, unknown> | undefined): boolean {

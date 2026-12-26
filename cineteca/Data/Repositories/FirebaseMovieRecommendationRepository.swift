@@ -58,11 +58,21 @@ final class FirebaseMovieRecommendationRepository: MovieRecommendationRepository
                 "recommendMovie failed: code=\(error.code, privacy: .public) message=\(error.localizedDescription, privacy: .public)"
             )
             switch FunctionsErrorCode(rawValue: error.code) {
-            case .aborted:
-                throw MovieRecommendationError.rateLimited
+            case .resourceExhausted:
+                throw MovieRecommendationError.dailyLimitReached(retryAt: Self.retryDate(from: error))
             default:
                 throw MovieRecommendationError.unavailable
             }
         }
+    }
+
+    private static func retryDate(from error: NSError) -> Date? {
+        guard
+            let details = error.userInfo[FunctionsErrorDetailsKey] as? [String: Any],
+            let milliseconds = details["retryAt"] as? Double
+        else {
+            return nil
+        }
+        return Date(timeIntervalSince1970: milliseconds / 1_000)
     }
 }

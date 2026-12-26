@@ -12,6 +12,6 @@ struct MovieRecommendation: Sendable, Equatable {
 
 enum MovieRecommendationError: Error, Equatable {
     case invalidInput
-    case rateLimited
+    case dailyLimitReached(retryAt: Date?)
     case unavailable
 }

@@ -313,7 +313,7 @@ Na raiz do repositório, `functions/` contém a Callable Function
 | **Estado de erro** | Tela cheia com botão retry | `HomeErrorStateView` |
 | **Imagens assíncronas** | Posters/backdrops do CDN TMDB | `UIImageView+AsyncLoad` |
 | **Localização** | UI em en/pt-BR; gêneros da API no idioma do device | `Strings`, `LocaleProvider` |
-| **Recomendação por IA** | Recomenda um filme a partir de um momento textual ou de dois filmes selecionados; candidatos vêm do TMDB e são ranqueados pelo Gemini | `MovieRecommendation/`, `functions/` |
+| **Recomendação por IA** | Recomenda um filme a partir de um momento textual ou de dois filmes selecionados; o Gemini sugere títulos e o TMDB confirma que existem. Filmes já avaliados pela conta não são recomendados. Limite de 10 recomendações por conta em 24h, contadas a partir do primeiro pedido; ao atingir, o app informa o horário de renovação | `MovieRecommendation/`, `functions/` |
 | **Avaliação de filmes** | Nota inteira de 0 a 10, com data da avaliação | `MovieActivityRepository`, `MovieReviewView` |
 | **Reviews do usuário** | Texto opcional associado à avaliação; edição sem duplicidade | `ReviewEntity`, `MyReviews/` |
 | **Atividade do usuário** | Favoritos (exigem avaliação) e watchlist por filme | `MovieActivityRepository` |
@@ -489,7 +489,7 @@ Firebase Authentication identifica o usuário. O Firestore mantém:
 | `users/{uid}` | Username, perfil, preferências de perfil e dados básicos da conta |
 | `users/{uid}/activities/{movieId}` | Metadados do filme, nota, review, favorito e watchlist |
 | `usernames/{username}` | Reserva única do username e UID proprietário |
-| `movieRecommendationRateLimits/{sha256(uid)}` | Janela e contador de chamadas recentes |
+| `movieRecommendationRateLimits/{sha256(uid)}` | Por janela de 24h, recomendações entregues (máx. 10) e tentativas (máx. 30) |
 
 `FirestoreUserRepository`, `FirestoreMovieActivityRepository` e
 `FirestoreStatsRepository` escondem o SDK atrás dos contratos de domínio. Não
@@ -558,9 +558,9 @@ Carregadas via `UIImageView.loadImage(from:)` com `URLSession.shared`.
 | Componente | Uso |
 |---|---|
 | `recommendMovie` | Callable Function regional `us-central1`; exige Firebase Auth; App Check está temporariamente sem enforcement em desenvolvimento |
-| TMDB `/discover/movie` | Candidatos populares para o modo “Meu momento” |
-| TMDB `/movie/{id}/similar` | Candidatos relacionados aos dois filmes do modo “Combinar filmes” |
-| Gemini `gemini-3.5-flash-lite` | Escolhe exatamente um candidato e produz uma explicação curta |
+| Gemini `gemini-3.5-flash-lite` | Sugere até 8 filmes com título, ano e explicação curta |
+| TMDB `/search/movie` | Confirma cada sugestão por título (em inglês ou original) e ano (tolerância de 1 ano); as não encontradas, fora da época pedida ou citadas pelo usuário no texto (“tipo Um Contratempo”), são descartadas |
+| TMDB `/movie/{id}` | Título e sinopse dos dois filmes do modo “Combinar filmes” |
 
 O cliente envia `{ mode, prompt/movieIds, locale }`. Os únicos locales aceitos
 no backend são `en-US` e `pt-BR`. A resposta contém somente `movieId` e
@@ -744,11 +744,13 @@ usado para decidir qual endpoint chamar.
 3. No modo “Meu momento”, o texto descreve a preferência; no modo
    “Combinar filmes”, Search retorna dois IDs distintos
 4. MovieRecommendationRepository chama `recommendMovie`
-5. A Function valida que a conta não é anônima e aplica rate limit; App Check
+5. A Function valida que a conta não é anônima e aplica o limite diário; App Check
    está temporariamente sem enforcement em desenvolvimento e deve ser
    reativado antes da publicação
-6. TMDB fornece candidatos populares ou similares; Gemini escolhe um ID
-   somente entre esses candidatos e produz a explicação
+6. Gemini sugere títulos com explicação, o TMDB confirma quais existem e a
+   Function sorteia um dos três mais adequados; os dois filmes escolhidos em “Combinar filmes”
+   nunca são devolvidos. Sem sugestão confirmada, há uma segunda
+   rodada; se ela também falhar, o app exibe o estado de erro
 7. O iOS busca os detalhes completos do ID pelo MovieRepository
 8. O Presenter formata o resultado; retry e nova recomendação retornam aos
    estados apropriados
@@ -771,7 +773,7 @@ usado para decidir qual endpoint chamar.
 | Estado visual (loading/content/error) | `HomeView` | `enum State { loading, content, error }` |
 | Seleção de chip | `ChipFilterView` | `options` + `selectedIndex` via `configure` |
 | Recomendação em andamento | `MovieRecommendationInteractor` | Task cancelável; resultado não é persistido |
-| Quota e rate limit da recomendação | Cloud Function | Transações Firestore por hash do UID |
+| Limite diário da recomendação | Cloud Function | Transações Firestore por hash do UID |
 
 ### 9.2 Sem framework reativo
 

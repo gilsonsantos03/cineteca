@@ -3,6 +3,13 @@ import Foundation
 final class MovieRecommendationPresenter: MovieRecommendationPresentationLogic {
     weak var view: MovieRecommendationDisplayLogic?
 
+    private let timeFormatter: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.dateStyle = .none
+        formatter.timeStyle = .short
+        return formatter
+    }()
+
     func presentLoading() {
         view?.displayLoading()
     }
@@ -27,8 +34,10 @@ final class MovieRecommendationPresenter: MovieRecommendationPresentationLogic {
             switch error {
             case .invalidInput:
                 message = Strings.MovieRecommendationScene.invalidInput
-            case .rateLimited:
-                message = Strings.MovieRecommendationScene.rateLimited
+            case let .dailyLimitReached(retryAt):
+                message = retryAt.map {
+                    Strings.MovieRecommendationScene.dailyLimit(renewalTime: timeFormatter.string(from: $0))
+                } ?? Strings.MovieRecommendationScene.dailyLimitWithoutTime
             case .unavailable:
                 message = Strings.MovieRecommendationScene.errorMessage
             }
