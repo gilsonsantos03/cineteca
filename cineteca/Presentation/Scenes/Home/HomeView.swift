@@ -3,6 +3,7 @@ import Cartography
 
 protocol HomeViewDelegate: AnyObject {
     func didTapMovieRecommendation()
+    func didTapPremieres()
     func didRequestRefresh()
     func didRequestRetry()
     func didSelectGenre(at index: Int)
@@ -125,6 +126,10 @@ final class HomeView: UIView {
         homeContentView.updateWatchlist(isInWatchlist: isInWatchlist, animated: animated)
     }
 
+    func updatePremieresIndicator(isVisible: Bool) {
+        homeContentView.updatePremieresIndicator(isVisible: isVisible)
+    }
+
     // MARK: - Helpers
 
     private func setState(_ state: State) {
@@ -145,6 +150,10 @@ extension HomeView: MovieRecommendationFloatingButtonDelegate {
 // MARK: - HomeContentViewDelegate
 
 extension HomeView: HomeContentViewDelegate {
+    func didTapPremieres() {
+        delegate?.didTapPremieres()
+    }
+
     func didRequestRefresh() {
         delegate?.didRequestRefresh()
     }

@@ -6,6 +6,7 @@ protocol HomeDisplayLogic: AnyObject {
     func displayWatchTrailer(viewModel: HomeModels.WatchTrailer.ViewModel)
     func displayFetchWatchlist(viewModel: HomeModels.FetchWatchlist.ViewModel)
     func displayDidTapWatchlist(viewModel: HomeModels.DidTapWatchlist.ViewModel)
+    func displayFetchPremieresStatus(viewModel: HomeModels.FetchPremieresStatus.ViewModel)
 }
 
 final class HomeViewController: UIViewController {
@@ -37,12 +38,27 @@ final class HomeViewController: UIViewController {
         super.viewDidLoad()
         navigationController?.setNavigationBarHidden(true, animated: false)
         customView.delegate = self
+        observeReleaseNotices()
         interactor.fetchContent(request: .init())
     }
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         interactor.fetchWatchlist(request: .init())
+        fetchPremieresStatus()
+    }
+
+    private func observeReleaseNotices() {
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(fetchPremieresStatus),
+            name: .releaseNoticesDidChange,
+            object: nil
+        )
+    }
+
+    @objc private func fetchPremieresStatus() {
+        interactor.fetchPremieresStatus(request: .init())
     }
 }
 
@@ -76,6 +92,10 @@ extension HomeViewController: HomeDisplayLogic {
         customView.updateWatchlist(isInWatchlist: viewModel.isInWatchlist)
     }
 
+    func displayFetchPremieresStatus(viewModel: HomeModels.FetchPremieresStatus.ViewModel) {
+        customView.updatePremieresIndicator(isVisible: viewModel.isIndicatorVisible)
+    }
+
     func displayDidTapWatchlist(viewModel: HomeModels.DidTapWatchlist.ViewModel) {
         switch viewModel {
         case let .success(isInWatchlist):
@@ -102,6 +122,12 @@ extension HomeViewController: HomeDisplayLogic {
 // MARK: - HomeViewDelegate
 
 extension HomeViewController: HomeViewDelegate {
+    func didTapPremieres() {
+        authGate.performAuthenticated { [weak self] in
+            self?.router.routeToPremieres()
+        }
+    }
+
     func didTapMovieRecommendation() {
         authGate.performAuthenticated { [weak self] in
             self?.router.routeToMovieRecommendation()

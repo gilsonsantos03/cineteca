@@ -58,7 +58,7 @@
 
 ### O que ainda não faz
 
-- Notificações
+- Notificações push enviadas por servidor (os avisos de estreia são locais)
 - CI/CD
 
 ---
@@ -338,11 +338,17 @@ A seção “Em breve”/“Coming Soon” mostra filmes com estreia de cinema a
 
 O filtro de ano da Search vai de 1990 até dois anos após o ano atual, e o intervalo padrão cobre todo esse período.
 
-### 5.3 Placeholders / não funcionais
+### 5.3 Notificações de estreia
 
-| Item | Status |
-|---|---|
-| Notificações | Não implementadas |
+- O botão de calendário da Home abre a tela “Estreias”/“Premieres” (cena `Premieres`), e Perfil > Notificações abre as preferências. As duas telas exigem conta.
+- Um filme gera aviso quando está na watchlist antes de estrear e a data de estreia chega. Filmes já lançados ao serem adicionados não geram aviso.
+- A data usada é a de cinema da região do aparelho no TMDB; sem ela, a digital da região; sem nenhuma das duas, a data de lançamento geral do filme. Nesse último caso, o filme pode ainda não ter estreado na região.
+- “Aguardando estreia”/“Awaiting premiere” mostra os filmes da watchlist que ainda vão estrear, da data mais próxima para a mais distante, mesmo com a notificação do iPhone desligada. Eles não contam como avisos não lidos. Um filme só aparece ali quando o TMDB informa a data, e a tela aberta se atualiza ao fim da sincronização. No dia da estreia, ele passa para “Já estrearam”.
+- “Já estrearam”/“Already premiered” mostra as estreias dos últimos 15 dias, da mais recente para a mais antiga. O botão da Home exibe um ponto amarelo enquanto houver aviso não lido, e abrir a lista marca todos como lidos. Tirar da watchlist um filme que já estreou não apaga o aviso.
+- A notificação do iPhone vem desligada. A permissão do iOS só é pedida quando a pessoa liga “Estreias da minha watchlist”/“Watchlist premieres”. Com a permissão negada, a tela oferece um atalho para os Ajustes. A tela Estreias funciona mesmo com a notificação desligada.
+- A notificação chega às 10h do dia da estreia, no horário do aparelho, e tocar nela abre Movie Details. São agendadas no máximo as 60 estreias mais próximas, por causa do limite do iOS.
+- As datas são sincronizadas ao abrir o app, ao entrar na conta e ao alterar a watchlist, com nova consulta de cada filme no máximo a cada 6 horas. Se uma estreia mudar de data com o app fechado, a correção só acontece na próxima abertura.
+- Avisos, lidos e preferência ficam só no aparelho, separados por conta; reinstalar o app ou trocar de aparelho os reinicia. Sair da conta cancela os agendamentos, e excluir a conta apaga esses dados.
 
 ### 5.4 Reviews e atividade do usuário
 
@@ -987,7 +993,7 @@ Sugestões de tópicos para a conversa com o engenheiro iOS:
 
 | # | Tópico | Contexto |
 |---|---|---|
-| 1 | **Próximas features** | Notificações |
+| 1 | **Próximas features** | Push por servidor, com aviso de chegada ao streaming |
 | 2 | **UseCase vs Interactor** | Regra de filtro no Interactor é suficiente? Quando extrair? |
 | 3 | **Modularização** | Monolito hoje; `architecture.md` descreve split Interface/Implementation |
 | 4 | **Testes** | Criar um target de testes unitários; o projeto ainda não tem testes automatizados |
@@ -1099,7 +1105,7 @@ graph TB
     end
 
     subgraph "Cineteca — Roadmap"
-        UC_NOTIFY[Receber notificações]
+        UC_NOTIFY[Receber push do servidor]
         UC_SEEALL[Ver lista completa]
     end
 

@@ -104,6 +104,7 @@
 		AC000001000000000000011C000000000000001A /* AccountProfileCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC000001000000000000011C /* AccountProfileCardView.swift */; };
 		AC000001000000000000012C000000000000001A /* AccountSectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC000001000000000000012C /* AccountSectionView.swift */; };
 		AL000001000000000000001B000000000000001A /* AppLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = AL000001000000000000001B /* AppLanguage.swift */; };
+		A071202612310000000B0003 /* ReleaseNotificationPreference.swift in Sources */ = {isa = PBXBuildFile; fileRef = A071202612310000000F0003 /* ReleaseNotificationPreference.swift */; };
 		B6C1FC614F65734FD1DCC142 /* AuthenticationCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = E709F5E0E45F1EBF3BB96DAF /* AuthenticationCoordinator.swift */; };
 		B9FC16CE132B8BA89A400AE5 /* AuthenticationConfigurator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A1687C5F6900AF3DCD87AC1 /* AuthenticationConfigurator.swift */; };
 		B9FC16CE132B8BA89A400AE6 /* AuthenticationPromptView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A1687C5F6900AF3DCD87AC2 /* AuthenticationPromptView.swift */; };
@@ -283,6 +284,26 @@
 		UI000001000000000000002B000000000000001A /* PasswordFormFieldView.swift in Sources */ = {isa = PBXBuildFile; fileRef = UI000001000000000000002B /* PasswordFormFieldView.swift */; };
 		UI000001000000000000003B000000000000001A /* ErrorStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = UI000001000000000000003B /* ErrorStateView.swift */; };
 		UI000001000000000000004B000000000000001A /* ChipCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = UI000001000000000000004B /* ChipCell.swift */; };
+		A071202612300000000B0001 /* MovieRelease.swift in Sources */ = {isa = PBXBuildFile; fileRef = A071202612300000000F0001 /* MovieRelease.swift */; };
+		A071202612300000000B0002 /* ReleaseNotificationRepositoryProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = A071202612300000000F0002 /* ReleaseNotificationRepositoryProtocol.swift */; };
+		A071202612300000000B0003 /* ReleaseNotificationRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = A071202612300000000F0003 /* ReleaseNotificationRepository.swift */; };
+		A071202612300000000B0004 /* ReleaseNotificationScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = A071202612300000000F0004 /* ReleaseNotificationScheduler.swift */; };
+		A071202612300000000B0007 /* PremieresActivationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A071202612300000000F0007 /* PremieresActivationView.swift */; };
+		A071202612300000000B0008 /* PremiereCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A071202612300000000F0008 /* PremiereCardView.swift */; };
+		A071202612300000000B0009 /* PremieresModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A071202612300000000F0009 /* PremieresModels.swift */; };
+		A071202612300000000B0010 /* PremieresViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A071202612300000000F0010 /* PremieresViewController.swift */; };
+		A071202612300000000B0011 /* PremieresView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A071202612300000000F0011 /* PremieresView.swift */; };
+		A071202612300000000B0012 /* PremieresInteractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A071202612300000000F0012 /* PremieresInteractor.swift */; };
+		A071202612300000000B0013 /* PremieresPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A071202612300000000F0013 /* PremieresPresenter.swift */; };
+		A071202612300000000B0014 /* PremieresRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A071202612300000000F0014 /* PremieresRouter.swift */; };
+		A071202612300000000B0015 /* PremieresConfigurator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A071202612300000000F0015 /* PremieresConfigurator.swift */; };
+		A071202612300000000B0017 /* NotificationSettingsModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A071202612300000000F0017 /* NotificationSettingsModels.swift */; };
+		A071202612300000000B0018 /* NotificationSettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A071202612300000000F0018 /* NotificationSettingsViewController.swift */; };
+		A071202612300000000B0019 /* NotificationSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A071202612300000000F0019 /* NotificationSettingsView.swift */; };
+		A071202612300000000B0020 /* NotificationSettingsInteractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A071202612300000000F0020 /* NotificationSettingsInteractor.swift */; };
+		A071202612300000000B0021 /* NotificationSettingsPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A071202612300000000F0021 /* NotificationSettingsPresenter.swift */; };
+		A071202612300000000B0022 /* NotificationSettingsRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A071202612300000000F0022 /* NotificationSettingsRouter.swift */; };
+		A071202612300000000B0023 /* NotificationSettingsConfigurator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A071202612300000000F0023 /* NotificationSettingsConfigurator.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -383,6 +404,7 @@
 		AC000001000000000000011C /* AccountProfileCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountProfileCardView.swift; sourceTree = "<group>"; };
 		AC000001000000000000012C /* AccountSectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountSectionView.swift; sourceTree = "<group>"; };
 		AL000001000000000000001B /* AppLanguage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLanguage.swift; sourceTree = "<group>"; };
+		A071202612310000000F0003 /* ReleaseNotificationPreference.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReleaseNotificationPreference.swift; sourceTree = "<group>"; };
 		BB000001000000000000001B /* Genre.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Genre.swift; sourceTree = "<group>"; };
 		BB684124EACB8F27D70A7993 /* AuthModels.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AuthModels.swift; sourceTree = "<group>"; };
 		C205413C935CBA338D4FA7FA /* AuthenticationView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AuthenticationView.swift; sourceTree = "<group>"; };
@@ -561,6 +583,26 @@
 		UI000001000000000000002B /* PasswordFormFieldView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordFormFieldView.swift; sourceTree = "<group>"; };
 		UI000001000000000000003B /* ErrorStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorStateView.swift; sourceTree = "<group>"; };
 		UI000001000000000000004B /* ChipCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChipCell.swift; sourceTree = "<group>"; };
+		A071202612300000000F0001 /* MovieRelease.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieRelease.swift; sourceTree = "<group>"; };
+		A071202612300000000F0002 /* ReleaseNotificationRepositoryProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReleaseNotificationRepositoryProtocol.swift; sourceTree = "<group>"; };
+		A071202612300000000F0003 /* ReleaseNotificationRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReleaseNotificationRepository.swift; sourceTree = "<group>"; };
+		A071202612300000000F0004 /* ReleaseNotificationScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReleaseNotificationScheduler.swift; sourceTree = "<group>"; };
+		A071202612300000000F0007 /* PremieresActivationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PremieresActivationView.swift; sourceTree = "<group>"; };
+		A071202612300000000F0008 /* PremiereCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PremiereCardView.swift; sourceTree = "<group>"; };
+		A071202612300000000F0009 /* PremieresModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PremieresModels.swift; sourceTree = "<group>"; };
+		A071202612300000000F0010 /* PremieresViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PremieresViewController.swift; sourceTree = "<group>"; };
+		A071202612300000000F0011 /* PremieresView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PremieresView.swift; sourceTree = "<group>"; };
+		A071202612300000000F0012 /* PremieresInteractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PremieresInteractor.swift; sourceTree = "<group>"; };
+		A071202612300000000F0013 /* PremieresPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PremieresPresenter.swift; sourceTree = "<group>"; };
+		A071202612300000000F0014 /* PremieresRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PremieresRouter.swift; sourceTree = "<group>"; };
+		A071202612300000000F0015 /* PremieresConfigurator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PremieresConfigurator.swift; sourceTree = "<group>"; };
+		A071202612300000000F0017 /* NotificationSettingsModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationSettingsModels.swift; sourceTree = "<group>"; };
+		A071202612300000000F0018 /* NotificationSettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationSettingsViewController.swift; sourceTree = "<group>"; };
+		A071202612300000000F0019 /* NotificationSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationSettingsView.swift; sourceTree = "<group>"; };
+		A071202612300000000F0020 /* NotificationSettingsInteractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationSettingsInteractor.swift; sourceTree = "<group>"; };
+		A071202612300000000F0021 /* NotificationSettingsPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationSettingsPresenter.swift; sourceTree = "<group>"; };
+		A071202612300000000F0022 /* NotificationSettingsRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationSettingsRouter.swift; sourceTree = "<group>"; };
+		A071202612300000000F0023 /* NotificationSettingsConfigurator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationSettingsConfigurator.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -609,6 +651,7 @@
 				442CB0512FF6027B004FCC82 /* AppDependencies.swift */,
 				AA100001000000000000012B /* SceneBuilders.swift */,
 				E709F5E0E45F1EBF3BB96DAF /* AuthenticationCoordinator.swift */,
+				A071202612300000000F0004 /* ReleaseNotificationScheduler.swift */,
 			);
 			path = Application;
 			sourceTree = "<group>";
@@ -626,6 +669,7 @@
 				ST000001000000000000001G /* Stats */,
 				CC000001000000000000008B /* TabBar */,
 				1D198F966660BFA4CAD99947 /* Authentication */,
+				A071202612300000000E0005 /* Premieres */,
 			);
 			path = Scenes;
 			sourceTree = "<group>";
@@ -876,6 +920,7 @@
 				AA100001000000000000001B /* MovieDetails.swift */,
 				MA000001000000000000001B /* MovieActivity.swift */,
 				SS000001000000000000001B /* SearchFilters.swift */,
+				A071202612300000000F0001 /* MovieRelease.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -915,6 +960,7 @@
 				358B6E132B58ACC5593DC1B3 /* FirestoreStatsRepository.swift */,
 				UC000001000000000000007B /* UserScopedCache.swift */,
 				MR000001000000000000023B /* FirebaseMovieRecommendationRepository.swift */,
+				A071202612300000000F0003 /* ReleaseNotificationRepository.swift */,
 			);
 			path = Repositories;
 			sourceTree = "<group>";
@@ -929,6 +975,7 @@
 				ST000001000000000000002B /* StatsRepositoryProtocol.swift */,
 				MA000001000000000000002B /* MovieActivityRepositoryProtocol.swift */,
 				442CB0962FFC8404004FCC82 /* GenreRepositoryProtocol.swift */,
+				A071202612300000000F0002 /* ReleaseNotificationRepositoryProtocol.swift */,
 			);
 			path = Repositories;
 			sourceTree = "<group>";
@@ -980,6 +1027,7 @@
 			isa = PBXGroup;
 			children = (
 				AL000001000000000000001B /* AppLanguage.swift */,
+				A071202612310000000F0003 /* ReleaseNotificationPreference.swift */,
 			);
 			path = Preferences;
 			sourceTree = "<group>";
@@ -1215,6 +1263,7 @@
 				LG000001000000000000001G /* Language */,
 				LE000001000000000000001G /* Legal */,
 				MY000001000000000000001G /* MyReviews */,
+				A071202612300000000E0016 /* NotificationSettings */,
 			);
 			path = Scenes;
 			sourceTree = "<group>";
@@ -1274,6 +1323,44 @@
 				ST000001000000000000016C /* StatsActivityBarColumnView.swift */,
 			);
 			path = Subviews;
+			sourceTree = "<group>";
+		};
+		A071202612300000000E0005 /* Premieres */ = {
+			isa = PBXGroup;
+			children = (
+				A071202612300000000E0006 /* Subviews */,
+				A071202612300000000F0009 /* PremieresModels.swift */,
+				A071202612300000000F0010 /* PremieresViewController.swift */,
+				A071202612300000000F0011 /* PremieresView.swift */,
+				A071202612300000000F0012 /* PremieresInteractor.swift */,
+				A071202612300000000F0013 /* PremieresPresenter.swift */,
+				A071202612300000000F0014 /* PremieresRouter.swift */,
+				A071202612300000000F0015 /* PremieresConfigurator.swift */,
+			);
+			path = Premieres;
+			sourceTree = "<group>";
+		};
+		A071202612300000000E0006 /* Subviews */ = {
+			isa = PBXGroup;
+			children = (
+				A071202612300000000F0007 /* PremieresActivationView.swift */,
+				A071202612300000000F0008 /* PremiereCardView.swift */,
+			);
+			path = Subviews;
+			sourceTree = "<group>";
+		};
+		A071202612300000000E0016 /* NotificationSettings */ = {
+			isa = PBXGroup;
+			children = (
+				A071202612300000000F0017 /* NotificationSettingsModels.swift */,
+				A071202612300000000F0018 /* NotificationSettingsViewController.swift */,
+				A071202612300000000F0019 /* NotificationSettingsView.swift */,
+				A071202612300000000F0020 /* NotificationSettingsInteractor.swift */,
+				A071202612300000000F0021 /* NotificationSettingsPresenter.swift */,
+				A071202612300000000F0022 /* NotificationSettingsRouter.swift */,
+				A071202612300000000F0023 /* NotificationSettingsConfigurator.swift */,
+			);
+			path = NotificationSettings;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -1424,6 +1511,26 @@
 				CC000001000000000000005C /* Strings.swift in Sources */,
 				CC000001000000000000006A /* MainTabBarController.swift in Sources */,
 				5AFE2026123000000000B003 /* SwipeBackNavigationController.swift in Sources */,
+				A071202612300000000B0023 /* NotificationSettingsConfigurator.swift in Sources */,
+				A071202612300000000B0022 /* NotificationSettingsRouter.swift in Sources */,
+				A071202612300000000B0021 /* NotificationSettingsPresenter.swift in Sources */,
+				A071202612300000000B0020 /* NotificationSettingsInteractor.swift in Sources */,
+				A071202612300000000B0019 /* NotificationSettingsView.swift in Sources */,
+				A071202612300000000B0018 /* NotificationSettingsViewController.swift in Sources */,
+				A071202612300000000B0017 /* NotificationSettingsModels.swift in Sources */,
+				A071202612300000000B0015 /* PremieresConfigurator.swift in Sources */,
+				A071202612300000000B0014 /* PremieresRouter.swift in Sources */,
+				A071202612300000000B0013 /* PremieresPresenter.swift in Sources */,
+				A071202612300000000B0012 /* PremieresInteractor.swift in Sources */,
+				A071202612300000000B0011 /* PremieresView.swift in Sources */,
+				A071202612300000000B0010 /* PremieresViewController.swift in Sources */,
+				A071202612300000000B0009 /* PremieresModels.swift in Sources */,
+				A071202612300000000B0008 /* PremiereCardView.swift in Sources */,
+				A071202612300000000B0007 /* PremieresActivationView.swift in Sources */,
+				A071202612300000000B0004 /* ReleaseNotificationScheduler.swift in Sources */,
+				A071202612300000000B0003 /* ReleaseNotificationRepository.swift in Sources */,
+				A071202612300000000B0002 /* ReleaseNotificationRepositoryProtocol.swift in Sources */,
+				A071202612300000000B0001 /* MovieRelease.swift in Sources */,
 				CC00000100000000000000AA /* MovieRepository.swift in Sources */,
 				DD000001000000000000001A /* MovieResponse.swift in Sources */,
 				DD000001000000000000002A /* MovieRepositoryProtocol.swift in Sources */,
@@ -1548,6 +1655,7 @@
 				CP00000100000000000000FB000000000000001A /* ChangePasswordConfigurator.swift in Sources */,
 				CP000001000000000000010C000000000000001A /* ChangePasswordContentView.swift in Sources */,
 				AL000001000000000000001B000000000000001A /* AppLanguage.swift in Sources */,
+				A071202612310000000B0003 /* ReleaseNotificationPreference.swift in Sources */,
 				LR000001000000000000002B000000000000001A /* LanguageRepositoryProtocol.swift in Sources */,
 				LR000001000000000000007B000000000000001A /* LanguageRepository.swift in Sources */,
 				LC000001000000000000005E000000000000001A /* Localization.swift in Sources */,

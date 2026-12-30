@@ -271,6 +271,25 @@
 "ChangePasswordScene.Error.GenericTitle" = "Something went wrong";
 "ChangePasswordScene.Error.GenericMessage" = "We couldn't update your password. Please try again.";
 
+"PremieresScene.Title" = "Premieres";
+"PremieresScene.Empty" = "Add upcoming movies to your watchlist to see here when they premiere.";
+"PremieresScene.Activation.Message" = "Get a notification on your iPhone when a movie on your watchlist premieres.";
+"PremieresScene.Activation.Button" = "Turn on notifications";
+"PremieresScene.Upcoming.Title" = "Awaiting premiere";
+"PremieresScene.Upcoming.Tomorrow" = "Premieres tomorrow";
+"PremieresScene.Upcoming.Date.Format" = "Premieres on %@";
+"PremieresScene.Release.Title" = "Already premiered";
+"PremieresScene.Release.Today" = "Premiered today";
+"PremieresScene.Release.Yesterday" = "Premiered yesterday";
+"PremieresScene.Release.Date.Format" = "Premiered on %@";
+"PremieresScene.Push.Title" = "Premiere day";
+"PremieresScene.Push.Body.Format" = "%@, from your watchlist, premieres today.";
+"NotificationSettingsScene.Title" = "Notifications";
+"NotificationSettingsScene.Release.Title" = "Watchlist premieres";
+"NotificationSettingsScene.Release.Description" = "We notify you at 10 a.m. on the day a movie on your watchlist premieres.";
+"NotificationSettingsScene.Denied.Message" = "Notifications are blocked for Cineteca. Allow them in iPhone Settings to receive alerts.";
+"NotificationSettingsScene.Denied.Button" = "Open Settings";
+
 "LanguageScene.Title" = "Language";
 "LanguageScene.Section.AppLanguage" = "APP LANGUAGE";
 "LanguageScene.Cancel" = "Cancel";

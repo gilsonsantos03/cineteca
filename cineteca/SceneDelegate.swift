@@ -22,5 +22,10 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         self.window = window
         appDelegate.window = window
         window.makeKeyAndVisible()
+        appDelegate.openPendingMovieIfNeeded()
+    }
+
+    func sceneDidBecomeActive(_ scene: UIScene) {
+        (UIApplication.shared.delegate as? AppDelegate)?.synchronizeReleaseNotifications()
     }
 }

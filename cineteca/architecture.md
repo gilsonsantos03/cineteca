@@ -125,6 +125,20 @@ development and must be re-enabled before production. The server reads the user'
 rated movie IDs to exclude them, and stores only a hashed-UID daily-quota
 state.
 
+Release notifications are local and have no server component.
+`ReleaseNotificationRepository` is an actor that composes the watchlist
+(`MovieActivityRepositoryProtocol`) with TMDB release dates
+(`MovieRepositoryProtocol.fetchReleaseDate`) and owns the notices, read state and
+preference, stored in `UserDefaults` per Firebase UID. `synchronize()` calls run
+one at a time, so a watchlist change made during a sync is always picked up by the
+next one. `AppDependencies` triggers it on session and watchlist changes, and
+`SceneDelegate` when the app becomes active; scenes never trigger it. The
+repository posts `releaseNoticesDidChange`, which Home observes to update the premieres button
+and Premieres observes to reload its lists while visible.
+`ReleaseNotificationScheduler` (Application) is the only type that schedules
+through `UserNotifications`, because it needs localized text. `AppDelegate`
+handles notification taps and keeps the movie ID until the root is installed.
+
 The Lists scene reads the `MovieActivityRepositoryProtocol.fetchActivities()`
 snapshot and projects it into three presentation tabs: `isInWatchlist`,
 `isFavorite`, and `isRated` (the latter means a rating and `ratedAt` exist).
@@ -188,7 +202,8 @@ layout choices, and other visual concerns belong to the Presenter or View.
 
 Application preferences that are shared by repositories and Presentation belong
 in `Domain/Preferences`, not in `Domain/Models`. `AppLanguage` is a
-value-based configuration type, not an entity. The `Models` folder is
+value-based configuration type, not an entity, and so is
+`ReleaseNotificationPreference`. The `Models` folder is
 reserved for business entities and domain read models; `Preferences` makes the
 configuration role explicit.
 

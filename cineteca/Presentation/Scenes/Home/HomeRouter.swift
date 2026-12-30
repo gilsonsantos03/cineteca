@@ -6,6 +6,7 @@ protocol HomeRoutingLogic {
     func routeToMovieDetails(movieId: Int)
     func routeToMovieCatalog(category: MovieCollectionCategory, title: String)
     func routeToMovieRecommendation()
+    func routeToPremieres()
 }
 
 @MainActor
@@ -14,15 +15,18 @@ final class HomeRouter {
     private let movieDetailsBuilder: MovieDetailsBuilding
     private let movieCatalogBuilder: MovieCatalogBuilding
     private let movieRecommendationBuilder: MovieRecommendationBuilding
+    private let premieresBuilder: PremieresBuilding
 
     init(
         movieDetailsBuilder: MovieDetailsBuilding,
         movieCatalogBuilder: MovieCatalogBuilding,
-        movieRecommendationBuilder: MovieRecommendationBuilding
+        movieRecommendationBuilder: MovieRecommendationBuilding,
+        premieresBuilder: PremieresBuilding
     ) {
         self.movieDetailsBuilder = movieDetailsBuilder
         self.movieCatalogBuilder = movieCatalogBuilder
         self.movieRecommendationBuilder = movieRecommendationBuilder
+        self.premieresBuilder = premieresBuilder
     }
 }
 
@@ -50,6 +54,11 @@ extension HomeRouter: HomeRoutingLogic {
             category: category,
             title: title
         )
+        self.viewController?.navigationController?.pushViewController(viewController, animated: true)
+    }
+
+    func routeToPremieres() {
+        let viewController = premieresBuilder.makePremieres()
         self.viewController?.navigationController?.pushViewController(viewController, animated: true)
     }
 

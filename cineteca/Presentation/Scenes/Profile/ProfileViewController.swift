@@ -110,7 +110,9 @@ extension ProfileViewController: ProfileViewDelegate {
         case .legal:
             router.routeToLegal()
         case .notifications:
-            break
+            authGate.performAuthenticated { [weak self] in
+                self?.router.routeToNotificationSettings()
+            }
         }
     }
 

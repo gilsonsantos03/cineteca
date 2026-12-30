@@ -2,6 +2,7 @@ import UIKit
 import Cartography
 
 protocol FeaturedViewDelegate: AnyObject {
+    func didTapPremieres()
     func didRequestWatchTrailer(movieId: Int)
     func didTapWatchlist(movieId: Int, isInWatchlist: Bool)
     func didSelectMovie(id movieId: Int)
@@ -27,14 +28,25 @@ final class FeaturedView: UIView {
 
     private let gradientLayer = CAGradientLayer()
 
-    private lazy var notificationButton: UIButton = {
+    private lazy var premieresButton: UIButton = {
         let button = MinimumHitAreaButton(type: .system)
         let config = UIImage.SymbolConfiguration(pointSize: 20, weight: .medium)
-        button.setImage(UIImage(systemName: "bell", withConfiguration: config), for: .normal)
+        button.setImage(UIImage(systemName: "calendar", withConfiguration: config), for: .normal)
         button.tintColor = .white
         button.backgroundColor = UIColor.white.withAlphaComponent(0.15)
         button.layer.cornerRadius = 20
+        button.accessibilityLabel = Strings.PremieresScene.title
+        button.addTarget(self, action: #selector(didTapPremieres), for: .touchUpInside)
         return button
+    }()
+
+    private lazy var premieresIndicatorView: UIView = {
+        let view = UIView()
+        view.backgroundColor = .accentYellow
+        view.layer.cornerRadius = 5
+        view.isUserInteractionEnabled = false
+        view.isHidden = true
+        return view
     }()
 
     private lazy var tmdbBadgeLabel: UILabel = {
@@ -167,7 +179,8 @@ final class FeaturedView: UIView {
 
     private func setupSubviews() {
         addSubview(backdropImageView)
-        addSubview(notificationButton)
+        addSubview(premieresButton)
+        addSubview(premieresIndicatorView)
         tmdbBadgeView.addSubview(tmdbBadgeStack)
         addSubview(ratingYearRow)
         addSubview(titleLabel)
@@ -177,7 +190,8 @@ final class FeaturedView: UIView {
 
     private func setupConstraints() {
         constrainBackdropImageView()
-        constrainNotificationButton()
+        constrainPremieresButton()
+        constrainPremieresIndicatorView()
         constrainImdbBadgeStack()
         constrainActionButtonRow()
         constrainGenreChipStack()
@@ -195,12 +209,21 @@ final class FeaturedView: UIView {
         }
     }
 
-    private func constrainNotificationButton() {
-        constrain(notificationButton, self) { button, superview in
+    private func constrainPremieresButton() {
+        constrain(premieresButton, self) { button, superview in
             button.top == superview.safeAreaLayoutGuide.top + 12
             button.trailing == superview.trailing - 20
             button.width == 40
             button.height == 40
+        }
+    }
+
+    private func constrainPremieresIndicatorView() {
+        constrain(premieresIndicatorView, premieresButton) { indicator, button in
+            indicator.top == button.top + 1
+            indicator.trailing == button.trailing - 1
+            indicator.width == 10
+            indicator.height == 10
         }
     }
 
@@ -261,7 +284,15 @@ final class FeaturedView: UIView {
         }
     }
 
+    func updatePremieresIndicator(isVisible: Bool) {
+        premieresIndicatorView.isHidden = !isVisible
+    }
+
     // MARK: - Actions
+
+    @objc private func didTapPremieres() {
+        delegate?.didTapPremieres()
+    }
 
     private func didTapWatchTrailer() {
         guard let movieId else { return }

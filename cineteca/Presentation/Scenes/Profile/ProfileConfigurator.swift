@@ -8,6 +8,7 @@ final class ProfileConfigurator {
         editProfileBuilder: EditProfileBuilding,
         myReviewsBuilder: MyReviewsBuilding,
         accountBuilder: AccountBuilding,
+        notificationSettingsBuilder: NotificationSettingsBuilding,
         languageBuilder: LanguageBuilding,
         legalBuilder: LegalBuilding,
         authGate: AuthenticationGateProtocol,
@@ -23,6 +24,7 @@ final class ProfileConfigurator {
             editProfileBuilder: editProfileBuilder,
             myReviewsBuilder: myReviewsBuilder,
             accountBuilder: accountBuilder,
+            notificationSettingsBuilder: notificationSettingsBuilder,
             languageBuilder: languageBuilder,
             legalBuilder: legalBuilder
         )

@@ -67,6 +67,18 @@ enum HomeModels {
         }
     }
 
+    enum FetchPremieresStatus {
+        struct Request {}
+
+        struct Response {
+            let hasUnreadNotices: Bool
+        }
+
+        struct ViewModel {
+            let isIndicatorVisible: Bool
+        }
+    }
+
     enum WatchTrailer {
         struct Request {
             let movieId: Int

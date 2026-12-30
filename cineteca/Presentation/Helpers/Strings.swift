@@ -390,6 +390,48 @@ enum Strings {
         }
     }
 
+    enum PremieresScene {
+        static var title: String { Localization.string("PremieresScene.Title") }
+        static var empty: String { Localization.string("PremieresScene.Empty") }
+
+        enum Activation {
+            static var message: String { Localization.string("PremieresScene.Activation.Message") }
+            static var button: String { Localization.string("PremieresScene.Activation.Button") }
+        }
+
+        enum Upcoming {
+            static var title: String { Localization.string("PremieresScene.Upcoming.Title") }
+            static var tomorrow: String { Localization.string("PremieresScene.Upcoming.Tomorrow") }
+            static var dateFormat: String { Localization.string("PremieresScene.Upcoming.Date.Format") }
+        }
+
+        enum Release {
+            static var title: String { Localization.string("PremieresScene.Release.Title") }
+            static var today: String { Localization.string("PremieresScene.Release.Today") }
+            static var yesterday: String { Localization.string("PremieresScene.Release.Yesterday") }
+            static var dateFormat: String { Localization.string("PremieresScene.Release.Date.Format") }
+        }
+
+        enum Push {
+            static var title: String { Localization.string("PremieresScene.Push.Title") }
+            static var bodyFormat: String { Localization.string("PremieresScene.Push.Body.Format") }
+        }
+    }
+
+    enum NotificationSettingsScene {
+        static var title: String { Localization.string("NotificationSettingsScene.Title") }
+
+        enum Release {
+            static var title: String { Localization.string("NotificationSettingsScene.Release.Title") }
+            static var description: String { Localization.string("NotificationSettingsScene.Release.Description") }
+        }
+
+        enum Denied {
+            static var message: String { Localization.string("NotificationSettingsScene.Denied.Message") }
+            static var button: String { Localization.string("NotificationSettingsScene.Denied.Button") }
+        }
+    }
+
     enum LanguageScene {
         static var title: String { Localization.string("LanguageScene.Title") }
 

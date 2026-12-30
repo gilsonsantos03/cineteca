@@ -88,6 +88,26 @@ struct ReleaseDatesCountryResponse: Decodable, Sendable {
 
 struct ReleaseDateResponse: Decodable, Sendable {
     let certification: String
+    let releaseDate: String?
+    let type: Int?
+}
+
+extension ReleaseDatesCountryResponse {
+    private static let theatricalTypes = [3, 2]
+    private static let digitalType = 4
+
+    var publicReleaseDate: Date? {
+        (Self.theatricalTypes + [Self.digitalType]).lazy
+            .compactMap(earliestDate)
+            .first
+    }
+
+    private func earliestDate(ofType type: Int) -> Date? {
+        releaseDates
+            .filter { $0.type == type }
+            .compactMap { $0.releaseDate.flatMap(TMDBDate.day) }
+            .min()
+    }
 }
 
 extension MovieDetailsResponse {

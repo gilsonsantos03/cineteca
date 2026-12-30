@@ -44,6 +44,16 @@ protocol AccountBuilding {
 }
 
 @MainActor
+protocol PremieresBuilding {
+    func makePremieres() -> UIViewController
+}
+
+@MainActor
+protocol NotificationSettingsBuilding {
+    func makeNotificationSettings() -> UIViewController
+}
+
+@MainActor
 protocol LanguageBuilding {
     func makeLanguage() -> UIViewController
 }

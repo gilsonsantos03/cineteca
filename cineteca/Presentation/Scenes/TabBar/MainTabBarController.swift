@@ -9,6 +9,9 @@ final class MainTabBarController: UITabBarController {
     private let movieDetailsBuilder: MovieDetailsBuilding
     private let movieCatalogBuilder: MovieCatalogBuilding
     private let movieRecommendationBuilder: MovieRecommendationBuilding
+    private let premieresBuilder: PremieresBuilding
+    private let notificationSettingsBuilder: NotificationSettingsBuilding
+    private let notificationRepository: ReleaseNotificationRepositoryProtocol
     private let listsBuilder: ListsBuilding
     private let editProfileBuilder: EditProfileBuilding
     private let myReviewsBuilder: MyReviewsBuilding
@@ -27,6 +30,9 @@ final class MainTabBarController: UITabBarController {
         movieDetailsBuilder: MovieDetailsBuilding,
         movieCatalogBuilder: MovieCatalogBuilding,
         movieRecommendationBuilder: MovieRecommendationBuilding,
+        premieresBuilder: PremieresBuilding,
+        notificationSettingsBuilder: NotificationSettingsBuilding,
+        notificationRepository: ReleaseNotificationRepositoryProtocol,
         listsBuilder: ListsBuilding,
         editProfileBuilder: EditProfileBuilding,
         myReviewsBuilder: MyReviewsBuilding,
@@ -44,6 +50,9 @@ final class MainTabBarController: UITabBarController {
         self.movieDetailsBuilder = movieDetailsBuilder
         self.movieCatalogBuilder = movieCatalogBuilder
         self.movieRecommendationBuilder = movieRecommendationBuilder
+        self.premieresBuilder = premieresBuilder
+        self.notificationSettingsBuilder = notificationSettingsBuilder
+        self.notificationRepository = notificationRepository
         self.listsBuilder = listsBuilder
         self.editProfileBuilder = editProfileBuilder
         self.myReviewsBuilder = myReviewsBuilder
@@ -89,9 +98,11 @@ final class MainTabBarController: UITabBarController {
             repository: repository,
             genreRepository: genreRepository,
             activityRepository: movieActivityRepository,
+            notificationRepository: notificationRepository,
             movieDetailsBuilder: movieDetailsBuilder,
             movieCatalogBuilder: movieCatalogBuilder,
             movieRecommendationBuilder: movieRecommendationBuilder,
+            premieresBuilder: premieresBuilder,
             authGate: authGate
         )
         homeVC.tabBarItem = UITabBarItem(title: Strings.TabBar.home, image: UIImage(systemName: "house"), selectedImage: UIImage(systemName: "house.fill"))
@@ -128,6 +139,7 @@ final class MainTabBarController: UITabBarController {
             editProfileBuilder: editProfileBuilder,
             myReviewsBuilder: myReviewsBuilder,
             accountBuilder: accountBuilder,
+            notificationSettingsBuilder: notificationSettingsBuilder,
             languageBuilder: languageBuilder,
             legalBuilder: legalBuilder,
             authGate: authGate,

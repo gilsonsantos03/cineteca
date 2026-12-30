@@ -92,6 +92,21 @@ final class MovieRepository: MovieRepositoryProtocol {
         )
     }
 
+    func fetchReleaseDate(for movieId: Int) async throws -> Date? {
+        let response: ReleaseDatesResponse = try await networkService.request(
+            MovieEndpoint.releaseDates(movieId: movieId)
+        )
+        let regionalRelease = response.results.first { $0.iso31661 == regionCode }
+        if let releaseDate = regionalRelease?.publicReleaseDate {
+            return releaseDate
+        }
+
+        let details: MovieDetailsResponse = try await networkService.request(
+            MovieEndpoint.details(movieId: movieId)
+        )
+        return details.releaseDate.flatMap(TMDBDate.day)
+    }
+
     func fetchTrailerKey(for movieId: Int) async throws -> String? {
         let response: VideoListResponse = try await networkService.request(
             MovieEndpoint.videos(movieId: movieId)

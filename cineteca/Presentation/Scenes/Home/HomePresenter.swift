@@ -6,6 +6,7 @@ protocol HomePresentationLogic {
     func presentWatchTrailer(response: HomeModels.WatchTrailer.Response)
     func presentFetchWatchlist(response: HomeModels.FetchWatchlist.Response)
     func presentDidTapWatchlist(response: HomeModels.DidTapWatchlist.Response)
+    func presentFetchPremieresStatus(response: HomeModels.FetchPremieresStatus.Response)
 }
 
 final class HomePresenter {
@@ -63,6 +64,12 @@ extension HomePresenter: HomePresentationLogic {
 
     func presentFetchWatchlist(response: HomeModels.FetchWatchlist.Response) {
         view?.displayFetchWatchlist(viewModel: .init(isInWatchlist: response.featuredIsInWatchlist))
+    }
+
+    func presentFetchPremieresStatus(response: HomeModels.FetchPremieresStatus.Response) {
+        view?.displayFetchPremieresStatus(
+            viewModel: .init(isIndicatorVisible: response.hasUnreadNotices)
+        )
     }
 
     func presentDidTapWatchlist(response: HomeModels.DidTapWatchlist.Response) {

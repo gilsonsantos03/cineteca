@@ -5,6 +5,7 @@ import Foundation
 final class FirestoreMovieActivityRepository: MovieActivityRepositoryProtocol, @unchecked Sendable {
     private let firestore: Firestore
     private let activitiesCache = UserScopedCache<[MovieActivity]>()
+    var onWatchlistChange: (@Sendable () -> Void)?
 
     init(firestore: Firestore = .firestore()) {
         self.firestore = firestore
@@ -102,6 +103,7 @@ final class FirestoreMovieActivityRepository: MovieActivityRepositoryProtocol, @
             "isInWatchlist": isInWatchlist,
             "updatedAt": Timestamp(date: Date())
         ])
+        onWatchlistChange?()
         return try await fetchLatestActivity(for: movieId)
     }
 

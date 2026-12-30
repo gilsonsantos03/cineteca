@@ -6,9 +6,11 @@ final class HomeConfigurator {
         repository: MovieRepositoryProtocol,
         genreRepository: GenreRepositoryProtocol,
         activityRepository: MovieActivityRepositoryProtocol,
+        notificationRepository: ReleaseNotificationRepositoryProtocol,
         movieDetailsBuilder: MovieDetailsBuilding,
         movieCatalogBuilder: MovieCatalogBuilding,
         movieRecommendationBuilder: MovieRecommendationBuilding,
+        premieresBuilder: PremieresBuilding,
         authGate: AuthenticationGateProtocol
     ) -> UIViewController {
         let presenter = HomePresenter()
@@ -16,12 +18,14 @@ final class HomeConfigurator {
             presenter: presenter,
             repository: repository,
             genreRepository: genreRepository,
-            activityRepository: activityRepository
+            activityRepository: activityRepository,
+            notificationRepository: notificationRepository
         )
         let router = HomeRouter(
             movieDetailsBuilder: movieDetailsBuilder,
             movieCatalogBuilder: movieCatalogBuilder,
-            movieRecommendationBuilder: movieRecommendationBuilder
+            movieRecommendationBuilder: movieRecommendationBuilder,
+            premieresBuilder: premieresBuilder
         )
         let view = HomeView()
         let viewController = HomeViewController(

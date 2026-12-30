@@ -8,14 +8,17 @@ final class FirestoreUserRepository: UserRepositoryProtocol, @unchecked Sendable
 
     private let firestore: Firestore
     private let activityRepository: FirestoreMovieActivityRepository
+    private let notificationRepository: ReleaseNotificationRepositoryProtocol
     private let cache = UserScopedCache<User>()
 
     init(
         firestore: Firestore = .firestore(),
-        activityRepository: FirestoreMovieActivityRepository
+        activityRepository: FirestoreMovieActivityRepository,
+        notificationRepository: ReleaseNotificationRepositoryProtocol
     ) {
         self.firestore = firestore
         self.activityRepository = activityRepository
+        self.notificationRepository = notificationRepository
     }
 
     func cachedCurrentUser() -> User? {
@@ -159,6 +162,7 @@ final class FirestoreUserRepository: UserRepositoryProtocol, @unchecked Sendable
         batch.deleteDocument(userDocument)
         try await batch.commit()
         cache.clear()
+        await notificationRepository.deleteData(for: userID)
     }
 
     private func claimUsername(

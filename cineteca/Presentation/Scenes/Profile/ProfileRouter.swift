@@ -6,6 +6,7 @@ protocol ProfileRoutingLogic {
     func routeToMovieDetails(movieId: Int)
     func routeToMyReviews()
     func routeToAccount()
+    func routeToNotificationSettings()
     func routeToLanguage()
     func routeToLegal()
 }
@@ -17,6 +18,7 @@ final class ProfileRouter: ProfileRoutingLogic {
     private let editProfileBuilder: EditProfileBuilding
     private let myReviewsBuilder: MyReviewsBuilding
     private let accountBuilder: AccountBuilding
+    private let notificationSettingsBuilder: NotificationSettingsBuilding
     private let languageBuilder: LanguageBuilding
     private let legalBuilder: LegalBuilding
 
@@ -25,6 +27,7 @@ final class ProfileRouter: ProfileRoutingLogic {
         editProfileBuilder: EditProfileBuilding,
         myReviewsBuilder: MyReviewsBuilding,
         accountBuilder: AccountBuilding,
+        notificationSettingsBuilder: NotificationSettingsBuilding,
         languageBuilder: LanguageBuilding,
         legalBuilder: LegalBuilding
     ) {
@@ -32,6 +35,7 @@ final class ProfileRouter: ProfileRoutingLogic {
         self.editProfileBuilder = editProfileBuilder
         self.myReviewsBuilder = myReviewsBuilder
         self.accountBuilder = accountBuilder
+        self.notificationSettingsBuilder = notificationSettingsBuilder
         self.languageBuilder = languageBuilder
         self.legalBuilder = legalBuilder
     }
@@ -54,6 +58,11 @@ final class ProfileRouter: ProfileRoutingLogic {
     func routeToMyReviews() {
         let myReviewsViewController = myReviewsBuilder.makeMyReviews()
         viewController?.navigationController?.pushViewController(myReviewsViewController, animated: true)
+    }
+
+    func routeToNotificationSettings() {
+        let settingsViewController = notificationSettingsBuilder.makeNotificationSettings()
+        viewController?.navigationController?.pushViewController(settingsViewController, animated: true)
     }
 
     func routeToLanguage() {

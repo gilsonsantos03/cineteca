@@ -1,3 +1,4 @@
+import FirebaseAuth
 import Foundation
 import UIKit
 
@@ -10,6 +11,7 @@ final class AppDependencies {
     let userRepository: UserRepositoryProtocol
     let statsRepository: StatsRepositoryProtocol
     let languageRepository: LanguageRepositoryProtocol
+    let releaseNotificationRepository: ReleaseNotificationRepositoryProtocol
     let movieReviewSheetFactory: MovieReviewSheetBuilding
     let authRepository: AuthRepositoryProtocol
     let authenticationCoordinator: AuthenticationCoordinator
@@ -21,7 +23,20 @@ final class AppDependencies {
         self.movieRepository = MovieRepository(networkService: networkService)
         let activityRepository = FirestoreMovieActivityRepository()
         self.movieActivityRepository = activityRepository
-        let userRepository = FirestoreUserRepository(activityRepository: activityRepository)
+        let notificationRepository = ReleaseNotificationRepository(
+            activityRepository: activityRepository,
+            movieRepository: movieRepository,
+            scheduler: ReleaseNotificationScheduler(),
+            currentUserID: { Auth.auth().currentUser?.uid }
+        )
+        self.releaseNotificationRepository = notificationRepository
+        activityRepository.onWatchlistChange = {
+            Task { await notificationRepository.synchronize() }
+        }
+        let userRepository = FirestoreUserRepository(
+            activityRepository: activityRepository,
+            notificationRepository: notificationRepository
+        )
         self.userRepository = userRepository
         self.statsRepository = FirestoreStatsRepository(activityRepository: activityRepository)
         self.movieReviewSheetFactory = MovieReviewSheetFactory()
@@ -37,6 +52,14 @@ final class AppDependencies {
                 AppDependencies.topViewController(from: nil)
             }
         )
+        observeSession()
+    }
+
+    private func observeSession() {
+        let notificationRepository = releaseNotificationRepository
+        _ = Auth.auth().addStateDidChangeListener { _, _ in
+            Task { await notificationRepository.synchronize() }
+        }
     }
 
     private static var keyWindow: UIWindow? {
@@ -100,6 +123,9 @@ extension AppDependencies {
             movieDetailsBuilder: self,
             movieCatalogBuilder: self,
             movieRecommendationBuilder: self,
+            premieresBuilder: self,
+            notificationSettingsBuilder: self,
+            notificationRepository: releaseNotificationRepository,
             listsBuilder: self,
             editProfileBuilder: self,
             myReviewsBuilder: self,
@@ -121,6 +147,8 @@ extension AppDependencies:
     MyReviewsBuilding,
     ListsBuilding,
     AccountBuilding,
+    PremieresBuilding,
+    NotificationSettingsBuilding,
     LanguageBuilding,
     LegalBuilding,
     LegalDocumentBuilding {
@@ -198,6 +226,20 @@ extension AppDependencies:
             userRepository: userRepository,
             authRepository: authRepository,
             authGate: authenticationCoordinator
+        )
+    }
+
+    func makePremieres() -> UIViewController {
+        PremieresConfigurator.resolve(
+            notificationRepository: releaseNotificationRepository,
+            movieDetailsBuilder: self,
+            notificationSettingsBuilder: self
+        )
+    }
+
+    func makeNotificationSettings() -> UIViewController {
+        NotificationSettingsConfigurator.resolve(
+            notificationRepository: releaseNotificationRepository
         )
     }
 

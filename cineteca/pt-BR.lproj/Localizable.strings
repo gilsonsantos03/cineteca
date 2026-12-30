@@ -271,6 +271,25 @@
 "ChangePasswordScene.Error.GenericTitle" = "Algo deu errado";
 "ChangePasswordScene.Error.GenericMessage" = "Não foi possível atualizar sua senha. Tente novamente.";
 
+"PremieresScene.Title" = "Estreias";
+"PremieresScene.Empty" = "Adicione à sua watchlist filmes que ainda vão estrear e veja aqui quando eles chegarem.";
+"PremieresScene.Activation.Message" = "Receba um aviso no iPhone quando um filme da sua watchlist estrear.";
+"PremieresScene.Activation.Button" = "Ativar avisos";
+"PremieresScene.Upcoming.Title" = "Aguardando estreia";
+"PremieresScene.Upcoming.Tomorrow" = "Estreia amanhã";
+"PremieresScene.Upcoming.Date.Format" = "Estreia em %@";
+"PremieresScene.Release.Title" = "Já estrearam";
+"PremieresScene.Release.Today" = "Estreou hoje";
+"PremieresScene.Release.Yesterday" = "Estreou ontem";
+"PremieresScene.Release.Date.Format" = "Estreou em %@";
+"PremieresScene.Push.Title" = "Dia de estreia";
+"PremieresScene.Push.Body.Format" = "%@, da sua watchlist, estreia hoje.";
+"NotificationSettingsScene.Title" = "Notificações";
+"NotificationSettingsScene.Release.Title" = "Estreias da minha watchlist";
+"NotificationSettingsScene.Release.Description" = "Avisamos às 10h do dia em que um filme da sua watchlist estrear.";
+"NotificationSettingsScene.Denied.Message" = "As notificações do Cineteca estão bloqueadas. Libere nos Ajustes do iPhone para receber os avisos.";
+"NotificationSettingsScene.Denied.Button" = "Abrir Ajustes";
+
 "LanguageScene.Title" = "Idioma";
 "LanguageScene.Section.AppLanguage" = "IDIOMA DO APP";
 "LanguageScene.Cancel" = "Cancelar";

@@ -2,6 +2,7 @@ import UIKit
 import Cartography
 
 protocol HomeContentViewDelegate: AnyObject {
+    func didTapPremieres()
     func didRequestRefresh()
     func didSelectGenre(at index: Int)
     func didRequestWatchTrailer(movieId: Int)
@@ -148,6 +149,10 @@ final class HomeContentView: UIView {
         featuredView.updateWatchlist(isInWatchlist: isInWatchlist, animated: animated)
     }
 
+    func updatePremieresIndicator(isVisible: Bool) {
+        featuredView.updatePremieresIndicator(isVisible: isVisible)
+    }
+
     // MARK: - Actions
 
     @objc private func didPullToRefresh() {
@@ -177,6 +182,10 @@ extension HomeContentView: ChipFilterViewDelegate {
 // MARK: - FeaturedViewDelegate, MovieSectionViewDelegate
 
 extension HomeContentView: FeaturedViewDelegate, MovieSectionViewDelegate {
+    func didTapPremieres() {
+        delegate?.didTapPremieres()
+    }
+
     func didRequestWatchTrailer(movieId: Int) {
         delegate?.didRequestWatchTrailer(movieId: movieId)
     }

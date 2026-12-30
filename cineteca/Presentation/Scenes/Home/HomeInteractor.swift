@@ -7,6 +7,7 @@ protocol HomeBusinessLogic {
     func fetchWatchlist(request: HomeModels.FetchWatchlist.Request)
     func watchTrailer(request: HomeModels.WatchTrailer.Request)
     func didTapWatchlist(request: HomeModels.DidTapWatchlist.Request)
+    func fetchPremieresStatus(request: HomeModels.FetchPremieresStatus.Request)
 }
 
 final class HomeInteractor {
@@ -14,6 +15,7 @@ final class HomeInteractor {
     private let repository: MovieRepositoryProtocol
     private let genreRepository: GenreRepositoryProtocol
     private let activityRepository: MovieActivityRepositoryProtocol
+    private let notificationRepository: ReleaseNotificationRepositoryProtocol
 
     private var cachedHomeContent: CachedHomeContent?
     private var sortedGenres: [Genre] = []
@@ -23,12 +25,14 @@ final class HomeInteractor {
         presenter: HomePresentationLogic,
         repository: MovieRepositoryProtocol,
         genreRepository: GenreRepositoryProtocol,
-        activityRepository: MovieActivityRepositoryProtocol
+        activityRepository: MovieActivityRepositoryProtocol,
+        notificationRepository: ReleaseNotificationRepositoryProtocol
     ) {
         self.presenter = presenter
         self.repository = repository
         self.genreRepository = genreRepository
         self.activityRepository = activityRepository
+        self.notificationRepository = notificationRepository
     }
 }
 
@@ -109,6 +113,17 @@ extension HomeInteractor: HomeBusinessLogic {
                     cachedHomeContent?.watchlistByMovieID[request.movieId] = activity.isInWatchlist
                 }
                 presenter.presentDidTapWatchlist(response: response)
+            }
+        }
+    }
+
+    func fetchPremieresStatus(request: HomeModels.FetchPremieresStatus.Request) {
+        Task {
+            let hasUnreadNotices = await notificationRepository.hasUnreadNotices()
+            await MainActor.run {
+                presenter.presentFetchPremieresStatus(
+                    response: .init(hasUnreadNotices: hasUnreadNotices)
+                )
             }
         }
     }
