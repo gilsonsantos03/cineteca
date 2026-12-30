@@ -17,6 +17,11 @@ final class EditProfileInteractor {
 
 extension EditProfileInteractor: EditProfileBusinessLogic {
     func fetchProfile(request: EditProfileModels.FetchProfile.Request) {
+        if let cachedUser = userRepository.cachedCurrentUser() {
+            presenter.presentFetchProfile(response: .content(cachedUser))
+            return
+        }
+
         presenter.presentLoading()
         Task {
             let response: EditProfileModels.FetchProfile.Response

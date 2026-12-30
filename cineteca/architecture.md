@@ -81,12 +81,14 @@ Repositories that back tab scenes keep their last result in memory with
 `cachedCurrentUser()`, `MovieActivityRepository` exposes `cachedActivities()` and
 `StatsRepository` exposes `cachedFilmStatsHistory()` (also discarded when the
 calendar year changes). These caches are read-only snapshots of the last fetch:
-writes do not update them, and scenes always refetch after rendering the cached
-value. Interactors keep only scene state (selected tab, period or genre) and read
+writes do not update them, and read-only scenes always refetch after rendering the
+cached value. Edit Profile is the exception: it fills its form from
+`cachedCurrentUser()` and fetches only when there is no cached value, so a late
+response cannot overwrite user input. Interactors keep only scene state (selected tab, period or genre) and read
 data back from the repository cache instead of holding their own copy. A cached value is only returned
 while that UID is still signed in, so it is hidden after sign-out and never served
 to another account, without scene involvement; account deletion clears the user
-cache. Scenes use the
+cache. Read-only scenes use the
 cache to render immediately and still fetch to revalidate. A fetch that finishes
 after the session changed throws `AuthenticationError.userNotAuthenticated` instead
 of returning or caching the previous account.

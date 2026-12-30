@@ -355,7 +355,8 @@ Firestore, separados por UID:
   conta recém-criada e os dados temporários são removidos para que o usuário
   possa tentar novamente.
 - O filme favorito do perfil é definido no Edit Profile, usando a busca em um diálogo, e só é persistido quando o usuário toca em “Salvar alterações”, independentemente do favorito de uma atividade de filme.
-- O card de filme favorito no Perfil é clicável e navega para Movie Details.
+- Com um filme favorito definido, o card no Perfil é clicável e navega para Movie Details. Sem filme, o card não é clicável e orienta o usuário a tocar no lápis para escolher um em Edit Profile.
+- Edit Profile abre preenchido com o perfil em cache, sem loading e sem nova busca; o loading e a busca só ocorrem quando não há cache. Diferentemente das telas de leitura, ele não atualiza em segundo plano, para não sobrescrever o que o usuário está digitando. Por isso, uma alteração feita em outro aparelho pode não aparecer se o Perfil ainda não tiver sido atualizado.
 - Movie Details usa “Curtir”/“Like” para a atividade consumida pela cena Lists; isso é separado do filme favorito do perfil.
 - A cena Lists exibe as atividades em três abas: Watchlist (`isInWatchlist`), Curtidos/Favorites (`isFavorite`) e Rated (`isRated`).
 - Tocar em um card abre Movie Details. A lixeira remove o filme da lista atual; em Rated, desfaz a avaliação, remove o favorito dependente e exclui a review associada.

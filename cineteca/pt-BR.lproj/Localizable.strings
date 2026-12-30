@@ -201,7 +201,7 @@
 "ProfileScene.Error.RetryButton.Text" = "Tentar novamente";
 "ProfileScene.SignOut.Text" = "Sair";
 "ProfileScene.FavoriteFilm.Badge" = "MEU FILME FAVORITO";
-"ProfileScene.FavoriteFilm.Empty" = "Você ainda não escolheu um filme favorito.";
+"ProfileScene.FavoriteFilm.Empty" = "Toque no lápis acima para escolher seu filme favorito";
 "ProfileScene.RecentReviews.Title" = "Reviews recentes";
 "ProfileScene.RecentReviews.SeeAll" = "Ver tudo";
 "ProfileScene.RecentReviews.Empty" = "Você ainda não tem reviews. Avalie um filme para vê-las aqui.";

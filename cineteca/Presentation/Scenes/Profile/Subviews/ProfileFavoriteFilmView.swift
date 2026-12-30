@@ -133,12 +133,28 @@ final class ProfileFavoriteFilmView: UIView {
 
     func configure(viewModel: ProfileModels.FavoriteFilmViewModel) {
         movieId = viewModel.movieId
-        titleLabel.text = viewModel.title.isEmpty
-            ? Strings.ProfileScene.FavoriteFilm.empty
-            : viewModel.title
-        titleLabel.textColor = viewModel.movieId == nil ? .textSecondary : .textPrimary
         isUserInteractionEnabled = viewModel.movieId != nil
         backdropImageView.loadImage(from: viewModel.backdropURL)
+
+        if viewModel.movieId == nil {
+            showEmptyTitle()
+        } else {
+            showFilmTitle(viewModel.title)
+        }
+    }
+
+    private func showEmptyTitle() {
+        titleLabel.text = Strings.ProfileScene.FavoriteFilm.empty
+        titleLabel.font = .systemFont(ofSize: 16, weight: .semibold)
+        titleLabel.textColor = .textSecondary
+        titleLabel.numberOfLines = 0
+    }
+
+    private func showFilmTitle(_ title: String) {
+        titleLabel.text = title
+        titleLabel.font = .systemFont(ofSize: 20, weight: .bold)
+        titleLabel.textColor = .textPrimary
+        titleLabel.numberOfLines = 1
     }
 
     @objc private func didTapFavoriteFilm() {
