@@ -20,6 +20,13 @@ final class SearchView: UIView {
     private lazy var searchBarView = SearchBarView()
     private lazy var searchContentView = SearchContentView()
 
+    private lazy var dismissKeyboardTapGesture: UITapGestureRecognizer = {
+        let gesture = UITapGestureRecognizer(target: self, action: #selector(dismissKeyboard))
+        gesture.cancelsTouchesInView = false
+        gesture.delegate = self
+        return gesture
+    }()
+
     // MARK: - Initialization
 
     override init(frame: CGRect) {
@@ -35,6 +42,7 @@ final class SearchView: UIView {
         backgroundColor = .appBackground
         searchBarView.delegate = self
         searchContentView.delegate = self
+        addGestureRecognizer(dismissKeyboardTapGesture)
         setupSubviews()
         setupConstraints()
     }
@@ -79,6 +87,30 @@ final class SearchView: UIView {
     func showError() {
         searchContentView.showError()
     }
+
+    // MARK: - Actions
+
+    @objc private func dismissKeyboard() {
+        endEditing(true)
+    }
+}
+
+// MARK: - UIGestureRecognizerDelegate
+
+extension SearchView: UIGestureRecognizerDelegate {
+    func gestureRecognizer(
+        _ gestureRecognizer: UIGestureRecognizer,
+        shouldReceive touch: UITouch
+    ) -> Bool {
+        var touchedView = touch.view
+        while let view = touchedView {
+            guard !(view is UITextField) else {
+                return false
+            }
+            touchedView = view.superview
+        }
+        return true
+    }
 }
 
 // MARK: - SearchBarViewDelegate
@@ -93,6 +125,7 @@ extension SearchView: SearchBarViewDelegate {
     }
 
     func didTapFilter() {
+        endEditing(true)
         delegate?.didTapFilter()
     }
 }

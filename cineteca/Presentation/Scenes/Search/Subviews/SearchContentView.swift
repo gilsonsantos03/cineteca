@@ -36,6 +36,7 @@ final class SearchContentView: UIView {
         let collectionView = UICollectionView(frame: .zero, collectionViewLayout: layout)
         collectionView.backgroundColor = .clear
         collectionView.showsVerticalScrollIndicator = false
+        collectionView.keyboardDismissMode = .onDrag
         collectionView.register(SearchMovieGridCell.self, forCellWithReuseIdentifier: SearchMovieGridCell.reuseId)
         collectionView.dataSource = self
         collectionView.delegate = self

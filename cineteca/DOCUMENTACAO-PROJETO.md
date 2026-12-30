@@ -368,7 +368,7 @@ Firestore, separados por UID:
 - Nas telas abertas dentro das abas, arrastar a partir da borda esquerda volta para a tela anterior, com o mesmo efeito do botão de voltar: alterações não salvas são descartadas.
 - Ao curtir um filme ou adicioná-lo à watchlist, o ícone do botão faz uma animação curta, que não ocorre com Reduzir Movimento ativo.
 - Na avaliação, cada mudança de nota responde com uma vibração curta de seleção.
-- O campo de busca mostra um botão para limpar o texto durante a edição.
+- O campo de busca mostra um botão para limpar o texto durante a edição. Tocar fora do campo, rolar os resultados ou abrir os filtros fecha o teclado.
 - O app responde com vibração quando uma ação é concluída: leve ao curtir, alterar a watchlist ou remover de Listas, de sucesso ao salvar uma avaliação e de erro quando uma dessas ações falha. A vibração segue os ajustes do iOS e não ocorre em aparelhos sem suporte.
 - Botões de ícone pequenos, como voltar, fechar, editar e lixeira, têm área de toque de até 44x44 pt, maior que o desenho visível.
 - Quando não há reviews, o Perfil exibe um estado vazio na seção de reviews e “Minhas reviews” exibe um estado vazio próprio; no Perfil, “Ver tudo” fica oculto.
