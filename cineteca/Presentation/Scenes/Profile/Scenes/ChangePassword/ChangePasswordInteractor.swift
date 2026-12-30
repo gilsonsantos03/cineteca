@@ -20,12 +20,12 @@ extension ChangePasswordInteractor: ChangePasswordBusinessLogic {
         let newPassword = request.newPassword.trimmingCharacters(in: .whitespacesAndNewlines)
         let confirmPassword = request.confirmPassword.trimmingCharacters(in: .whitespacesAndNewlines)
 
-        if newPassword.count < minimumPasswordLength {
+        guard newPassword.count >= minimumPasswordLength else {
             presenter.presentUpdatePassword(response: .passwordTooShort)
             return
         }
 
-        if newPassword != confirmPassword {
+        guard newPassword == confirmPassword else {
             presenter.presentUpdatePassword(response: .passwordMismatch)
             return
         }

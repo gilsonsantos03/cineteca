@@ -239,7 +239,7 @@ final class MovieRecommendationInputView: UIView {
     // MARK: - Helpers
 
     private var currentMode: MovieRecommendationMode {
-        if selectedModeIndex == 0 {
+        guard selectedModeIndex != 0 else {
             return .moment(promptTextView.text ?? "")
         }
 

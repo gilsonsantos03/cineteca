@@ -35,8 +35,8 @@ enum AppLanguage: String, CaseIterable, Sendable {
 
     static func fromSystemLocale() -> AppLanguage {
         let preferred = Locale.preferredLanguages.first ?? AppLanguage.enUS.localeIdentifier
-        if preferred.hasPrefix("pt") { return .ptBR }
-        return .enUS
+        guard preferred.hasPrefix("pt") else { return .enUS }
+        return .ptBR
     }
 
     static func bundle(for language: AppLanguage) -> Bundle {

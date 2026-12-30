@@ -7,10 +7,10 @@ final class FirebaseAppCheckProviderFactory: NSObject, AppCheckProviderFactory {
         #if DEBUG
         return AppCheckDebugProvider(app: app)
         #else
-        if #available(iOS 14.0, *) {
-            return AppAttestProvider(app: app)
+        guard #available(iOS 14.0, *) else {
+            return DeviceCheckProvider(app: app)
         }
-        return DeviceCheckProvider(app: app)
+        return AppAttestProvider(app: app)
         #endif
     }
 }

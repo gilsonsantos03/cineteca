@@ -118,7 +118,7 @@ extension SearchInteractor: SearchBusinessLogic {
         }
         let trimmedQuery = currentQuery.trimmingCharacters(in: .whitespacesAndNewlines)
 
-        if trimmedQuery.isEmpty, !filters.hasActiveFilters {
+        guard !trimmedQuery.isEmpty || filters.hasActiveFilters else {
             await loadSuggestedContent()
             return
         }

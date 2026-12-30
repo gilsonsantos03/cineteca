@@ -132,8 +132,8 @@ final class FirestoreStatsRepository: StatsRepositoryProtocol, @unchecked Sendab
             result[name, default: 0] += 1
         }
         let top = counts.max {
-            if $0.value == $1.value { return $0.key > $1.key }
-            return $0.value < $1.value
+            guard $0.value == $1.value else { return $0.value < $1.value }
+            return $0.key > $1.key
         }
         return PersonStat(name: top?.key ?? "", filmsWatched: top?.value ?? 0, profileURL: nil)
     }

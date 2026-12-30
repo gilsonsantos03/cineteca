@@ -128,7 +128,8 @@ extension MovieRecommendationViewController: MovieRecommendationViewDelegate {
 
 extension MovieRecommendationViewController: SearchSelectionDelegate {
     func didSelectMovie(movieId: Int, title: String, backdropURL: URL?) {
-        if let existingIndex = selectedMovies.firstIndex(where: { $0.id == movieId }), existingIndex != selectionSlot {
+        let existingIndex = selectedMovies.firstIndex { $0.id == movieId }
+        guard existingIndex == nil || existingIndex == selectionSlot else {
             let alert = UIAlertController(
                 title: Strings.MovieRecommendationScene.duplicateMovieTitle,
                 message: Strings.MovieRecommendationScene.duplicateMovieMessage,

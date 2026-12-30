@@ -144,9 +144,9 @@ extension MovieDetailsPresenter: MovieDetailsPresentationLogic {
 
     private func formatCertification(_ certification: String?) -> String? {
         guard let certification, !certification.isEmpty else { return nil }
-        if certification.allSatisfy(\.isNumber) {
-            return Strings.MovieDetailsScene.Certification.age(certification)
+        guard certification.allSatisfy(\.isNumber) else {
+            return certification
         }
-        return certification
+        return Strings.MovieDetailsScene.Certification.age(certification)
     }
 }

@@ -198,7 +198,7 @@ extension HomeInteractor: HomeBusinessLogic {
 
     private func resolveFeatured(from content: CachedHomeContent, genre: Genre?) -> Movie? {
         guard let genre else { return content.featured }
-        if content.featured.genres.contains(where: { $0.id == genre.id }) {
+        guard !content.featured.genres.contains(where: { $0.id == genre.id }) else {
             return content.featured
         }
         return filter(content.nowPlaying, by: genre).first

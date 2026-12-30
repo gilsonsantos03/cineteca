@@ -20,10 +20,10 @@ final class AuthenticationCoordinator: NSObject, AuthenticationGateProtocol {
     }
 
     var isAuthenticated: Bool {
-        if case .authenticated = authRepository.state {
-            return true
+        guard case .authenticated = authRepository.state else {
+            return false
         }
-        return false
+        return true
     }
 
     func performAuthenticated(_ action: @escaping @MainActor () -> Void) {

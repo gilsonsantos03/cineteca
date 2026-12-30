@@ -16,7 +16,7 @@ enum ProfileSeedData {
     static func seedIfNeeded(in context: NSManagedObjectContext) throws {
         let request = UserEntity.fetchRequest()
         request.fetchLimit = 1
-        if try context.count(for: request) > 0 {
+        guard try context.count(for: request) == 0 else {
             try backfillProfileFieldsIfNeeded(in: context)
             return
         }

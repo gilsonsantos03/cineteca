@@ -209,7 +209,7 @@ extension MovieRecommendationView: UIGestureRecognizerDelegate {
     ) -> Bool {
         var touchedView = touch.view
         while let view = touchedView {
-            if view is UITextView {
+            guard !(view is UITextView) else {
                 return false
             }
             touchedView = view.superview

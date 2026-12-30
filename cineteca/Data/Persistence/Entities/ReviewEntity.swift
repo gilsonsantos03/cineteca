@@ -21,10 +21,10 @@ extension ReviewEntity {
 
     func toDomain() -> UserReview {
         let posterURL = posterPath.flatMap { path -> URL? in
-            if path.hasPrefix("http://") || path.hasPrefix("https://") {
-                return URL(string: path)
+            guard path.hasPrefix("http://") || path.hasPrefix("https://") else {
+                return URL(string: TMDBImage.posterBaseURL + path)
             }
-            return URL(string: TMDBImage.posterBaseURL + path)
+            return URL(string: path)
         }
 
         return UserReview(

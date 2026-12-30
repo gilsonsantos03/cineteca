@@ -45,7 +45,7 @@ extension AuthenticationInteractor: AuthenticationBusinessLogic {
         } else {
             username = nil
         }
-        if request.mode == .signUp, request.password != request.confirmation {
+        guard request.mode != .signUp || request.password == request.confirmation else {
             presenter.presentSubmit(response: .error(AuthenticationError.passwordMismatch))
             return
         }

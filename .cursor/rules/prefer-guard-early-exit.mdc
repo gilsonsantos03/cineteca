@@ -1,0 +1,22 @@
+---
+description: Use guard for early exits in Swift
+alwaysApply: true
+---
+
+# Prefer guard for early exits
+
+In Swift, use `guard` instead of `if` when a condition only decides whether to
+leave the scope early (`return`, `throw`, `continue`, `break`). Avoid nested or
+stacked `if` statements that return.
+
+Exceptions:
+
+- `if let value { return value }`, when the unwrapped value is used before
+  leaving. `guard` cannot expose it in the `else` branch.
+- Three or more checks against the same value: use `switch`.
+- `if`/`else` where both branches do work and the function continues.
+
+## Example
+
+- ❌ `if calendar.isDateInToday(date) { return Strings.today }`
+- ✅ `guard !calendar.isDateInToday(date) else { return Strings.today }`

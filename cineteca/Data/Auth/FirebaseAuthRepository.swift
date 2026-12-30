@@ -145,42 +145,32 @@ final class FirebaseAuthRepository: AuthRepositoryProtocol, @unchecked Sendable 
         if let authenticationError = error as? AuthenticationError {
             return authenticationError
         }
-        let nsError = error as NSError
-        if nsError.code == AuthErrorCode.invalidEmail.rawValue {
+        switch (error as NSError).code {
+        case AuthErrorCode.invalidEmail.rawValue,
+             AuthErrorCode.missingEmail.rawValue:
             return .invalidEmail
-        }
-        if nsError.code == AuthErrorCode.missingEmail.rawValue {
-            return .invalidEmail
-        }
-        if nsError.code == AuthErrorCode.weakPassword.rawValue {
+        case AuthErrorCode.weakPassword.rawValue:
             return .weakPassword
-        }
-        if nsError.code == AuthErrorCode.emailAlreadyInUse.rawValue {
+        case AuthErrorCode.emailAlreadyInUse.rawValue:
             return .emailAlreadyInUse
-        }
-        if nsError.code == AuthErrorCode.wrongPassword.rawValue
-            || nsError.code == AuthErrorCode.userNotFound.rawValue {
+        case AuthErrorCode.wrongPassword.rawValue,
+             AuthErrorCode.userNotFound.rawValue:
             return .invalidCredentials
-        }
-        if nsError.code == AuthErrorCode.networkError.rawValue {
+        case AuthErrorCode.networkError.rawValue:
             return .networkError
-        }
-        if nsError.code == AuthErrorCode.tooManyRequests.rawValue {
+        case AuthErrorCode.tooManyRequests.rawValue:
             return .tooManyRequests
-        }
-        if nsError.code == AuthErrorCode.userDisabled.rawValue {
+        case AuthErrorCode.userDisabled.rawValue:
             return .userDisabled
-        }
-        if nsError.code == AuthErrorCode.operationNotAllowed.rawValue {
+        case AuthErrorCode.operationNotAllowed.rawValue:
             return .operationNotAllowed
-        }
-        if nsError.code == AuthErrorCode.invalidCredential.rawValue {
+        case AuthErrorCode.invalidCredential.rawValue:
             return .invalidCredential
-        }
-        if nsError.code == AuthErrorCode.requiresRecentLogin.rawValue {
+        case AuthErrorCode.requiresRecentLogin.rawValue:
             return .deletionRequiresRecentLogin
+        default:
+            return .underlying(message: error.localizedDescription)
         }
-        return .underlying(message: error.localizedDescription)
     }
 
     private func rollbackNewAccount(_ user: FirebaseAuth.User) async {

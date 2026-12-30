@@ -73,13 +73,12 @@ extension NetworkError {
             return .apiError(message: message)
         }
 
-        if let underlyingError {
-            if underlyingError is DecodingError {
-                return .decodingFailed(underlyingError)
-            }
-            return .underlying(underlyingError)
+        guard let underlyingError else {
+            return .invalidResponse
         }
-
-        return .invalidResponse
+        guard !(underlyingError is DecodingError) else {
+            return .decodingFailed(underlyingError)
+        }
+        return .underlying(underlyingError)
     }
 }
