@@ -326,7 +326,7 @@ extension MovieCatalogView: UICollectionViewDataSource, UICollectionViewDelegate
     ) -> CGSize {
         let horizontalInset: CGFloat = 20
         let spacing: CGFloat = 12
-        let width = (collectionView.bounds.width - horizontalInset * 2 - spacing * 2) / 3
+        let width = floor((collectionView.bounds.width - horizontalInset * 2 - spacing * 2) / 3)
         let posterHeight = width * 1.45
         return CGSize(width: width, height: posterHeight + 42)
     }
@@ -346,7 +346,7 @@ extension MovieCatalogView: UICollectionViewDataSource, UICollectionViewDelegate
     ) -> CGSize {
         CGSize(
             width: collectionView.bounds.width,
-            height: hasMorePages && !movies.isEmpty ? 72 : 0
+            height: hasMorePages && !movies.isEmpty ? 60 : 0
         )
     }
 

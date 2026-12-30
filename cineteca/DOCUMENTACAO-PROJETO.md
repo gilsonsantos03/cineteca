@@ -720,7 +720,7 @@ review associada; uma atividade que também está na watchlist permanece nela.
 4. MovieCatalogInteractor carrega gêneros e a lista completa da categoria
 5. MovieCatalogPresenter mapeia os filmes para cards da grade
 6. MovieCatalogView exibe título, cards e loading inicial
-7. Ao tocar em “Carregar mais filmes”, MovieCatalogView exibe o loading no
+7. Ao tocar em “Carregar mais”, MovieCatalogView exibe o loading no
    próprio botão e o MovieCatalogInteractor busca a próxima página
 8. MovieCatalogView adiciona os cards sem remover os anteriores; em caso de
    erro, restaura o botão e exibe um alerta para permitir nova tentativa.
