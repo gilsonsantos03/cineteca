@@ -109,6 +109,10 @@ The Home scene reads the featured movie's activity from
 `upsertMetadata` plus `setWatchlist`. The visual state is returned through the
 VIP Presenter and is not persisted by the View.
 
+`FirestoreMovieActivityRepository` writes each activity change with a single
+`updateData` call and builds the returned `MovieActivity` from the Firestore
+local cache, falling back to the server when the document is not cached.
+
 Movie Recommendation follows the same repository-first boundary. The
 `MovieRecommendationRepositoryProtocol` hides the Firebase callable
 `recommendMovie`; the Cloud Function validates the request, asks Gemini for

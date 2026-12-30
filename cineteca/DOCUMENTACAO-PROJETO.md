@@ -367,6 +367,7 @@ Firestore, separados por UID:
 - Cada aba possui um empty state próprio quando não há filmes.
 - Nas telas abertas dentro das abas, arrastar a partir da borda esquerda volta para a tela anterior, com o mesmo efeito do botão de voltar: alterações não salvas são descartadas.
 - Ao curtir um filme ou adicioná-lo à watchlist, o ícone do botão faz uma animação curta, que não ocorre com Reduzir Movimento ativo.
+- Curtir, watchlist e avaliação só mudam na tela depois que o servidor confirma. Cada gravação faz uma única ida ao servidor, e o resultado é lido da cópia local do Firestore; o servidor só é consultado quando essa cópia não existe. A review aberta em Avaliar e a exigência de nota para curtir também usam essa cópia, atualizada ao abrir Movie Details, então uma mudança feita em outro aparelho com a tela já aberta só aparece ao reabri-la.
 - Na avaliação, cada mudança de nota responde com uma vibração curta de seleção.
 - O campo de busca mostra um botão para limpar o texto durante a edição. Tocar fora do campo, rolar os resultados ou abrir os filtros fecha o teclado.
 - O app responde com vibração quando uma ação é concluída: leve ao curtir, alterar a watchlist ou remover de Listas, de sucesso ao salvar uma avaliação e de erro quando uma dessas ações falha. A vibração segue os ajustes do iOS e não ocorre em aparelhos sem suporte.

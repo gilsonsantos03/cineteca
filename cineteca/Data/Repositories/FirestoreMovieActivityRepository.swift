@@ -31,7 +31,7 @@ final class FirestoreMovieActivityRepository: MovieActivityRepositoryProtocol, @
 
     func fetchReview(for movieId: Int) async throws -> String? {
         guard let document = activityDocument(for: movieId) else { return nil }
-        let snapshot = try await document.getDocument()
+        let snapshot = try await latestSnapshot(of: document)
         guard snapshot.exists else { return nil }
         let text = FirestoreActivityRecord(document: snapshot).reviewText
         return text.isEmpty ? nil : text
@@ -41,26 +41,18 @@ final class FirestoreMovieActivityRepository: MovieActivityRepositoryProtocol, @
         guard Self.isValidRating(rating) else {
             throw MovieActivityRepositoryError.invalidRating
         }
-        guard let document = try await requireActivityDocument(for: movieId) else {
-            throw MovieActivityRepositoryError.activityNotFound
-        }
-
         let now = Timestamp(date: Date())
-        try await document.updateData([
+        try await updateActivity(for: movieId, with: [
             "rating": rating,
             "ratedAt": now,
             "updatedAt": now
         ])
-        return try await fetchRequiredActivity(for: movieId)
+        return try await fetchLatestActivity(for: movieId)
     }
 
     func unrateMovie(for movieId: Int) async throws -> MovieActivity {
-        guard let document = try await requireActivityDocument(for: movieId) else {
-            throw MovieActivityRepositoryError.activityNotFound
-        }
-
         let now = Timestamp(date: Date())
-        try await document.updateData([
+        try await updateActivity(for: movieId, with: [
             "rating": FieldValue.delete(),
             "ratedAt": FieldValue.delete(),
             "reviewText": FieldValue.delete(),
@@ -68,27 +60,23 @@ final class FirestoreMovieActivityRepository: MovieActivityRepositoryProtocol, @
             "isFavorite": false,
             "updatedAt": now
         ])
-        return try await fetchRequiredActivity(for: movieId)
+        return try await fetchLatestActivity(for: movieId)
     }
 
     func saveReview(for movieId: Int, rating: Double, text: String) async throws {
         guard Self.isValidRating(rating) else {
             throw MovieActivityRepositoryError.invalidRating
         }
-        guard let document = try await requireActivityDocument(for: movieId) else {
-            throw MovieActivityRepositoryError.activityNotFound
-        }
-
         let normalizedText = text.trimmingCharacters(in: .whitespacesAndNewlines)
         let now = Timestamp(date: Date())
         if normalizedText.isEmpty {
-            try await document.updateData([
+            try await updateActivity(for: movieId, with: [
                 "reviewText": FieldValue.delete(),
                 "reviewDate": FieldValue.delete(),
                 "updatedAt": now
             ])
         } else {
-            try await document.updateData([
+            try await updateActivity(for: movieId, with: [
                 "reviewText": normalizedText,
                 "reviewDate": now,
                 "updatedAt": now
@@ -97,30 +85,24 @@ final class FirestoreMovieActivityRepository: MovieActivityRepositoryProtocol, @
     }
 
     func setFavorite(_ isFavorite: Bool, for movieId: Int) async throws -> MovieActivity {
-        guard let document = try await requireActivityDocument(for: movieId) else {
-            throw MovieActivityRepositoryError.activityNotFound
-        }
-        let activity = try await fetchRequiredActivity(for: movieId)
+        let activity = try await fetchLatestActivity(for: movieId)
         guard activity.isRated else {
             throw MovieActivityRepositoryError.favoriteRequiresRating
         }
 
-        try await document.updateData([
+        try await updateActivity(for: movieId, with: [
             "isFavorite": isFavorite,
             "updatedAt": Timestamp(date: Date())
         ])
-        return try await fetchRequiredActivity(for: movieId)
+        return try await fetchLatestActivity(for: movieId)
     }
 
     func setWatchlist(_ isInWatchlist: Bool, for movieId: Int) async throws -> MovieActivity {
-        guard let document = try await requireActivityDocument(for: movieId) else {
-            throw MovieActivityRepositoryError.activityNotFound
-        }
-        try await document.updateData([
+        try await updateActivity(for: movieId, with: [
             "isInWatchlist": isInWatchlist,
             "updatedAt": Timestamp(date: Date())
         ])
-        return try await fetchRequiredActivity(for: movieId)
+        return try await fetchLatestActivity(for: movieId)
     }
 
     func cachedActivities() -> [MovieActivity]? {
@@ -160,20 +142,34 @@ final class FirestoreMovieActivityRepository: MovieActivityRepositoryProtocol, @
         userDocument?.collection("activities").document(String(movieId))
     }
 
-    private func requireActivityDocument(for movieId: Int) async throws -> DocumentReference? {
+    private func updateActivity(for movieId: Int, with fields: [String: Any]) async throws {
         guard let document = activityDocument(for: movieId) else {
             throw AuthenticationError.userNotAuthenticated
         }
-        let snapshot = try await document.getDocument()
-        guard snapshot.exists else { return nil }
-        return document
-    }
-
-    private func fetchRequiredActivity(for movieId: Int) async throws -> MovieActivity {
-        guard let activity = try await fetchActivity(for: movieId) else {
+        do {
+            try await document.updateData(fields)
+        } catch let error as NSError
+            where error.domain == FirestoreErrorDomain && error.code == FirestoreErrorCode.notFound.rawValue {
             throw MovieActivityRepositoryError.activityNotFound
         }
-        return activity
+    }
+
+    private func fetchLatestActivity(for movieId: Int) async throws -> MovieActivity {
+        guard let document = activityDocument(for: movieId) else {
+            throw AuthenticationError.userNotAuthenticated
+        }
+        let snapshot = try await latestSnapshot(of: document)
+        guard snapshot.exists else {
+            throw MovieActivityRepositoryError.activityNotFound
+        }
+        return FirestoreActivityRecord(document: snapshot).activity
+    }
+
+    private func latestSnapshot(of document: DocumentReference) async throws -> DocumentSnapshot {
+        if let cached = try? await document.getDocument(source: .cache), cached.exists {
+            return cached
+        }
+        return try await document.getDocument()
     }
 
     private static func isValidRating(_ rating: Double) -> Bool {
