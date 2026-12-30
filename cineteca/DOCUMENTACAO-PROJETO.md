@@ -752,7 +752,9 @@ usado para decidir qual endpoint chamar.
 1. Usuário abre a recomendação pelo botão flutuante da Home
 2. Se não houver conta autenticada, o coordinator apresenta login/cadastro
 3. No modo “Meu momento”, o texto descreve a preferência; no modo
-   “Combinar filmes”, Search retorna dois IDs distintos
+   “Combinar filmes”, cada slot abre a Search, que fecha antes de devolver o
+   filme escolhido; se ele já estiver no outro slot, a tela de recomendação
+   exibe um alerta e mantém a seleção anterior
 4. MovieRecommendationRepository chama `recommendMovie`
 5. A Function valida que a conta não é anônima e aplica o limite diário; App Check
    está temporariamente sem enforcement em desenvolvimento e deve ser

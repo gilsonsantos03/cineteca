@@ -114,12 +114,13 @@ extension SearchViewController: SearchViewDelegate {
             router.routeToMovieDetails(movieId: movie.id)
         case .selectMovie:
             guard let selectionDelegate else { return }
-            selectionDelegate.didSelectMovie(
-                movieId: movie.id,
-                title: movie.title,
-                backdropURL: movie.backdropURL
-            )
-            dismiss(animated: true)
+            dismiss(animated: true) {
+                selectionDelegate.didSelectMovie(
+                    movieId: movie.id,
+                    title: movie.title,
+                    backdropURL: movie.backdropURL
+                )
+            }
         }
     }
 
