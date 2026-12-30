@@ -8,6 +8,7 @@ enum HomeModels {
             case content(
                 featured: Movie?,
                 nowPlaying: [Movie],
+                upcoming: [Movie],
                 trending: [Movie],
                 topRated: [Movie],
                 genreFilter: GenreFilter,
@@ -24,6 +25,7 @@ enum HomeModels {
                 let featured: FeaturedViewModel?
                 let genreFilter: GenreFilterViewModel
                 let nowPlaying: [MovieCardViewModel]
+                let upcoming: [MovieCardViewModel]
                 let trending: [MovieCardViewModel]
                 let topRated: [MovieCardViewModel]
             }
@@ -107,5 +109,6 @@ enum HomeModels {
         let rating: String
         let posterURL: URL?
         let isTrending: Bool
+        let releaseDate: String?
     }
 }

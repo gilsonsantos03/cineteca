@@ -27,6 +27,8 @@ final class MovieCatalogGridCell: UICollectionViewCell {
         let label = UILabel()
         label.font = .systemFont(ofSize: 11)
         label.textColor = .textSecondary
+        label.adjustsFontSizeToFitWidth = true
+        label.minimumScaleFactor = 0.8
         return label
     }()
 
@@ -116,7 +118,9 @@ final class MovieCatalogGridCell: UICollectionViewCell {
     func configure(viewModel: MovieCatalogModels.MovieCardViewModel) {
         posterImageView.loadImage(from: viewModel.posterURL)
         titleLabel.text = viewModel.title
-        yearLabel.text = viewModel.year
+        yearLabel.text = viewModel.releaseDate ?? viewModel.year
+        yearLabel.textColor = viewModel.releaseDate == nil ? .textSecondary : .accentYellow
+        ratingRow.isHidden = viewModel.releaseDate != nil
         ratingLabel.text = viewModel.rating
     }
 

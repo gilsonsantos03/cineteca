@@ -9,7 +9,7 @@ final class MovieCatalogConfigurator {
         genreRepository: GenreRepositoryProtocol,
         movieDetailsBuilder: MovieDetailsBuilding
     ) -> UIViewController {
-        let presenter = MovieCatalogPresenter()
+        let presenter = MovieCatalogPresenter(showsReleaseDate: category == .upcoming)
         let interactor = MovieCatalogInteractor(
             presenter: presenter,
             repository: repository,

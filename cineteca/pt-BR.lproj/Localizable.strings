@@ -1,6 +1,7 @@
 "HomeScene.GenreFilter.All.Text" = "Todos";
 
 "HomeScene.Section.NowPlaying.Title" = "Em cartaz";
+"HomeScene.Section.Upcoming.Title" = "Em breve";
 "HomeScene.Section.Trending.Title" = "Em alta";
 "HomeScene.Section.TopRated.Title" = "Mais bem avaliados";
 "HomeScene.Section.SeeAll.Text" = "Ver tudo";

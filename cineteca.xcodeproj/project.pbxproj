@@ -63,6 +63,7 @@
 		AA000001000000000000001D /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000001000000000000001C /* SceneDelegate.swift */; };
 		AA100001000000000000001A /* MovieDetails.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA100001000000000000001B /* MovieDetails.swift */; };
 		AA100001000000000000002A /* MovieDetailsResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA100001000000000000002B /* MovieDetailsResponse.swift */; };
+		A071202612310000000B0002 /* TMDBDate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A071202612310000000F0002 /* TMDBDate.swift */; };
 		AA100001000000000000003A /* MovieDetailsModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA100001000000000000003B /* MovieDetailsModels.swift */; };
 		AA100001000000000000004A /* MovieDetailsInteractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA100001000000000000004B /* MovieDetailsInteractor.swift */; };
 		AA100001000000000000005A /* MovieDetailsPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA100001000000000000005B /* MovieDetailsPresenter.swift */; };
@@ -171,6 +172,7 @@
 		LG000001000000000000010C000000000000001A /* LanguageContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = LG000001000000000000010C /* LanguageContentView.swift */; };
 		LG000001000000000000011C000000000000001A /* LanguageOptionSectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = LG000001000000000000011C /* LanguageOptionSectionView.swift */; };
 		LM000001000000000000005E000000000000001A /* LanguageManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = LM000001000000000000005E /* LanguageManager.swift */; };
+		A071202612310000000B0001 /* ReleaseDateFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A071202612310000000F0001 /* ReleaseDateFormatter.swift */; };
 		LR000001000000000000002B000000000000001A /* LanguageRepositoryProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = LR000001000000000000002B /* LanguageRepositoryProtocol.swift */; };
 		LR000001000000000000007B000000000000001A /* LanguageRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = LR000001000000000000007B /* LanguageRepository.swift */; };
 		LS000001000000000000009A /* ListsModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = LS000001000000000000009B /* ListsModels.swift */; };
@@ -340,6 +342,7 @@
 		AA000001000000000000003B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		AA100001000000000000001B /* MovieDetails.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieDetails.swift; sourceTree = "<group>"; };
 		AA100001000000000000002B /* MovieDetailsResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieDetailsResponse.swift; sourceTree = "<group>"; };
+		A071202612310000000F0002 /* TMDBDate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TMDBDate.swift; sourceTree = "<group>"; };
 		AA100001000000000000003B /* MovieDetailsModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieDetailsModels.swift; sourceTree = "<group>"; };
 		AA100001000000000000004B /* MovieDetailsInteractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieDetailsInteractor.swift; sourceTree = "<group>"; };
 		AA100001000000000000005B /* MovieDetailsPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieDetailsPresenter.swift; sourceTree = "<group>"; };
@@ -447,6 +450,7 @@
 		LG000001000000000000010C /* LanguageContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageContentView.swift; sourceTree = "<group>"; };
 		LG000001000000000000011C /* LanguageOptionSectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageOptionSectionView.swift; sourceTree = "<group>"; };
 		LM000001000000000000005E /* LanguageManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageManager.swift; sourceTree = "<group>"; };
+		A071202612310000000F0001 /* ReleaseDateFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReleaseDateFormatter.swift; sourceTree = "<group>"; };
 		LR000001000000000000002B /* LanguageRepositoryProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageRepositoryProtocol.swift; sourceTree = "<group>"; };
 		LR000001000000000000007B /* LanguageRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageRepository.swift; sourceTree = "<group>"; };
 		LS000001000000000000009B /* ListsModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListsModels.swift; sourceTree = "<group>"; };
@@ -892,6 +896,7 @@
 				CC000001000000000000005D /* Strings.swift */,
 				LC000001000000000000005E /* Localization.swift */,
 				LM000001000000000000005E /* LanguageManager.swift */,
+				A071202612310000000F0001 /* ReleaseDateFormatter.swift */,
 				442CB0A12FFC8501004FCC82 /* ShimmerView.swift */,
 				5AFE2026123000000000F001 /* HapticFeedback.swift */,
 			);
@@ -933,6 +938,7 @@
 			children = (
 				DD000001000000000000001B /* MovieResponse.swift */,
 				AA100001000000000000002B /* MovieDetailsResponse.swift */,
+				A071202612310000000F0002 /* TMDBDate.swift */,
 				442CB0942FFC8403004FCC82 /* GenreResponse.swift */,
 			);
 			path = Models;
@@ -1423,6 +1429,7 @@
 				DD000001000000000000002A /* MovieRepositoryProtocol.swift in Sources */,
 				AA100001000000000000001A /* MovieDetails.swift in Sources */,
 				AA100001000000000000002A /* MovieDetailsResponse.swift in Sources */,
+				A071202612310000000B0002 /* TMDBDate.swift in Sources */,
 				AA100001000000000000003A /* MovieDetailsModels.swift in Sources */,
 				AA100001000000000000004A /* MovieDetailsInteractor.swift in Sources */,
 				AA100001000000000000005A /* MovieDetailsPresenter.swift in Sources */,
@@ -1545,6 +1552,7 @@
 				LR000001000000000000007B000000000000001A /* LanguageRepository.swift in Sources */,
 				LC000001000000000000005E000000000000001A /* Localization.swift in Sources */,
 				LM000001000000000000005E000000000000001A /* LanguageManager.swift in Sources */,
+				A071202612310000000B0001 /* ReleaseDateFormatter.swift in Sources */,
 				LG000001000000000000009B000000000000001A /* LanguageModels.swift in Sources */,
 				LG00000100000000000000AB000000000000001A /* LanguageViewController.swift in Sources */,
 				LG00000100000000000000BB000000000000001A /* LanguageView.swift in Sources */,

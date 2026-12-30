@@ -9,6 +9,13 @@ protocol MovieCatalogPresentationLogic {
 
 final class MovieCatalogPresenter {
     weak var view: MovieCatalogDisplayLogic?
+
+    private let showsReleaseDate: Bool
+    private let releaseDateFormatter = ReleaseDateFormatter()
+
+    init(showsReleaseDate: Bool) {
+        self.showsReleaseDate = showsReleaseDate
+    }
 }
 
 extension MovieCatalogPresenter: MovieCatalogPresentationLogic {
@@ -63,6 +70,7 @@ extension MovieCatalogPresenter: MovieCatalogPresentationLogic {
             title: movie.title,
             year: movie.releaseYear,
             rating: String(format: "%.1f", movie.rating),
+            releaseDate: showsReleaseDate ? movie.releaseDate.map(releaseDateFormatter.string) : nil,
             posterURL: movie.posterURL,
             genreIDs: movie.genres.map(\.id)
         )

@@ -75,8 +75,16 @@ final class MovieCardCell: UICollectionViewCell {
         return row
     }()
 
+    private lazy var releaseDateLabel: UILabel = {
+        let label = UILabel()
+        label.font = .systemFont(ofSize: 12, weight: .medium)
+        label.textColor = .accentYellow
+        label.isHidden = true
+        return label
+    }()
+
     private lazy var movieInfoStack: UIStackView = {
-        let stack = UIStackView(arrangedSubviews: [titleLabel, ratingRow])
+        let stack = UIStackView(arrangedSubviews: [titleLabel, ratingRow, releaseDateLabel])
         stack.axis = .vertical
         stack.spacing = 2
         return stack
@@ -159,6 +167,9 @@ final class MovieCardCell: UICollectionViewCell {
         posterImageView.loadImage(from: viewModel.posterURL)
         titleLabel.text = viewModel.title
         ratingLabel.text = viewModel.rating
+        ratingRow.isHidden = viewModel.releaseDate != nil
+        releaseDateLabel.text = viewModel.releaseDate
+        releaseDateLabel.isHidden = viewModel.releaseDate == nil
         trendingBadgeView.isHidden = !viewModel.isTrending
     }
 

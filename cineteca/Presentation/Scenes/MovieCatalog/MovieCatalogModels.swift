@@ -45,6 +45,7 @@ enum MovieCatalogModels {
         let title: String
         let year: String
         let rating: String
+        let releaseDate: String?
         let posterURL: URL?
         let genreIDs: [Int]
     }

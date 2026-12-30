@@ -47,6 +47,10 @@ final class HomeContentView: UIView {
         title: Strings.HomeScene.Section.nowPlaying,
         category: .nowPlaying
     )
+    private lazy var upcomingSectionView = MovieSectionView(
+        title: Strings.HomeScene.Section.upcoming,
+        category: .upcoming
+    )
     private lazy var trendingSectionView = MovieSectionView(
         title: Strings.HomeScene.Section.trending,
         category: .trending
@@ -72,6 +76,7 @@ final class HomeContentView: UIView {
         genreFilterView.delegate = self
         featuredView.delegate = self
         nowPlayingSectionView.delegate = self
+        upcomingSectionView.delegate = self
         trendingSectionView.delegate = self
         topRatedSectionView.delegate = self
         setupSubviews()
@@ -85,6 +90,8 @@ final class HomeContentView: UIView {
         contentStack.addArrangedSubview(featuredView)
         contentStack.addArrangedSubview(genreFilterView)
         contentStack.addArrangedSubview(nowPlayingSectionView)
+        contentStack.addArrangedSubview(makeSpacer(height: 24))
+        contentStack.addArrangedSubview(upcomingSectionView)
         contentStack.addArrangedSubview(makeSpacer(height: 24))
         contentStack.addArrangedSubview(trendingSectionView)
         contentStack.addArrangedSubview(makeSpacer(height: 24))
@@ -128,6 +135,7 @@ final class HomeContentView: UIView {
             selectedIndex: content.genreFilter.selectedIndex
         )
         nowPlayingSectionView.configure(movies: content.nowPlaying)
+        upcomingSectionView.configure(movies: content.upcoming)
         trendingSectionView.configure(movies: content.trending)
         topRatedSectionView.configure(movies: content.topRated)
     }

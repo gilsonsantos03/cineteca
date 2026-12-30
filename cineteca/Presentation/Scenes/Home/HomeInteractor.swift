@@ -119,11 +119,12 @@ extension HomeInteractor: HomeBusinessLogic {
 
             async let featured = repository.fetchFeatured(genres: genres)
             async let nowPlaying = repository.fetchNowPlaying(genres: genres)
+            async let upcoming = repository.fetchUpcoming(genres: genres)
             async let trending = repository.fetchTrending(genres: genres)
             async let topRated = repository.fetchTopRated(genres: genres)
 
-            let (featuredMovies, nowPlayingMovies, trendingMovies, topRatedMovies) = try await (
-                featured, nowPlaying, trending, topRated
+            let (featuredMovies, nowPlayingMovies, upcomingMovies, trendingMovies, topRatedMovies) = try await (
+                featured, nowPlaying, upcoming, trending, topRated
             )
 
             guard let featuredMovie = featuredMovies.first else {
@@ -135,6 +136,7 @@ extension HomeInteractor: HomeBusinessLogic {
             let content = CachedHomeContent(
                 featured: featuredMovie,
                 nowPlaying: nowPlayingMovies,
+                upcoming: upcomingMovies,
                 trending: trendingMovies,
                 topRated: topRatedMovies,
                 watchlistByMovieID: Self.watchlistByMovieID(from: activities)
@@ -156,6 +158,7 @@ extension HomeInteractor: HomeBusinessLogic {
             response: .content(
                 featured: featured,
                 nowPlaying: filter(content.nowPlaying, by: selectedGenre),
+                upcoming: filter(content.upcoming, by: selectedGenre),
                 trending: filter(content.trending, by: selectedGenre),
                 topRated: filter(content.topRated, by: selectedGenre),
                 genreFilter: HomeModels.GenreFilter(genres: sortedGenres, selectedIndex: selectedGenreIndex),
@@ -210,6 +213,7 @@ extension HomeInteractor: HomeBusinessLogic {
 private struct CachedHomeContent {
     let featured: Movie
     let nowPlaying: [Movie]
+    let upcoming: [Movie]
     let trending: [Movie]
     let topRated: [Movie]
     var watchlistByMovieID: [Int: Bool]

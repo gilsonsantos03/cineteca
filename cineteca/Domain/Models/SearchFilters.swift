@@ -1,6 +1,11 @@
 import Foundation
 
 struct SearchFilters: Equatable, Sendable {
+    static let minYear = 1990
+    static var maxYear: Int {
+        Calendar.current.component(.year, from: Date()) + 2
+    }
+
     var selectedGenreIds: Set<Int> = []
     var yearFrom: Int
     var yearTo: Int
@@ -9,8 +14,8 @@ struct SearchFilters: Equatable, Sendable {
 
     init(
         selectedGenreIds: Set<Int> = [],
-        yearFrom: Int = 1990,
-        yearTo: Int = Calendar.current.component(.year, from: Date()),
+        yearFrom: Int = Self.minYear,
+        yearTo: Int = Self.maxYear,
         minRating: Int = 0,
         languageCode: String? = nil
     ) {
@@ -22,10 +27,9 @@ struct SearchFilters: Equatable, Sendable {
     }
 
     var hasActiveFilters: Bool {
-        let currentYear = Calendar.current.component(.year, from: Date())
-        return !selectedGenreIds.isEmpty
-            || yearFrom != 1990
-            || yearTo != currentYear
+        !selectedGenreIds.isEmpty
+            || yearFrom != Self.minYear
+            || yearTo != Self.maxYear
             || minRating > 0
             || languageCode != nil
     }

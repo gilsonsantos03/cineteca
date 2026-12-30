@@ -53,6 +53,7 @@ extension MovieResponse {
             posterURL: posterPath.flatMap { URL(string: TMDBImage.posterBaseURL + $0) },
             backdropURL: backdropPath.flatMap { URL(string: TMDBImage.backdropBaseURL + $0) },
             releaseYear: releaseDate?.prefix(4).description ?? "",
+            releaseDate: releaseDate.flatMap(TMDBDate.day),
             rating: voteAverage,
             genres: genreIds.compactMap { genreLookup[$0] },
             runtime: runtime

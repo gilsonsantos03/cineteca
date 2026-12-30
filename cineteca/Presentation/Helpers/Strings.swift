@@ -61,6 +61,7 @@ enum Strings {
 
         enum Section {
             static var nowPlaying: String { Localization.string("HomeScene.Section.NowPlaying.Title") }
+            static var upcoming: String { Localization.string("HomeScene.Section.Upcoming.Title") }
             static var trending: String { Localization.string("HomeScene.Section.Trending.Title") }
             static var topRated: String { Localization.string("HomeScene.Section.TopRated.Title") }
             static var seeAll: String { Localization.string("HomeScene.Section.SeeAll.Text") }

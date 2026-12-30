@@ -49,6 +49,7 @@ final class MovieRecommendationInteractor: MovieRecommendationBusinessLogic {
                 posterURL: details.posterURL,
                 backdropURL: details.backdropURL,
                 releaseYear: details.releaseYear,
+                releaseDate: nil,
                 rating: details.rating,
                 genres: details.genres,
                 runtime: details.runtime

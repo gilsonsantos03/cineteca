@@ -1,6 +1,7 @@
 "HomeScene.GenreFilter.All.Text" = "All";
 
 "HomeScene.Section.NowPlaying.Title" = "Now Playing";
+"HomeScene.Section.Upcoming.Title" = "Coming Soon";
 "HomeScene.Section.Trending.Title" = "Trending Now";
 "HomeScene.Section.TopRated.Title" = "Top Rated";
 "HomeScene.Section.SeeAll.Text" = "See all";

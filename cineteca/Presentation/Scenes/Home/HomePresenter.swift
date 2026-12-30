@@ -10,12 +10,14 @@ protocol HomePresentationLogic {
 
 final class HomePresenter {
     weak var view: HomeDisplayLogic?
+
+    private let releaseDateFormatter = ReleaseDateFormatter()
 }
 
 extension HomePresenter: HomePresentationLogic {
     func presentFetchContent(response: HomeModels.FetchContent.Response) {
         switch response {
-        case let .content(featured, nowPlaying, trending, topRated, genreFilter, featuredIsInWatchlist):
+        case let .content(featured, nowPlaying, upcoming, trending, topRated, genreFilter, featuredIsInWatchlist):
             view?.displayFetchContent(
                 viewModel: .content(
                     HomeModels.FetchContent.ViewModel.Content(
@@ -30,6 +32,7 @@ extension HomePresenter: HomePresentationLogic {
                             selectedIndex: genreFilter.selectedIndex
                         ),
                         nowPlaying: nowPlaying.map { makeCardViewModel(from: $0) },
+                        upcoming: upcoming.map(makeUpcomingCardViewModel),
                         trending: trending.map { makeCardViewModel(from: $0, isTrending: true) },
                         topRated: topRated.map { makeCardViewModel(from: $0) }
                     )
@@ -88,13 +91,25 @@ extension HomePresenter: HomePresentationLogic {
         )
     }
 
-    private func makeCardViewModel(from movie: Movie, isTrending: Bool = false) -> HomeModels.MovieCardViewModel {
+    private func makeUpcomingCardViewModel(from movie: Movie) -> HomeModels.MovieCardViewModel {
+        makeCardViewModel(
+            from: movie,
+            releaseDate: movie.releaseDate.map(releaseDateFormatter.string)
+        )
+    }
+
+    private func makeCardViewModel(
+        from movie: Movie,
+        isTrending: Bool = false,
+        releaseDate: String? = nil
+    ) -> HomeModels.MovieCardViewModel {
         HomeModels.MovieCardViewModel(
             id: movie.id,
             title: movie.title,
             rating: formatRating(movie.rating),
             posterURL: movie.posterURL,
-            isTrending: isTrending
+            isTrending: isTrending,
+            releaseDate: releaseDate
         )
     }
 

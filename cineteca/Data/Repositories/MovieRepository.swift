@@ -11,6 +11,10 @@ final class MovieRepository: MovieRepositoryProtocol {
         try await fetchMovies(from: .nowPlaying(page: 1), genres: genres)
     }
 
+    func fetchUpcoming(genres: [Genre]) async throws -> [Movie] {
+        try await fetchMovies(from: .upcoming(page: 1, region: regionCode, today: Date()), genres: genres)
+    }
+
     func fetchTrending(genres: [Genre]) async throws -> [Movie] {
         try await fetchMovies(from: .trending(page: 1), genres: genres)
     }
@@ -33,6 +37,8 @@ final class MovieRepository: MovieRepositoryProtocol {
         switch category {
         case .nowPlaying:
             endpoint = .nowPlaying(page: page)
+        case .upcoming:
+            endpoint = .upcoming(page: page, region: regionCode, today: Date())
         case .trending:
             endpoint = .trending(page: page)
         case .topRated:

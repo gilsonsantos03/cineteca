@@ -2,6 +2,7 @@ import Foundation
 
 enum MovieEndpoint: URLRequestBuilder, Sendable {
     case nowPlaying(page: Int)
+    case upcoming(page: Int, region: String, today: Date)
     case trending(page: Int)
     case topRated(page: Int)
     case featured(page: Int)
@@ -21,7 +22,7 @@ enum MovieEndpoint: URLRequestBuilder, Sendable {
         case .topRated: return "/movie/top_rated"
         case .featured: return "/movie/popular"
         case .search: return "/search/movie"
-        case .discover: return "/discover/movie"
+        case .discover, .upcoming: return "/discover/movie"
         case let .details(movieId): return "/movie/\(movieId)"
         case let .credits(movieId): return "/movie/\(movieId)/credits"
         case let .videos(movieId): return "/movie/\(movieId)/videos"
@@ -42,6 +43,8 @@ enum MovieEndpoint: URLRequestBuilder, Sendable {
              let .topRated(page),
              let .featured(page):
             return [URLQueryItem(name: "page", value: String(page))]
+        case let .upcoming(page, region, today):
+            return upcomingQueryItems(page: page, region: region, today: today)
         case let .search(query):
             return [
                 URLQueryItem(name: "query", value: query),
@@ -52,6 +55,21 @@ enum MovieEndpoint: URLRequestBuilder, Sendable {
         case .videos, .details, .credits, .watchProviders, .releaseDates:
             return []
         }
+    }
+
+    private func upcomingQueryItems(page: Int, region: String, today: Date) -> [URLQueryItem] {
+        let calendar = Calendar(identifier: .gregorian)
+        let tomorrow = calendar.date(byAdding: .day, value: 1, to: today) ?? today
+        let oldestOriginalRelease = calendar.date(byAdding: .year, value: -1, to: today) ?? today
+
+        return [
+            URLQueryItem(name: "page", value: String(page)),
+            URLQueryItem(name: "region", value: region),
+            URLQueryItem(name: "with_release_type", value: "2|3"),
+            URLQueryItem(name: "release_date.gte", value: TMDBDate.string(from: tomorrow)),
+            URLQueryItem(name: "primary_release_date.gte", value: TMDBDate.string(from: oldestOriginalRelease)),
+            URLQueryItem(name: "sort_by", value: "popularity.desc")
+        ]
     }
 
     private func discoverQueryItems(filters: SearchFilters, query: String?) -> [URLQueryItem] {

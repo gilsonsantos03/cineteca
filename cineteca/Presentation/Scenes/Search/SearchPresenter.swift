@@ -25,7 +25,6 @@ extension SearchPresenter: SearchPresentationLogic {
     }
 
     func presentFilters(response: SearchModels.ShowFilters.Response) {
-        let currentYear = Calendar.current.component(.year, from: Date())
         let languages = makeLanguageOptions(selectedCode: response.filters.languageCode)
 
         let viewModel = SearchModels.ShowFilters.ViewModel(
@@ -39,8 +38,8 @@ extension SearchPresenter: SearchPresentationLogic {
                 },
                 yearFrom: response.filters.yearFrom,
                 yearTo: response.filters.yearTo,
-                minYear: 1990,
-                maxYear: currentYear,
+                minYear: SearchFilters.minYear,
+                maxYear: SearchFilters.maxYear,
                 minRating: response.filters.minRating,
                 languages: languages,
                 selectedLanguageCode: response.filters.languageCode

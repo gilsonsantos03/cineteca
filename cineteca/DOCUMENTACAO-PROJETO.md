@@ -32,7 +32,7 @@
 
 | Aspecto | Detalhe |
 |---|---|
-| **Propósito** | Exibir filmes populares, em cartaz, em alta e mais bem avaliados, com filtro por gênero |
+| **Propósito** | Exibir filmes populares, em cartaz, em breve, em alta e mais bem avaliados, com filtro por gênero |
 | **Público** | App pessoal/portfólio com UI dark polida |
 | **Estado atual** | Home, Search, Movie Details, Lists, Stats e Profile implementadas |
 | **Bundle ID** | `com.gilson.cineteca` |
@@ -234,6 +234,7 @@ cineteca/
     │   ├── Models/
     │   │   ├── MovieResponse.swift         # Response + mapping → Movie
     │   │   ├── MovieDetailsResponse.swift  # Response + mapping → MovieDetails
+    │   │   ├── TMDBDate.swift              # Conversão de datas no formato do TMDB
     │   │   └── GenreResponse.swift         # Response + mapping → Genre
     │   ├── Networking/
     │   │   ├── NetworkService.swift
@@ -329,8 +330,13 @@ Na raiz do repositório, `functions/` contém a Callable Function
 | **Featured (hero)** | 1º filme de `/movie/popular` | Backdrop, rating, ano, chips de gênero, botões Watch Trailer / Watchlist; Watchlist é persistida via `MovieActivityRepository` |
 | **Filtro de gênero** | `/genre/movie/list` + chip "All/Todos" | Ordenação alfabética; índice 0 = sem filtro |
 | **Now Playing** | `/movie/now_playing` | `UICollectionView` horizontal |
+| **Coming Soon** | `/discover/movie` com estreias de cinema futuras na região | Cards com a data de estreia no lugar da nota |
 | **Trending** | `/trending/movie/week` | Cards com badge "Trending" |
 | **Top Rated** | `/movie/top_rated` | `UICollectionView` horizontal |
+
+A seção “Em breve”/“Coming Soon” mostra filmes com estreia de cinema a partir de amanhã na região do aparelho, dos mais populares para os menos populares, inclusive em “Ver tudo”. Filmes lançados originalmente há mais de um ano ficam de fora, para não listar relançamentos. A data inclui o ano quando a estreia não é no ano atual.
+
+O filtro de ano da Search vai de 1990 até dois anos após o ano atual, e o intervalo padrão cobre todo esse período.
 
 ### 5.3 Placeholders / não funcionais
 
@@ -515,6 +521,7 @@ Function; o cliente não acessa esses documentos diretamente.
 private struct CachedHomeContent {
     let featured: Movie
     let nowPlaying: [Movie]
+    let upcoming: [Movie]
     let trending: [Movie]
     let topRated: [Movie]
 }
@@ -541,6 +548,7 @@ Armazena listas **antes** do filtro. `selectGenre()` reutiliza este cache sem re
 |---|---|---|---|
 | `MovieEndpoint.featured` | GET | `/movie/popular` | Hero (1º resultado) |
 | `MovieEndpoint.nowPlaying` | GET | `/movie/now_playing` | Seção "Em cartaz" |
+| `MovieEndpoint.upcoming` | GET | `/discover/movie` | Seção "Em breve" |
 | `MovieEndpoint.trending` | GET | `/trending/movie/week` | Seção "Em alta" |
 | `MovieEndpoint.topRated` | GET | `/movie/top_rated` | Seção "Mais bem avaliados" |
 | `MovieEndpoint.discover` | GET | `/discover/movie` | Busca filtrada (gênero, ano, nota mínima 0–10, idioma, texto) |
@@ -583,6 +591,7 @@ exibir o resultado. As chaves TMDB e Gemini ficam em Firebase Secrets.
 ```swift
 protocol MovieRepositoryProtocol {
     func fetchNowPlaying(genres: [Genre]) async throws -> [Movie]
+    func fetchUpcoming(genres: [Genre]) async throws -> [Movie]
     func fetchTrending(genres: [Genre]) async throws -> [Movie]
     func fetchTopRated(genres: [Genre]) async throws -> [Movie]
     func fetchFeatured(genres: [Genre]) async throws -> [Movie]
@@ -628,7 +637,7 @@ O `HomeInteractor` chama `genres()` uma vez e repassa `[Genre]` para cada `fetch
 3. presenter.presentLoading() → skeleton
 4. loadContent():
    a. genreRepository.genres() — uma request (ou cache hit)
-   b. 4 async let em paralelo: fetchFeatured/NowPlaying/Trending/TopRated(genres:)
+   b. 5 async let em paralelo: fetchFeatured/NowPlaying/Upcoming/Trending/TopRated(genres:)
 5. sortedGenres = gêneros ordenados por nome; chip "All/Todos" no índice 0
 6. Salva CachedHomeContent
 7. presentFilteredContent() → aplica filtro atual
@@ -729,7 +738,7 @@ review associada; uma atividade que também está na watchlist permanece nela.
 9. Tocar em um card abre Movie Details pelo MovieDetailsBuilding
 ```
 
-As categorias usam `MovieCollectionCategory` (`nowPlaying`, `trending` e
+As categorias usam `MovieCollectionCategory` (`nowPlaying`, `upcoming`, `trending` e
 `topRated`) para selecionar o endpoint. Cada chamada informa o número da
 página e o carregamento termina quando o TMDB informa que não existem mais
 páginas. O texto exibido no cabeçalho é recebido da seção clicada e não é
@@ -1121,7 +1130,7 @@ sequenceDiagram
     else índice válido
         HomeInteractor->>HomeInteractor: selectedGenreIndex = index
         HomeInteractor->>HomeInteractor: presentFilteredContent(cachedHomeContent)
-        Note over HomeInteractor: Filtra nowPlaying, trending, topRated<br/>Resolve featured conforme regras
+        Note over HomeInteractor: Filtra nowPlaying, upcoming, trending, topRated<br/>Resolve featured conforme regras
         HomeInteractor->>HomePresenter: presentContent(response)
         HomePresenter->>HomePresenter: map Movie → ViewModel
         HomePresenter->>HomeViewController: displayContent(viewModel)
@@ -1157,6 +1166,7 @@ sequenceDiagram
     par Requisições de filmes em paralelo
         Interactor->>MovieRepo: fetchFeatured(genres:)
         Interactor->>MovieRepo: fetchNowPlaying(genres:)
+        Interactor->>MovieRepo: fetchUpcoming(genres:)
         Interactor->>MovieRepo: fetchTrending(genres:)
         Interactor->>MovieRepo: fetchTopRated(genres:)
     end
@@ -1273,6 +1283,7 @@ classDiagram
         -localeProvider: LocaleProviderProtocol
         +fetchFeatured(genres:)
         +fetchNowPlaying(genres:)
+        +fetchUpcoming(genres:)
         +fetchTrending(genres:)
         +fetchTopRated(genres:)
         +fetchMovieDetails(for:)

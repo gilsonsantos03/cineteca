@@ -6,6 +6,7 @@ struct Movie: Sendable {
     let posterURL: URL?
     let backdropURL: URL?
     let releaseYear: String
+    let releaseDate: Date?
     let rating: Double
     let genres: [Genre]
     let runtime: Int?
