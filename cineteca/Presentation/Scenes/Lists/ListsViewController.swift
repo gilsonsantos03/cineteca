@@ -57,7 +57,9 @@ extension ListsViewController: ListsDisplayLogic {
         switch viewModel {
         case let .content(content):
             customView.showContent(content: content)
+            HapticFeedback.light.play()
         case .error:
+            HapticFeedback.error.play()
             let alert = UIAlertController(
                 title: Strings.ListsScene.removeErrorTitle,
                 message: Strings.ListsScene.removeErrorMessage,

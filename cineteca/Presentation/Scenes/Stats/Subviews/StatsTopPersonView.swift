@@ -61,14 +61,6 @@ final class StatsTopPersonView: UIView {
 
     required init?(coder: NSCoder) { nil }
 
-    // MARK: - Lifecycle
-
-    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
-        super.traitCollectionDidChange(previousTraitCollection)
-        guard traitCollection.hasDifferentColorAppearance(comparedTo: previousTraitCollection) else { return }
-        avatarImageView.layer.borderColor = UIColor.accentYellow.cgColor
-    }
-
     // MARK: - Setup
 
     private func setup() {

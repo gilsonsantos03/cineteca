@@ -105,8 +105,6 @@ extension ProfileViewController: ProfileViewDelegate {
             authGate.performAuthenticated { [weak self] in
                 self?.router.routeToAccount()
             }
-        case .appearance:
-            router.routeToAppearance()
         case .language:
             router.routeToLanguage()
         case .legal:

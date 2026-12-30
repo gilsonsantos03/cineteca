@@ -28,7 +28,7 @@ final class PasswordFormFieldView: UIView {
     }()
 
     private lazy var visibilityButton: UIButton = {
-        let button = UIButton(type: .system)
+        let button = MinimumHitAreaButton(type: .system)
         let config = UIImage.SymbolConfiguration(pointSize: 14, weight: .medium)
         button.setImage(UIImage(systemName: "eye.slash", withConfiguration: config), for: .normal)
         button.tintColor = .textSecondary

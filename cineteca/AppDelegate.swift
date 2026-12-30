@@ -27,7 +27,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         LanguageManager.bootstrap(selectedLanguage: selectedLanguage)
 
         let rootViewController = dependencies.makeRootViewController()
-        ThemeManager.apply(dependencies.appearanceRepository.fetchSelectedTheme())
         window.rootViewController = rootViewController
 
         if let selectingTabIndex,

@@ -208,7 +208,6 @@
 "ProfileScene.RecentReviews.NoComment" = "Sem comentário escrito";
 "ProfileScene.Settings.Account" = "Conta";
 "ProfileScene.Settings.Notifications" = "Notificações";
-"ProfileScene.Settings.Appearance" = "Aparência";
 "ProfileScene.Settings.Language" = "Idioma";
 "ProfileScene.Settings.Legal" = "Legal";
 
@@ -270,13 +269,6 @@
 "ChangePasswordScene.Error.PasswordMismatchMessage" = "A nova senha e a confirmação devem ser iguais.";
 "ChangePasswordScene.Error.GenericTitle" = "Algo deu errado";
 "ChangePasswordScene.Error.GenericMessage" = "Não foi possível atualizar sua senha. Tente novamente.";
-
-"AppearanceScene.Title" = "Aparência";
-"AppearanceScene.Section.Theme" = "TEMA";
-"AppearanceScene.Theme.Dark" = "Escuro";
-"AppearanceScene.Theme.Light" = "Claro";
-"AppearanceScene.Theme.System" = "Sistema";
-"AppearanceScene.Cancel" = "Cancelar";
 
 "LanguageScene.Title" = "Idioma";
 "LanguageScene.Section.AppLanguage" = "IDIOMA DO APP";

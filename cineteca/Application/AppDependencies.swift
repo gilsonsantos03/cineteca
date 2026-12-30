@@ -9,7 +9,6 @@ final class AppDependencies {
     let movieActivityRepository: MovieActivityRepositoryProtocol
     let userRepository: UserRepositoryProtocol
     let statsRepository: StatsRepositoryProtocol
-    let appearanceRepository: AppearanceRepositoryProtocol
     let languageRepository: LanguageRepositoryProtocol
     let movieReviewSheetFactory: MovieReviewSheetBuilding
     let authRepository: AuthRepositoryProtocol
@@ -25,7 +24,6 @@ final class AppDependencies {
         let userRepository = FirestoreUserRepository(activityRepository: activityRepository)
         self.userRepository = userRepository
         self.statsRepository = FirestoreStatsRepository(activityRepository: activityRepository)
-        self.appearanceRepository = AppearanceRepository()
         self.movieReviewSheetFactory = MovieReviewSheetFactory()
         let authRepository = FirebaseAuthRepository(userRepository: userRepository)
         self.authRepository = authRepository
@@ -106,7 +104,6 @@ extension AppDependencies {
             editProfileBuilder: self,
             myReviewsBuilder: self,
             accountBuilder: self,
-            appearanceBuilder: self,
             languageBuilder: self,
             legalBuilder: self,
             authGate: authenticationCoordinator,
@@ -124,7 +121,6 @@ extension AppDependencies:
     MyReviewsBuilding,
     ListsBuilding,
     AccountBuilding,
-    AppearanceBuilding,
     LanguageBuilding,
     LegalBuilding,
     LegalDocumentBuilding {
@@ -203,10 +199,6 @@ extension AppDependencies:
             authRepository: authRepository,
             authGate: authenticationCoordinator
         )
-    }
-
-    func makeAppearance() -> UIViewController {
-        AppearanceConfigurator.resolve(appearanceRepository: appearanceRepository)
     }
 
     func makeLanguage() -> UIViewController {

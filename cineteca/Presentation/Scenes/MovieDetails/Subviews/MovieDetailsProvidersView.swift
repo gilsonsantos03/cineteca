@@ -183,7 +183,7 @@ final class MovieDetailsProvidersView: UIStackView {
             button.configuration = configuration
             button.layer.borderColor = button.isSelected
                 ? UIColor.accentYellow.cgColor
-                : UIColor.borderSubtle.resolvedColor(with: button.traitCollection).cgColor
+                : UIColor.borderSubtle.cgColor
             button.accessibilityTraits = button.isSelected ? [.button, .selected] : .button
         }
         button.addTarget(self, action: #selector(didSelectCategory(_:)), for: .touchUpInside)

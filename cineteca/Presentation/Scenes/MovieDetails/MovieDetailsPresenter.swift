@@ -77,10 +77,22 @@ extension MovieDetailsPresenter: MovieDetailsPresentationLogic {
 
     func presentUpdateActivity(response: MovieDetailsModels.UpdateActivity.Response) {
         switch response {
-        case let .content(activity):
-            view?.displayActivity(viewModel: makeActivityViewModel(from: activity))
+        case let .content(activity, action):
+            view?.displayActivity(
+                viewModel: makeActivityViewModel(from: activity),
+                feedback: makeFeedback(for: action)
+            )
         case .error:
             view?.displayActivityError()
+        }
+    }
+
+    private func makeFeedback(for action: MovieDetailsModels.UpdateActivity.Action) -> HapticFeedback {
+        switch action {
+        case .rate:
+            .success
+        case .favorite, .watchlist:
+            .light
         }
     }
 

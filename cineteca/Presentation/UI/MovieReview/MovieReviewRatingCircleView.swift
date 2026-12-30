@@ -23,7 +23,7 @@ final class MovieReviewRatingCircleView: UIView {
 
     private func setup() {
         trackLayer.fillColor = UIColor.clear.cgColor
-        trackLayer.strokeColor = UIColor.cardBackground.cgColor
+        trackLayer.strokeColor = UIColor.surfaceOverlay.cgColor
         trackLayer.lineWidth = 5
         layer.addSublayer(trackLayer)
 
@@ -78,14 +78,27 @@ final class MovieReviewRatingCircleView: UIView {
 
     func configure(rating: Double?) {
         if let rating {
-            ratingLabel.text = rating == rating.rounded()
-                ? String(format: "%.0f", rating)
-                : String(format: "%.1f", rating)
+            updateRatingText(
+                rating == rating.rounded()
+                    ? String(format: "%.0f", rating)
+                    : String(format: "%.1f", rating)
+            )
             progressLayer.strokeEnd = CGFloat(rating / 10)
         } else {
-            ratingLabel.text = "—"
+            updateRatingText("—")
             progressLayer.strokeEnd = 0
         }
         scaleLabel.text = Strings.MovieDetailsScene.Review.outOfTen
+    }
+
+    private func updateRatingText(_ text: String) {
+        guard text != ratingLabel.text else { return }
+        guard window != nil else {
+            ratingLabel.text = text
+            return
+        }
+        UIView.transition(with: ratingLabel, duration: 0.15, options: [.transitionCrossDissolve, .allowUserInteraction]) {
+            self.ratingLabel.text = text
+        }
     }
 }

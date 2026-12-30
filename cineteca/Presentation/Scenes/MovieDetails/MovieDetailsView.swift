@@ -45,12 +45,7 @@ final class MovieDetailsView: UIView {
     }()
     private lazy var similarMoviesView = MovieDetailsSimilarMoviesView()
     private lazy var errorView = MovieDetailsErrorView()
-
-    private lazy var loader: UIActivityIndicatorView = {
-        let indicator = UIActivityIndicatorView(style: .large)
-        indicator.color = .accentYellow
-        return indicator
-    }()
+    private lazy var skeletonView = MovieDetailsSkeletonView()
 
     private lazy var scrollView: UIScrollView = {
         let scrollView = UIScrollView()
@@ -118,7 +113,7 @@ final class MovieDetailsView: UIView {
         contentStack.addArrangedSubview(detailsStack)
         scrollView.addSubview(contentStack)
         addSubview(scrollView)
-        addSubview(loader)
+        addSubview(skeletonView)
         addSubview(errorView)
     }
 
@@ -127,7 +122,7 @@ final class MovieDetailsView: UIView {
         constrainScrollView()
         constrainContentStack()
         constrainHeaderView()
-        constrainLoader()
+        constrainSkeletonView()
         constrainErrorView()
     }
 
@@ -161,9 +156,9 @@ final class MovieDetailsView: UIView {
         }
     }
 
-    private func constrainLoader() {
-        constrain(loader, self) { loader, superview in
-            loader.center == superview.center
+    private func constrainSkeletonView() {
+        constrain(skeletonView, scrollView) { skeleton, scrollView in
+            skeleton.edges == scrollView.edges
         }
     }
 
@@ -180,7 +175,7 @@ final class MovieDetailsView: UIView {
     func showLoading() {
         scrollView.isHidden = true
         errorView.isHidden = true
-        loader.startAnimating()
+        skeletonView.isHidden = false
     }
 
     func showDetails(viewModel: MovieDetailsModels.FetchDetails.ViewModel) {
@@ -214,19 +209,19 @@ final class MovieDetailsView: UIView {
         castView.configure(viewModel.cast)
         crewView.configure(viewModel.crew)
         similarMoviesView.configure(viewModel.similarMovies)
-        loader.stopAnimating()
+        skeletonView.isHidden = true
         errorView.isHidden = true
         scrollView.isHidden = false
     }
 
     func showActivity(viewModel: MovieDetailsModels.ActivityViewModel) {
-        actionsView.configure(activity: viewModel)
+        actionsView.configure(activity: viewModel, animated: true)
         activityHintLabel.isHidden = viewModel.canFavorite
     }
 
     private func showError(_ viewModel: MovieDetailsModels.FetchDetails.ViewModel.ErrorViewModel) {
         errorView.configure(viewModel: viewModel)
-        loader.stopAnimating()
+        skeletonView.isHidden = true
         scrollView.isHidden = true
         errorView.isHidden = false
     }

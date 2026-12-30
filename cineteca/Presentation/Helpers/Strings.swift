@@ -274,7 +274,6 @@ enum Strings {
         enum Settings {
             static var account: String { Localization.string("ProfileScene.Settings.Account") }
             static var notifications: String { Localization.string("ProfileScene.Settings.Notifications") }
-            static var appearance: String { Localization.string("ProfileScene.Settings.Appearance") }
             static var language: String { Localization.string("ProfileScene.Settings.Language") }
             static var legal: String { Localization.string("ProfileScene.Settings.Legal") }
         }
@@ -388,22 +387,6 @@ enum Strings {
                 static var body: String { Localization.string("LegalDocumentScene.TermsOfService.Section10.Body") }
             }
         }
-    }
-
-    enum AppearanceScene {
-        static var title: String { Localization.string("AppearanceScene.Title") }
-
-        enum Section {
-            static var theme: String { Localization.string("AppearanceScene.Section.Theme") }
-        }
-
-        enum Theme {
-            static var dark: String { Localization.string("AppearanceScene.Theme.Dark") }
-            static var light: String { Localization.string("AppearanceScene.Theme.Light") }
-            static var system: String { Localization.string("AppearanceScene.Theme.System") }
-        }
-
-        static var cancel: String { Localization.string("AppearanceScene.Cancel") }
     }
 
     enum LanguageScene {

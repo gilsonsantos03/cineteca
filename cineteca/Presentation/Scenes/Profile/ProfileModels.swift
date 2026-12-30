@@ -64,7 +64,6 @@ enum ProfileModels {
     enum Setting {
         case account
         case notifications
-        case appearance
         case language
         case legal
     }

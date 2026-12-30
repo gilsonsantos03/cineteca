@@ -43,7 +43,7 @@ final class EditProfileFavoriteFilmView: UIView {
     private lazy var titleLabel: UILabel = {
         let label = UILabel()
         label.font = .systemFont(ofSize: 20, weight: .bold)
-        label.textColor = .textPrimary
+        label.textColor = .white
         label.numberOfLines = 2
         return label
     }()

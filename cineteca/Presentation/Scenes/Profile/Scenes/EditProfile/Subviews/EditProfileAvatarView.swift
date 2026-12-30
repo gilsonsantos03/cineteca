@@ -32,7 +32,7 @@ final class EditProfileAvatarView: UIView {
     }()
 
     private lazy var cameraButton: UIButton = {
-        let button = UIButton(type: .system)
+        let button = MinimumHitAreaButton(type: .system)
         let config = UIImage.SymbolConfiguration(pointSize: 12, weight: .semibold)
         button.setImage(UIImage(systemName: "camera.fill", withConfiguration: config), for: .normal)
         button.tintColor = .black

@@ -251,10 +251,13 @@ cineteca/
     ├── Presentation/
     │   ├── Helpers/
     │   │   ├── Strings.swift             # Chaves type-safe
+    │   │   ├── HapticFeedback.swift
     │   │   ├── ShimmerView.swift
     │   │   └── UIImageView+AsyncLoad.swift
     │   └── Scenes/
-    │       ├── TabBar/MainTabBarController.swift
+    │       ├── TabBar/
+    │       │   ├── MainTabBarController.swift
+    │       │   └── SwipeBackNavigationController.swift
     │       ├── Home/                     # Cena Home (VIP)
     │       │   └── ...
     │       ├── MovieCatalog/             # Catálogo completo de uma seção da Home (VIP)
@@ -309,7 +312,7 @@ Na raiz do repositório, `functions/` contém a Callable Function
 | **Trailer** | Abre YouTube (app ou web) a partir da Home ou Movie Details | `HomeRouter`, `MovieDetailsRouter` |
 | **Lists** | Watchlist, Curtidos e Rated com cards, empty states, remoção e navegação para detalhes | `Lists/` |
 | **Catálogo por seção** | “Ver tudo” abre uma grade paginada de Now Playing, Trending ou Top Rated; o título da tela acompanha a seção de origem, o filtro de gêneros permanece fixo no topo, categorias sem filmes exibem estado vazio e novas páginas são carregadas pelo botão no fim da grade | `MovieCatalog/`, `Presentation/UI/ChipFilterView.swift` |
-| **Skeleton loading** | Shimmer placeholders no layout final | `HomeSkeletonView` |
+| **Skeleton loading** | Shimmer placeholders no layout final, na Home e em Movie Details; com Reduzir Movimento ativo no iOS, os placeholders ficam estáticos | `HomeSkeletonView`, `MovieDetailsSkeletonView` |
 | **Estado de erro** | Tela cheia com botão retry | `HomeErrorStateView` |
 | **Imagens assíncronas** | Posters/backdrops do CDN TMDB | `UIImageView+AsyncLoad` |
 | **Localização** | UI em en/pt-BR; gêneros da API no idioma do device | `Strings`, `LocaleProvider` |
@@ -362,6 +365,12 @@ Firestore, separados por UID:
 - Tocar em um card abre Movie Details. A lixeira remove o filme da lista atual; em Rated, desfaz a avaliação, remove o favorito dependente e exclui a review associada.
 - Nos cards de Lists, arrastar da direita para a esquerda remove o filme diretamente usando o mesmo fluxo da lixeira.
 - Cada aba possui um empty state próprio quando não há filmes.
+- Nas telas abertas dentro das abas, arrastar a partir da borda esquerda volta para a tela anterior, com o mesmo efeito do botão de voltar: alterações não salvas são descartadas.
+- Ao curtir um filme ou adicioná-lo à watchlist, o ícone do botão faz uma animação curta, que não ocorre com Reduzir Movimento ativo.
+- Na avaliação, cada mudança de nota responde com uma vibração curta de seleção.
+- O campo de busca mostra um botão para limpar o texto durante a edição.
+- O app responde com vibração quando uma ação é concluída: leve ao curtir, alterar a watchlist ou remover de Listas, de sucesso ao salvar uma avaliação e de erro quando uma dessas ações falha. A vibração segue os ajustes do iOS e não ocorre em aparelhos sem suporte.
+- Botões de ícone pequenos, como voltar, fechar, editar e lixeira, têm área de toque de até 44x44 pt, maior que o desenho visível.
 - Quando não há reviews, o Perfil exibe um estado vazio na seção de reviews e “Minhas reviews” exibe um estado vazio próprio; no Perfil, “Ver tudo” fica oculto.
 - O Perfil exibe o indicador de carregamento apenas na primeira carga da sessão. Nas visitas seguintes, mostra imediatamente o último perfil carregado e o atualiza em segundo plano; se essa atualização falhar, o conteúdo anterior é mantido. Esse cache fica em memória no repositório de usuário, associado ao UID: só é usado enquanto a mesma conta estiver logada, nunca é mostrado para outra conta, e excluir a conta o apaga. Ele não persiste entre aberturas do app.
 - Listas e Minhas reviews seguem o mesmo comportamento de cache: o loading aparece só na primeira carga da sessão, as visitas seguintes mostram os últimos dados da conta logada e os atualizam em segundo plano, e uma falha nessa atualização mantém o conteúdo anterior. Em Listas, trocar de aba não faz nova busca.
@@ -809,11 +818,11 @@ AppDelegate
   └── SceneDelegate
         └── UIWindow
               └── MainTabBarController
-                    ├── UINavigationController → Home (implementada)
-                    ├── UINavigationController → Search (implementada)
-                    ├── UINavigationController → Lists
-                    ├── UINavigationController → Stats (implementada)
-                    └── UINavigationController → Profile (implementada)
+                    ├── SwipeBackNavigationController → Home (implementada)
+                    ├── SwipeBackNavigationController → Search (implementada)
+                    ├── SwipeBackNavigationController → Lists
+                    ├── SwipeBackNavigationController → Stats (implementada)
+                    └── SwipeBackNavigationController → Profile (implementada)
 ```
 
 ### 10.2 Home
@@ -830,7 +839,7 @@ AppDelegate
 
 As telas secundárias abertas a partir do Profile mantêm o cabeçalho com título e
 botão de voltar fixo, fora do conteúdo rolável. Isso se aplica a Account, Edit
-Profile, Change Password, Appearance, Language, Legal, Legal Document e My
+Profile, Change Password, Language, Legal, Legal Document e My
 Reviews. O conteúdo abaixo do cabeçalho rola independentemente.
 
 Movie Details segue a mesma regra: o botão de voltar e o título compacto do
@@ -883,13 +892,15 @@ Documentadas em `view-conventions.md`:
 - Cells em arquivos separados com `static let reuseId`
 - Views expõem `configure(viewModel:)` — sem lógica de negócio na UI
 
-### Paleta dark
+### Paleta
+
+O app usa somente o tema escuro, definido por `UIUserInterfaceStyle = Dark` no `Info.plist`, independentemente do tema do iOS. Não há opção de aparência no Perfil, e uma preferência de tema salva por versões anteriores é ignorada. As cores do asset catalog têm uma única variante.
 
 | Cor (Asset) | Uso |
 |---|---|
 | `AppBackground` | Fundo geral (~#101010) |
 | `CardBackground` | Cards e seções |
-| `AccentYellow` | Destaques, tab selecionada |
+| `AccentYellow` | Destaques, botões principais, tab selecionada |
 | `TextSecondary` | Texto secundário, ícones inativos |
 | `DestructiveRed` | Ações e estados destrutivos |
 | `GenrePink` / `GenreCyan` | Tons semânticos das barras de gêneros nas estatísticas |

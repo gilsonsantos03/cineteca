@@ -183,8 +183,8 @@ Domain read models must contain domain data only. Localization, UIKit colors,
 layout choices, and other visual concerns belong to the Presenter or View.
 
 Application preferences that are shared by repositories and Presentation belong
-in `Domain/Preferences`, not in `Domain/Models`. `AppTheme` and `AppLanguage`
-are value-based configuration types, not entities. The `Models` folder is
+in `Domain/Preferences`, not in `Domain/Models`. `AppLanguage` is a
+value-based configuration type, not an entity. The `Models` folder is
 reserved for business entities and domain read models; `Preferences` makes the
 configuration role explicit.
 

@@ -22,7 +22,7 @@ final class MovieDetailsOverviewView: UIStackView {
     }()
 
     private lazy var readMoreButton: UIButton = {
-        let button = UIButton(type: .system)
+        let button = MinimumHitAreaButton(type: .system)
         button.setTitle(Strings.MovieDetailsScene.Action.readMore, for: .normal)
         button.setTitleColor(.accentYellow, for: .normal)
         button.contentHorizontalAlignment = .leading
@@ -72,6 +72,13 @@ final class MovieDetailsOverviewView: UIStackView {
     func configure(text: String) {
         textLabel.text = text
         readMoreButton.isHidden = text.isEmpty
+    }
+
+    // MARK: - Hit Testing
+
+    override func point(inside point: CGPoint, with event: UIEvent?) -> Bool {
+        super.point(inside: point, with: event)
+            || readMoreButton.point(inside: convert(point, to: readMoreButton), with: event)
     }
 
     // MARK: - Actions

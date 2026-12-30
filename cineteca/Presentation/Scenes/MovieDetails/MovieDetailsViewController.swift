@@ -5,7 +5,7 @@ protocol MovieDetailsDisplayLogic: AnyObject {
     func displayFetchDetails(viewModel: MovieDetailsModels.FetchDetails.ViewModel)
     func displayWatchTrailer(viewModel: MovieDetailsModels.WatchTrailer.ViewModel)
     func displayReview(viewModel: MovieDetailsModels.FetchReview.ViewModel)
-    func displayActivity(viewModel: MovieDetailsModels.ActivityViewModel)
+    func displayActivity(viewModel: MovieDetailsModels.ActivityViewModel, feedback: HapticFeedback)
     func displayActivityError()
 }
 
@@ -93,12 +93,14 @@ extension MovieDetailsViewController: MovieDetailsDisplayLogic {
         presentReviewForm()
     }
 
-    func displayActivity(viewModel: MovieDetailsModels.ActivityViewModel) {
+    func displayActivity(viewModel: MovieDetailsModels.ActivityViewModel, feedback: HapticFeedback) {
         reviewContext?.rating = viewModel.rating
         customView.showActivity(viewModel: viewModel)
+        feedback.play()
     }
 
     func displayActivityError() {
+        HapticFeedback.error.play()
         let alert = UIAlertController(
             title: Strings.MovieDetailsScene.ActivityError.title,
             message: Strings.MovieDetailsScene.ActivityError.message,

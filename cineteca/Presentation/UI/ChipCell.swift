@@ -4,8 +4,6 @@ import Cartography
 final class ChipCell: UICollectionViewCell {
     static let reuseId = "ChipCell"
 
-    private var isSelectedChip = false
-
     // MARK: - UI Components
 
     private lazy var titleLabel: UILabel = {
@@ -52,17 +50,8 @@ final class ChipCell: UICollectionViewCell {
     // MARK: - Configure
 
     func configure(title: String, isSelected: Bool) {
-        isSelectedChip = isSelected
         titleLabel.text = title
         applyStyle(isSelected: isSelected)
-    }
-
-    // MARK: - Lifecycle
-
-    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
-        super.traitCollectionDidChange(previousTraitCollection)
-        guard traitCollection.hasDifferentColorAppearance(comparedTo: previousTraitCollection) else { return }
-        applyStyle(isSelected: isSelectedChip)
     }
 
     // MARK: - Helpers
@@ -74,7 +63,7 @@ final class ChipCell: UICollectionViewCell {
             titleLabel.textColor = .black
         } else {
             contentView.backgroundColor = .clear
-            contentView.layer.borderColor = UIColor.borderSubtle.resolvedColor(with: traitCollection).cgColor
+            contentView.layer.borderColor = UIColor.borderSubtle.cgColor
             titleLabel.textColor = .textPrimary
         }
     }

@@ -44,11 +44,6 @@ protocol AccountBuilding {
 }
 
 @MainActor
-protocol AppearanceBuilding {
-    func makeAppearance() -> UIViewController
-}
-
-@MainActor
 protocol LanguageBuilding {
     func makeLanguage() -> UIViewController
 }

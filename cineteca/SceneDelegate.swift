@@ -22,7 +22,5 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         self.window = window
         appDelegate.window = window
         window.makeKeyAndVisible()
-
-        ThemeManager.apply(dependencies.appearanceRepository.fetchSelectedTheme())
     }
 }

@@ -27,11 +27,7 @@ final class ShimmerView: UIView {
 
     override func didMoveToWindow() {
         super.didMoveToWindow()
-        if window != nil, !isHidden {
-            startShimmering()
-        } else {
-            stopShimmering()
-        }
+        updateShimmering()
     }
 
     // MARK: - Setup
@@ -41,6 +37,7 @@ final class ShimmerView: UIView {
         layer.cornerRadius = cornerRadius
         clipsToBounds = true
         setupGradient()
+        observeReduceMotion()
     }
 
     private func setupGradient() {
@@ -53,10 +50,36 @@ final class ShimmerView: UIView {
         layer.addSublayer(gradientLayer)
     }
 
+    private func observeReduceMotion() {
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(didChangeReduceMotion),
+            name: UIAccessibility.reduceMotionStatusDidChangeNotification,
+            object: nil
+        )
+    }
+
+    // MARK: - Actions
+
+    @objc private func didChangeReduceMotion() {
+        updateShimmering()
+    }
+
+    // MARK: - Helpers
+
+    private func updateShimmering() {
+        if window != nil, !isHidden, !UIAccessibility.isReduceMotionEnabled {
+            startShimmering()
+        } else {
+            stopShimmering()
+        }
+    }
+
     // MARK: - Public API
 
     func startShimmering() {
-        guard gradientLayer.animation(forKey: Self.animationKey) == nil else { return }
+        guard !UIAccessibility.isReduceMotionEnabled,
+              gradientLayer.animation(forKey: Self.animationKey) == nil else { return }
         let animation = CABasicAnimation(keyPath: "locations")
         animation.fromValue = [-1.0, -0.5, 0.0]
         animation.toValue = [1.0, 1.5, 2.0]

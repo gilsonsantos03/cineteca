@@ -39,7 +39,7 @@ final class MovieReviewView: UIView {
     }()
 
     private lazy var closeButton: UIButton = {
-        let button = UIButton(type: .system)
+        let button = MinimumHitAreaButton(type: .system)
         button.setImage(UIImage(systemName: "xmark"), for: .normal)
         button.tintColor = .textSecondary
         button.disableHighlighting()
@@ -105,7 +105,7 @@ final class MovieReviewView: UIView {
         slider.minimumValue = 0
         slider.maximumValue = 10
         slider.minimumTrackTintColor = .accentYellow
-        slider.maximumTrackTintColor = .cardBackground
+        slider.maximumTrackTintColor = .surfaceOverlay
         slider.setThumbImage(MovieReviewRatingSlider.makeThumbImage(), for: .normal)
         slider.setThumbImage(MovieReviewRatingSlider.makeThumbImage(), for: .highlighted)
         slider.addTarget(self, action: #selector(didChangeRating(_:)), for: .valueChanged)
@@ -330,6 +330,12 @@ final class MovieReviewView: UIView {
         submitButton.alpha = 1
     }
 
+    private func selectRating(_ rating: Double) {
+        guard rating != selectedRating else { return }
+        selectedRating = rating
+        HapticFeedback.selection.play()
+    }
+
     private func ratingDescription(for rating: Double) -> String {
         switch rating {
         case 0:
@@ -354,7 +360,7 @@ final class MovieReviewView: UIView {
     @objc private func didChangeRating(_ sender: UISlider) {
         let rating = sender.value.rounded()
         sender.value = rating
-        selectedRating = Double(rating)
+        selectRating(Double(rating))
     }
 
     @objc private func didTapSubmit() {
@@ -384,7 +390,7 @@ extension MovieReviewView: UITextViewDelegate {
 
 extension MovieReviewView: MovieReviewRatingScaleViewDelegate {
     func didSelectRating(_ rating: Double) {
-        selectedRating = rating
+        selectRating(rating)
     }
 }
 

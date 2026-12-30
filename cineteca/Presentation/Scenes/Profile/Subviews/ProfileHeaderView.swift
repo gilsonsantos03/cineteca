@@ -14,7 +14,7 @@ final class ProfileHeaderView: UIView {
     // MARK: - UI Components
 
     private lazy var editButton: UIButton = {
-        let button = UIButton(type: .system)
+        let button = MinimumHitAreaButton(type: .system)
         let config = UIImage.SymbolConfiguration(pointSize: 14, weight: .medium)
         button.setImage(UIImage(systemName: "pencil", withConfiguration: config), for: .normal)
         button.tintColor = .textPrimary
@@ -142,6 +142,13 @@ final class ProfileHeaderView: UIView {
         } else {
             avatarImageView.image = UIImage(systemName: "person.fill")
         }
+    }
+
+    // MARK: - Hit Testing
+
+    override func point(inside point: CGPoint, with event: UIEvent?) -> Bool {
+        super.point(inside: point, with: event)
+            || editButton.point(inside: convert(point, to: editButton), with: event)
     }
 
     // MARK: - Actions

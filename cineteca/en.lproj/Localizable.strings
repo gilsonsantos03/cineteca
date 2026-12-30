@@ -208,7 +208,6 @@
 "ProfileScene.RecentReviews.NoComment" = "No written comment";
 "ProfileScene.Settings.Account" = "Account";
 "ProfileScene.Settings.Notifications" = "Notifications";
-"ProfileScene.Settings.Appearance" = "Appearance";
 "ProfileScene.Settings.Language" = "Language";
 "ProfileScene.Settings.Legal" = "Legal";
 
@@ -270,13 +269,6 @@
 "ChangePasswordScene.Error.PasswordMismatchMessage" = "The new password and confirmation must match.";
 "ChangePasswordScene.Error.GenericTitle" = "Something went wrong";
 "ChangePasswordScene.Error.GenericMessage" = "We couldn't update your password. Please try again.";
-
-"AppearanceScene.Title" = "Appearance";
-"AppearanceScene.Section.Theme" = "THEME";
-"AppearanceScene.Theme.Dark" = "Dark";
-"AppearanceScene.Theme.Light" = "Light";
-"AppearanceScene.Theme.System" = "System";
-"AppearanceScene.Cancel" = "Cancel";
 
 "LanguageScene.Title" = "Language";
 "LanguageScene.Section.AppLanguage" = "APP LANGUAGE";

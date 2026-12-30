@@ -89,7 +89,7 @@ final class ListsMovieCardView: UIView {
     }()
 
     private lazy var removeButton: UIButton = {
-        let button = UIButton(type: .system)
+        let button = MinimumHitAreaButton(type: .system)
         let configuration = UIImage.SymbolConfiguration(pointSize: 16, weight: .regular)
         button.setImage(UIImage(systemName: "trash", withConfiguration: configuration), for: .normal)
         button.tintColor = .destructiveRed

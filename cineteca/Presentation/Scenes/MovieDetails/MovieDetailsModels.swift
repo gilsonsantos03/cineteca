@@ -83,7 +83,7 @@ enum MovieDetailsModels {
         }
 
         enum Response {
-            case content(MovieActivity)
+            case content(activity: MovieActivity, action: Action)
             case error
         }
 

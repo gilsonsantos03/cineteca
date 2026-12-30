@@ -38,11 +38,11 @@ final class MovieReviewRatingSlider: UISlider {
     // MARK: Appearance
 
     static func makeThumbImage() -> UIImage {
-        let size = CGSize(width: 22, height: 22)
+        let size = CGSize(width: 32, height: 32)
         return UIGraphicsImageRenderer(size: size).image { context in
             let circleRect = CGRect(
                 origin: CGPoint(x: 2, y: 2),
-                size: CGSize(width: 18, height: 18)
+                size: CGSize(width: 28, height: 28)
             )
             UIColor.accentYellow.setFill()
             context.cgContext.fillEllipse(in: circleRect)

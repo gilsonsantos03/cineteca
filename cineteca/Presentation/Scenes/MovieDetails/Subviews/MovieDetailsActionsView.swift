@@ -61,7 +61,7 @@ final class MovieDetailsActionsView: UIStackView {
             case .favorite:
                 .systemRed
             case .watchlist:
-                .white
+                .textPrimary
             }
         }
     }
@@ -120,7 +120,9 @@ final class MovieDetailsActionsView: UIStackView {
 
     // MARK: - Configure
 
-    func configure(activity: MovieDetailsModels.ActivityViewModel) {
+    func configure(activity: MovieDetailsModels.ActivityViewModel, animated: Bool = false) {
+        let shouldBounceFavorite = animated && activity.isFavorite && !isFavoriteSelected
+        let shouldBounceWatchlist = animated && activity.isInWatchlist && !isWatchlistSelected
         isFavoriteSelected = activity.isFavorite
         isWatchlistSelected = activity.isInWatchlist
 
@@ -141,6 +143,13 @@ final class MovieDetailsActionsView: UIStackView {
         )
         applyStyle(to: favoriteButton, kind: .favorite, isSelected: activity.isFavorite)
         applyStyle(to: watchlistButton, kind: .watchlist, isSelected: activity.isInWatchlist)
+
+        if shouldBounceFavorite {
+            favoriteButton.bounceSymbol()
+        }
+        if shouldBounceWatchlist {
+            watchlistButton.bounceSymbol()
+        }
     }
 
     // MARK: - Helpers
@@ -173,13 +182,13 @@ final class MovieDetailsActionsView: UIStackView {
         configuration.title = title ?? kind.title
         configuration.imagePlacement = .top
         configuration.imagePadding = 6
-        configuration.baseForegroundColor = .white
+        configuration.baseForegroundColor = .textPrimary
         configuration.background.backgroundColor = .cardBackground
         configuration.background.cornerRadius = 12
         configuration.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { attributes in
             var attributes = attributes
             attributes.font = .systemFont(ofSize: 12, weight: .medium)
-            attributes.foregroundColor = .white
+            attributes.foregroundColor = .textPrimary
             return attributes
         }
         button.configuration = configuration

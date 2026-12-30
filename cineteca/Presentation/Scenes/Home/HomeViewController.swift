@@ -79,8 +79,10 @@ extension HomeViewController: HomeDisplayLogic {
     func displayDidTapWatchlist(viewModel: HomeModels.DidTapWatchlist.ViewModel) {
         switch viewModel {
         case let .success(isInWatchlist):
-            customView.updateWatchlist(isInWatchlist: isInWatchlist)
+            customView.updateWatchlist(isInWatchlist: isInWatchlist, animated: true)
+            HapticFeedback.light.play()
         case .error:
+            HapticFeedback.error.play()
             let alert = UIAlertController(
                 title: Strings.MovieDetailsScene.ActivityError.title,
                 message: Strings.MovieDetailsScene.ActivityError.message,

@@ -14,7 +14,7 @@ final class BackNavigationHeaderView: UIView {
     // MARK: - UI Components
 
     private lazy var backButton: UIButton = {
-        let button = UIButton(type: .system)
+        let button = MinimumHitAreaButton(type: .system)
         let config = UIImage.SymbolConfiguration(pointSize: 14, weight: .semibold)
         button.setImage(UIImage(systemName: "chevron.left", withConfiguration: config), for: .normal)
         button.tintColor = .textPrimary
@@ -81,6 +81,13 @@ final class BackNavigationHeaderView: UIView {
             label.leading >= backButton.trailing + 12
             label.trailing <= superview.trailing - 20
         }
+    }
+
+    // MARK: - Hit Testing
+
+    override func point(inside point: CGPoint, with event: UIEvent?) -> Bool {
+        super.point(inside: point, with: event)
+            || backButton.point(inside: convert(point, to: backButton), with: event)
     }
 
     // MARK: - Actions

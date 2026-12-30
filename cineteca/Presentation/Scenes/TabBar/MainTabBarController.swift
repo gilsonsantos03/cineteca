@@ -13,7 +13,6 @@ final class MainTabBarController: UITabBarController {
     private let editProfileBuilder: EditProfileBuilding
     private let myReviewsBuilder: MyReviewsBuilding
     private let accountBuilder: AccountBuilding
-    private let appearanceBuilder: AppearanceBuilding
     private let languageBuilder: LanguageBuilding
     private let legalBuilder: LegalBuilding
     private let authGate: AuthenticationGateProtocol
@@ -32,7 +31,6 @@ final class MainTabBarController: UITabBarController {
         editProfileBuilder: EditProfileBuilding,
         myReviewsBuilder: MyReviewsBuilding,
         accountBuilder: AccountBuilding,
-        appearanceBuilder: AppearanceBuilding,
         languageBuilder: LanguageBuilding,
         legalBuilder: LegalBuilding,
         authGate: AuthenticationGateProtocol,
@@ -50,7 +48,6 @@ final class MainTabBarController: UITabBarController {
         self.editProfileBuilder = editProfileBuilder
         self.myReviewsBuilder = myReviewsBuilder
         self.accountBuilder = accountBuilder
-        self.appearanceBuilder = appearanceBuilder
         self.languageBuilder = languageBuilder
         self.legalBuilder = legalBuilder
         self.authGate = authGate
@@ -64,26 +61,6 @@ final class MainTabBarController: UITabBarController {
         super.viewDidLoad()
         setupAppearance()
         setupTabs()
-        NotificationCenter.default.addObserver(
-            self,
-            selector: #selector(handleThemeDidChange),
-            name: ThemeManager.themeDidChangeNotification,
-            object: nil
-        )
-    }
-
-    deinit {
-        NotificationCenter.default.removeObserver(self)
-    }
-
-    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
-        super.traitCollectionDidChange(previousTraitCollection)
-        guard traitCollection.hasDifferentColorAppearance(comparedTo: previousTraitCollection) else { return }
-        setupAppearance()
-    }
-
-    @objc private func handleThemeDidChange() {
-        setupAppearance()
     }
 
     private func setupAppearance() {
@@ -151,7 +128,6 @@ final class MainTabBarController: UITabBarController {
             editProfileBuilder: editProfileBuilder,
             myReviewsBuilder: myReviewsBuilder,
             accountBuilder: accountBuilder,
-            appearanceBuilder: appearanceBuilder,
             languageBuilder: languageBuilder,
             legalBuilder: legalBuilder,
             authGate: authGate,
@@ -164,7 +140,7 @@ final class MainTabBarController: UITabBarController {
         )
 
         viewControllers = [homeVC, searchVC, listsVC, statsVC, profileVC].map {
-            UINavigationController(rootViewController: $0)
+            SwipeBackNavigationController(rootViewController: $0)
         }
     }
 

@@ -28,7 +28,7 @@ final class FeaturedView: UIView {
     private let gradientLayer = CAGradientLayer()
 
     private lazy var notificationButton: UIButton = {
-        let button = UIButton(type: .system)
+        let button = MinimumHitAreaButton(type: .system)
         let config = UIImage.SymbolConfiguration(pointSize: 20, weight: .medium)
         button.setImage(UIImage(systemName: "bell", withConfiguration: config), for: .normal)
         button.tintColor = .white
@@ -77,7 +77,7 @@ final class FeaturedView: UIView {
     private lazy var titleLabel: UILabel = {
         let label = UILabel()
         label.font = .systemFont(ofSize: 28, weight: .bold)
-        label.textColor = .white
+        label.textColor = .textPrimary
         label.numberOfLines = 2
         return label
     }()
@@ -100,13 +100,13 @@ final class FeaturedView: UIView {
         button.setTitle(Strings.HomeScene.Featured.watchlistButton, for: .normal)
         let config = UIImage.SymbolConfiguration(pointSize: 14, weight: .semibold)
         button.setImage(UIImage(systemName: "plus", withConfiguration: config), for: .normal)
-        button.tintColor = .white
-        button.setTitleColor(.white, for: .normal)
+        button.tintColor = .textPrimary
+        button.setTitleColor(.textPrimary, for: .normal)
         button.titleLabel?.font = .systemFont(ofSize: 16, weight: .semibold)
-        button.backgroundColor = UIColor.white.withAlphaComponent(0.12)
+        button.backgroundColor = .surfaceOverlay
         button.layer.cornerRadius = 22
         button.layer.borderWidth = 1
-        button.layer.borderColor = UIColor.white.withAlphaComponent(0.3).cgColor
+        button.layer.borderColor = UIColor.borderSubtle.cgColor
         button.addTarget(self, action: #selector(didTapWatchlist), for: .touchUpInside)
         return button
     }()
@@ -141,7 +141,6 @@ final class FeaturedView: UIView {
     override func layoutSubviews() {
         super.layoutSubviews()
         gradientLayer.frame = backdropImageView.bounds
-        updateGradientColors()
     }
 
     // MARK: - Setup
@@ -156,25 +155,14 @@ final class FeaturedView: UIView {
         )
     }
 
-    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
-        super.traitCollectionDidChange(previousTraitCollection)
-        guard traitCollection.hasDifferentColorAppearance(comparedTo: previousTraitCollection) else { return }
-        updateGradientColors()
-    }
-
     private func setupGradient() {
         gradientLayer.locations = [0.3, 0.7, 1.0]
-        backdropImageView.layer.addSublayer(gradientLayer)
-        updateGradientColors()
-    }
-
-    private func updateGradientColors() {
-        let background = UIColor.appBackground.resolvedColor(with: traitCollection)
         gradientLayer.colors = [
             UIColor.clear.cgColor,
-            background.withAlphaComponent(0.7).cgColor,
-            background.cgColor
+            UIColor.appBackground.withAlphaComponent(0.7).cgColor,
+            UIColor.appBackground.cgColor
         ]
+        backdropImageView.layer.addSublayer(gradientLayer)
     }
 
     private func setupSubviews() {
@@ -297,15 +285,15 @@ final class FeaturedView: UIView {
 
     private func makeGenreChip(_ text: String) -> UIView {
         let container = UIView()
-        container.backgroundColor = UIColor.white.withAlphaComponent(0.15)
+        container.backgroundColor = .surfaceOverlay
         container.layer.cornerRadius = 12
         container.layer.borderWidth = 1
-        container.layer.borderColor = UIColor.white.withAlphaComponent(0.3).cgColor
+        container.layer.borderColor = UIColor.borderSubtle.cgColor
 
         let label = UILabel()
         label.text = text
         label.font = .systemFont(ofSize: 12, weight: .medium)
-        label.textColor = .white
+        label.textColor = .textPrimary
 
         container.addSubview(label)
         constrain(label, container) { label, container in
@@ -317,7 +305,8 @@ final class FeaturedView: UIView {
         return container
     }
 
-    func updateWatchlist(isInWatchlist: Bool) {
+    func updateWatchlist(isInWatchlist: Bool, animated: Bool = false) {
+        let shouldBounce = animated && isInWatchlist && !self.isInWatchlist
         self.isInWatchlist = isInWatchlist
         let config = UIImage.SymbolConfiguration(pointSize: 14, weight: .semibold)
         let imageName = isInWatchlist ? "checkmark" : "plus"
@@ -326,6 +315,9 @@ final class FeaturedView: UIView {
             for: .normal
         )
         watchlistButton.accessibilityValue = isInWatchlist ? "Added" : "Not added"
+        if shouldBounce {
+            watchlistButton.bounceSymbol()
+        }
     }
 }
 

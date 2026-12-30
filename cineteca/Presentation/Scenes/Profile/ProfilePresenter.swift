@@ -72,7 +72,6 @@ extension ProfilePresenter: ProfilePresentationLogic {
                 rows: [
                     ProfileModels.SettingRowViewModel(title: Strings.ProfileScene.Settings.account, setting: .account),
                     ProfileModels.SettingRowViewModel(title: Strings.ProfileScene.Settings.notifications, setting: .notifications),
-                    ProfileModels.SettingRowViewModel(title: Strings.ProfileScene.Settings.appearance, setting: .appearance),
                     ProfileModels.SettingRowViewModel(title: Strings.ProfileScene.Settings.language, setting: .language),
                     ProfileModels.SettingRowViewModel(title: Strings.ProfileScene.Settings.legal, setting: .legal)
                 ]

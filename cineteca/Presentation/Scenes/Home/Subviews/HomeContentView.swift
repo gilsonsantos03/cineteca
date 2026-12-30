@@ -136,8 +136,8 @@ final class HomeContentView: UIView {
         refreshControl.endRefreshing()
     }
 
-    func updateWatchlist(isInWatchlist: Bool) {
-        featuredView.updateWatchlist(isInWatchlist: isInWatchlist)
+    func updateWatchlist(isInWatchlist: Bool, animated: Bool = false) {
+        featuredView.updateWatchlist(isInWatchlist: isInWatchlist, animated: animated)
     }
 
     // MARK: - Actions

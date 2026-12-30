@@ -16,6 +16,7 @@ final class MovieDetailsHeaderView: UIView {
 
     private let gradientLayer: CAGradientLayer = {
         let gradient = CAGradientLayer()
+        gradient.colors = [UIColor.appBackground.withAlphaComponent(0).cgColor, UIColor.appBackground.cgColor]
         gradient.locations = [0.3, 1]
         return gradient
     }()
@@ -31,7 +32,7 @@ final class MovieDetailsHeaderView: UIView {
     private lazy var titleLabel: UILabel = {
         let label = UILabel()
         label.font = .systemFont(ofSize: 25, weight: .bold)
-        label.textColor = .white
+        label.textColor = .textPrimary
         label.numberOfLines = 2
         return label
     }()
@@ -45,10 +46,10 @@ final class MovieDetailsHeaderView: UIView {
 
     private lazy var certificationBadge: UIView = {
         let container = UIView()
-        container.backgroundColor = UIColor.white.withAlphaComponent(0.12)
+        container.backgroundColor = .surfaceOverlay
         container.layer.cornerRadius = 4
         container.layer.borderWidth = 1
-        container.layer.borderColor = UIColor.white.withAlphaComponent(0.35).cgColor
+        container.layer.borderColor = UIColor.borderSubtle.cgColor
         container.isHidden = true
         container.isAccessibilityElement = true
         return container
@@ -57,7 +58,7 @@ final class MovieDetailsHeaderView: UIView {
     private lazy var certificationLabel: UILabel = {
         let label = UILabel()
         label.font = .systemFont(ofSize: 10, weight: .bold)
-        label.textColor = .white
+        label.textColor = .textPrimary
         return label
     }()
 
@@ -90,13 +91,6 @@ final class MovieDetailsHeaderView: UIView {
     override func layoutSubviews() {
         super.layoutSubviews()
         gradientLayer.frame = backdropImageView.bounds
-        updateGradientColors()
-    }
-
-    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
-        super.traitCollectionDidChange(previousTraitCollection)
-        guard traitCollection.hasDifferentColorAppearance(comparedTo: previousTraitCollection) else { return }
-        updateGradientColors()
     }
 
     // MARK: - Setup
@@ -114,12 +108,6 @@ final class MovieDetailsHeaderView: UIView {
         addSubview(metadataStack)
         certificationBadge.addSubview(certificationLabel)
         addSubview(genresStack)
-        updateGradientColors()
-    }
-
-    private func updateGradientColors() {
-        let background = UIColor.appBackground.resolvedColor(with: traitCollection)
-        gradientLayer.colors = [UIColor.clear.cgColor, background.cgColor]
     }
 
     private func setupConstraints() {
@@ -212,13 +200,13 @@ final class MovieDetailsHeaderView: UIView {
 
     private func makeGenreChip(_ text: String) -> UIView {
         let container = UIView()
-        container.backgroundColor = UIColor.white.withAlphaComponent(0.16)
+        container.backgroundColor = .surfaceOverlay
         container.layer.cornerRadius = 10
 
         let label = UILabel()
         label.text = text
         label.font = .systemFont(ofSize: 10, weight: .medium)
-        label.textColor = .white
+        label.textColor = .textPrimary
 
         container.addSubview(label)
         constrain(label, container) { label, container in

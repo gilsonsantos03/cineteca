@@ -32,6 +32,7 @@ final class SearchBarView: UIView {
             attributes: [.foregroundColor: UIColor.textSecondary]
         )
         textField.returnKeyType = .search
+        textField.clearButtonMode = .whileEditing
         textField.addTarget(self, action: #selector(textDidChange), for: .editingChanged)
         textField.delegate = self
         return textField

@@ -160,13 +160,7 @@ final class SearchFiltersView: UIView {
         yearRangeSliderView.delegate = self
         setupSubviews()
         setupConstraints()
-        updateLanguageButtonAppearance()
-    }
-
-    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
-        super.traitCollectionDidChange(previousTraitCollection)
-        guard traitCollection.hasDifferentColorAppearance(comparedTo: previousTraitCollection) else { return }
-        updateLanguageButtonAppearance()
+        languageButton.layer.borderColor = UIColor.borderSubtle.cgColor
     }
 
     private func setupSubviews() {
@@ -301,10 +295,6 @@ final class SearchFiltersView: UIView {
         let selectedName = languageOptions.first(where: \.isSelected)?.name
             ?? Strings.SearchScene.Filters.Language.all
         languageButton.setTitle(selectedName, for: .normal)
-    }
-
-    private func updateLanguageButtonAppearance() {
-        languageButton.layer.borderColor = UIColor.borderSubtle.resolvedColor(with: traitCollection).cgColor
     }
 
     private func notifyFiltersChanged() {

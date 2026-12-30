@@ -144,6 +144,7 @@ final class ProfileFavoriteFilmView: UIView {
     }
 
     private func showEmptyTitle() {
+        gradientLayer.isHidden = true
         titleLabel.text = Strings.ProfileScene.FavoriteFilm.empty
         titleLabel.font = .systemFont(ofSize: 16, weight: .semibold)
         titleLabel.textColor = .textSecondary
@@ -151,9 +152,10 @@ final class ProfileFavoriteFilmView: UIView {
     }
 
     private func showFilmTitle(_ title: String) {
+        gradientLayer.isHidden = false
         titleLabel.text = title
         titleLabel.font = .systemFont(ofSize: 20, weight: .bold)
-        titleLabel.textColor = .textPrimary
+        titleLabel.textColor = .white
         titleLabel.numberOfLines = 1
     }
 

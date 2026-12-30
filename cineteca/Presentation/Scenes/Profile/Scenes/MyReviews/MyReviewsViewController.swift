@@ -62,7 +62,9 @@ extension MyReviewsViewController: MyReviewsDisplayLogic {
             reviewController?.dismiss(animated: true)
             reviewController = nil
             selectedReview = nil
+            HapticFeedback.success.play()
         case .error:
+            HapticFeedback.error.play()
             let alert = UIAlertController(
                 title: Strings.MyReviewsScene.updateErrorTitle,
                 message: Strings.MyReviewsScene.updateErrorMessage,

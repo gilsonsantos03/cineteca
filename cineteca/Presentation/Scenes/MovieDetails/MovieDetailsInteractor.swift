@@ -108,7 +108,9 @@ extension MovieDetailsInteractor: MovieDetailsBusinessLogic {
                     )
                 }
                 await MainActor.run {
-                    presenter.presentUpdateActivity(response: .content(activity))
+                    presenter.presentUpdateActivity(
+                        response: .content(activity: activity, action: request.action)
+                    )
                 }
             } catch {
                 await MainActor.run {
