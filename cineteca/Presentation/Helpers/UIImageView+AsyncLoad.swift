@@ -8,8 +8,14 @@ extension UIImageView {
         imageTask = nil
         image = placeholder
         guard let url else { return }
-        let task = URLSession.shared.dataTask(with: url) { [weak self] data, _, _ in
-            guard let data, let image = UIImage(data: data) else { return }
+        if let cachedImage = ImageCache.image(for: url) {
+            image = cachedImage
+            return
+        }
+        let task = ImageCache.session.dataTask(with: url) { [weak self] data, _, _ in
+            guard let data, let downloadedImage = UIImage(data: data) else { return }
+            let image = downloadedImage.preparingForDisplay() ?? downloadedImage
+            ImageCache.store(image, for: url)
             DispatchQueue.main.async {
                 guard self?.imageTask?.originalRequest?.url == url else { return }
                 self?.image = image

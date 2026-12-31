@@ -187,7 +187,6 @@
 		LS000001000000000000011C /* ListsErrorStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = LS000001000000000000011D /* ListsErrorStateView.swift */; };
 		MA000001000000000000001A /* MovieActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = MA000001000000000000001B /* MovieActivity.swift */; };
 		MA000001000000000000002A /* MovieActivityRepositoryProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = MA000001000000000000002B /* MovieActivityRepositoryProtocol.swift */; };
-		MA000001000000000000004A /* MovieActivityEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = MA000001000000000000004B /* MovieActivityEntity.swift */; };
 		MC000001000000000000001A /* MovieCollectionCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = MC000001000000000000001B /* MovieCollectionCategory.swift */; };
 		MC000001000000000000002A /* MovieCollectionPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = MC000001000000000000002B /* MovieCollectionPage.swift */; };
 		MC000001000000000000009A /* MovieCatalogModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = MC000001000000000000009B /* MovieCatalogModels.swift */; };
@@ -227,10 +226,6 @@
 		MY00000100000000000011CA /* MyReviewCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = MY00000100000000000011CB /* MyReviewCardView.swift */; };
 		PP000001000000000000001B000000000000001A /* User.swift in Sources */ = {isa = PBXBuildFile; fileRef = PP000001000000000000001B /* User.swift */; };
 		PP000001000000000000002B000000000000001A /* UserRepositoryProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = PP000001000000000000002B /* UserRepositoryProtocol.swift */; };
-		PP000001000000000000003B000000000000001A /* CoreDataStack.swift in Sources */ = {isa = PBXBuildFile; fileRef = PP000001000000000000003B /* CoreDataStack.swift */; };
-		PP000001000000000000004B000000000000001A /* ProfileSeedData.swift in Sources */ = {isa = PBXBuildFile; fileRef = PP000001000000000000004B /* ProfileSeedData.swift */; };
-		PP000001000000000000005B000000000000001A /* UserEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = PP000001000000000000005B /* UserEntity.swift */; };
-		PP000001000000000000006B000000000000001A /* ReviewEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = PP000001000000000000006B /* ReviewEntity.swift */; };
 		PP000001000000000000008B000000000000001A /* StarRatingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = PP000001000000000000008B /* StarRatingView.swift */; };
 		5AFE2026123000000000B005 /* UIButton+SymbolBounce.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AFE2026123000000000F005 /* UIButton+SymbolBounce.swift */; };
 		5AFE2026123000000000B002 /* MinimumHitAreaButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AFE2026123000000000F002 /* MinimumHitAreaButton.swift */; };
@@ -248,7 +243,6 @@
 		PP000001000000000000014C000000000000001A /* ProfileReviewCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = PP000001000000000000014C /* ProfileReviewCardView.swift */; };
 		PP000001000000000000015C000000000000001A /* ProfileRecentReviewsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = PP000001000000000000015C /* ProfileRecentReviewsView.swift */; };
 		PP000001000000000000016C000000000000001A /* ProfileSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = PP000001000000000000016C /* ProfileSettingsView.swift */; };
-		PP000001000000000000017A /* Cineteca.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = PP000001000000000000017B /* Cineteca.xcdatamodeld */; };
 		SS000001000000000000001A /* SearchFilters.swift in Sources */ = {isa = PBXBuildFile; fileRef = SS000001000000000000001B /* SearchFilters.swift */; };
 		SS000001000000000000003A /* SearchModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = SS000001000000000000003B /* SearchModels.swift */; };
 		SS000001000000000000004A /* SearchInteractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = SS000001000000000000004B /* SearchInteractor.swift */; };
@@ -315,6 +309,8 @@
 		A0712026123100000A0B0002 /* ProfilePhotoEncoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0712026123100000A0F0002 /* ProfilePhotoEncoder.swift */; };
 		A0712026123100000A0B0003 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = A0712026123100000A0F0003 /* InfoPlist.strings */; };
 		A0712026123100000A0B0004 /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = A0712026123100000A0C0004 /* FirebaseStorage */; };
+		A0712026123100000A0B0007 /* BackNavigationErrorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0712026123100000A0F0007 /* BackNavigationErrorView.swift */; };
+		A0712026123100000A0B0008 /* ImageCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0712026123100000A0F0008 /* ImageCache.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -497,7 +493,6 @@
 		LS000001000000000000011D /* ListsErrorStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListsErrorStateView.swift; sourceTree = "<group>"; };
 		MA000001000000000000001B /* MovieActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieActivity.swift; sourceTree = "<group>"; };
 		MA000001000000000000002B /* MovieActivityRepositoryProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieActivityRepositoryProtocol.swift; sourceTree = "<group>"; };
-		MA000001000000000000004B /* MovieActivityEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieActivityEntity.swift; sourceTree = "<group>"; };
 		MC000001000000000000001B /* MovieCollectionCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieCollectionCategory.swift; sourceTree = "<group>"; };
 		MC000001000000000000002B /* MovieCollectionPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieCollectionPage.swift; sourceTree = "<group>"; };
 		MC000001000000000000009B /* MovieCatalogModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieCatalogModels.swift; sourceTree = "<group>"; };
@@ -537,10 +532,6 @@
 		MY00000100000000000011CB /* MyReviewCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyReviewCardView.swift; sourceTree = "<group>"; };
 		PP000001000000000000001B /* User.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = User.swift; sourceTree = "<group>"; };
 		PP000001000000000000002B /* UserRepositoryProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserRepositoryProtocol.swift; sourceTree = "<group>"; };
-		PP000001000000000000003B /* CoreDataStack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreDataStack.swift; sourceTree = "<group>"; };
-		PP000001000000000000004B /* ProfileSeedData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileSeedData.swift; sourceTree = "<group>"; };
-		PP000001000000000000005B /* UserEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserEntity.swift; sourceTree = "<group>"; };
-		PP000001000000000000006B /* ReviewEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewEntity.swift; sourceTree = "<group>"; };
 		PP000001000000000000008B /* StarRatingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StarRatingView.swift; sourceTree = "<group>"; };
 		5AFE2026123000000000F005 /* UIButton+SymbolBounce.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIButton+SymbolBounce.swift"; sourceTree = "<group>"; };
 		5AFE2026123000000000F002 /* MinimumHitAreaButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MinimumHitAreaButton.swift; sourceTree = "<group>"; };
@@ -558,7 +549,6 @@
 		PP000001000000000000014C /* ProfileReviewCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileReviewCardView.swift; sourceTree = "<group>"; };
 		PP000001000000000000015C /* ProfileRecentReviewsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileRecentReviewsView.swift; sourceTree = "<group>"; };
 		PP000001000000000000016C /* ProfileSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileSettingsView.swift; sourceTree = "<group>"; };
-		PP000001000000000000018B /* Cineteca.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = Cineteca.xcdatamodel; sourceTree = "<group>"; };
 		SS000001000000000000001B /* SearchFilters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchFilters.swift; sourceTree = "<group>"; };
 		SS000001000000000000003B /* SearchModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchModels.swift; sourceTree = "<group>"; };
 		SS000001000000000000004B /* SearchInteractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchInteractor.swift; sourceTree = "<group>"; };
@@ -625,6 +615,8 @@
 		A0712026123100000A0F0002 /* ProfilePhotoEncoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfilePhotoEncoder.swift; sourceTree = "<group>"; };
 		A0712026123100000A0F0005 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A0712026123100000A0F0006 /* pt-BR */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = "pt-BR.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		A0712026123100000A0F0007 /* BackNavigationErrorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackNavigationErrorView.swift; sourceTree = "<group>"; };
+		A0712026123100000A0F0008 /* ImageCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageCache.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -762,7 +754,6 @@
 		448D4C272FEA0A8C0008718A /* Data */ = {
 			isa = PBXGroup;
 			children = (
-				PP000001000000000000010G /* Persistence */,
 				448D4D582FEA1C280008718A /* Networking */,
 				CC000001000000000000010B /* Models */,
 				CC000001000000000000011B /* Endpoints */,
@@ -896,6 +887,7 @@
 				PP000001000000000000013C /* StatCardsView.swift */,
 				AA100001000000000000028B /* MovieDetailsCardMetrics.swift */,
 				AA100001000000000000027B /* WatchTrailerButton.swift */,
+				A0712026123100000A0F0007 /* BackNavigationErrorView.swift */,
 				UI000001000000000000001B /* BackNavigationHeaderView.swift */,
 				UI000001000000000000002B /* PasswordFormFieldView.swift */,
 				UI000001000000000000003B /* ErrorStateView.swift */,
@@ -962,6 +954,7 @@
 		CC000001000000000000009B /* Helpers */ = {
 			isa = PBXGroup;
 			children = (
+				A0712026123100000A0F0008 /* ImageCache.swift */,
 				CC000001000000000000005B /* UIImageView+AsyncLoad.swift */,
 				CC000001000000000000005D /* Strings.swift */,
 				LC000001000000000000005E /* Localization.swift */,
@@ -1229,27 +1222,6 @@
 				MY00000100000000000011CB /* MyReviewCardView.swift */,
 			);
 			path = MyReviews;
-			sourceTree = "<group>";
-		};
-		PP000001000000000000010G /* Persistence */ = {
-			isa = PBXGroup;
-			children = (
-				PP000001000000000000003B /* CoreDataStack.swift */,
-				PP000001000000000000004B /* ProfileSeedData.swift */,
-				PP000001000000000000017B /* Cineteca.xcdatamodeld */,
-				PP000001000000000000011G /* Entities */,
-			);
-			path = Persistence;
-			sourceTree = "<group>";
-		};
-		PP000001000000000000011G /* Entities */ = {
-			isa = PBXGroup;
-			children = (
-				PP000001000000000000005B /* UserEntity.swift */,
-				PP000001000000000000006B /* ReviewEntity.swift */,
-				MA000001000000000000004B /* MovieActivityEntity.swift */,
-			);
-			path = Entities;
 			sourceTree = "<group>";
 		};
 		PP000001000000000000012G /* Profile */ = {
@@ -1542,6 +1514,8 @@
 				MC000001000000000000002A /* MovieCollectionPage.swift in Sources */,
 				CC000001000000000000002A /* MovieEndpoint.swift in Sources */,
 				CC000001000000000000003A /* HomeModels.swift in Sources */,
+				A0712026123100000A0B0007 /* BackNavigationErrorView.swift in Sources */,
+				A0712026123100000A0B0008 /* ImageCache.swift in Sources */,
 				CC000001000000000000005A /* UIImageView+AsyncLoad.swift in Sources */,
 				CC000001000000000000005C /* Strings.swift in Sources */,
 				CC000001000000000000006A /* MainTabBarController.swift in Sources */,
@@ -1641,10 +1615,6 @@
 				ST000001000000000000016C000000000000001A /* StatsActivityBarColumnView.swift in Sources */,
 				PP000001000000000000001B000000000000001A /* User.swift in Sources */,
 				PP000001000000000000002B000000000000001A /* UserRepositoryProtocol.swift in Sources */,
-				PP000001000000000000003B000000000000001A /* CoreDataStack.swift in Sources */,
-				PP000001000000000000004B000000000000001A /* ProfileSeedData.swift in Sources */,
-				PP000001000000000000005B000000000000001A /* UserEntity.swift in Sources */,
-				PP000001000000000000006B000000000000001A /* ReviewEntity.swift in Sources */,
 				PP000001000000000000008B000000000000001A /* StarRatingView.swift in Sources */,
 				5AFE2026123000000000B005 /* UIButton+SymbolBounce.swift in Sources */,
 				5AFE2026123000000000B002 /* MinimumHitAreaButton.swift in Sources */,
@@ -1730,10 +1700,8 @@
 				LE000001000000000000016C000000000000001A /* LegalDocumentView.swift in Sources */,
 				LE000001000000000000017C000000000000001A /* LegalDocumentContentView.swift in Sources */,
 				LE000001000000000000018C000000000000001A /* LegalDocumentSectionView.swift in Sources */,
-				PP000001000000000000017A /* Cineteca.xcdatamodeld in Sources */,
 				MA000001000000000000001A /* MovieActivity.swift in Sources */,
 				MA000001000000000000002A /* MovieActivityRepositoryProtocol.swift in Sources */,
-				MA000001000000000000004A /* MovieActivityEntity.swift in Sources */,
 				MY000001000000000000009A /* MyReviewsModels.swift in Sources */,
 				MY00000100000000000000AA /* MyReviewsViewController.swift in Sources */,
 				MY00000100000000000000BA /* MyReviewsView.swift in Sources */,
@@ -2055,18 +2023,6 @@
 		};
 /* End XCSwiftPackageProductDependency section */
 
-/* Begin XCVersionGroup section */
-		PP000001000000000000017B /* Cineteca.xcdatamodeld */ = {
-			isa = XCVersionGroup;
-			children = (
-				PP000001000000000000018B /* Cineteca.xcdatamodel */,
-			);
-			currentVersion = PP000001000000000000018B /* Cineteca.xcdatamodel */;
-			path = Cineteca.xcdatamodeld;
-			sourceTree = "<group>";
-			versionGroupType = wrapper.xcdatamodel;
-		};
-/* End XCVersionGroup section */
 	};
 	rootObject = AA000001000000000000012A /* Project object */;
 }

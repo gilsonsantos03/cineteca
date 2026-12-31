@@ -83,7 +83,8 @@
 
 `UIKit`, `Foundation`, `PhotosUI`, `AVFoundation`, `FirebaseAuth`,
 `FirebaseFirestore` e `FirebaseStorage` — sem SwiftUI,
-Combine, Keychain ou UserDefaults.
+Combine, Core Data ou Keychain. `UserDefaults` guarda só preferências e avisos
+locais.
 
 ### Baseline arquitetural
 
@@ -255,6 +256,7 @@ cineteca/
     │   │   ├── Strings.swift             # Chaves type-safe
     │   │   ├── HapticFeedback.swift
     │   │   ├── ShimmerView.swift
+    │   │   ├── ImageCache.swift
     │   │   └── UIImageView+AsyncLoad.swift
     │   └── Scenes/
     │       ├── TabBar/
@@ -316,11 +318,11 @@ Na raiz do repositório, `functions/` contém a Callable Function
 | **Catálogo por seção** | “Ver tudo” abre uma grade paginada de Now Playing, Trending ou Top Rated; o título da tela acompanha a seção de origem, o filtro de gêneros permanece fixo no topo, categorias sem filmes exibem estado vazio e novas páginas são carregadas pelo botão no fim da grade | `MovieCatalog/`, `Presentation/UI/ChipFilterView.swift` |
 | **Skeleton loading** | Shimmer placeholders no layout final, na Home e em Movie Details; com Reduzir Movimento ativo no iOS, os placeholders ficam estáticos | `HomeSkeletonView`, `MovieDetailsSkeletonView` |
 | **Estado de erro** | Tela cheia com botão retry | `HomeErrorStateView` |
-| **Imagens assíncronas** | Posters/backdrops do CDN TMDB | `UIImageView+AsyncLoad` |
+| **Imagens assíncronas** | Posters/backdrops do CDN TMDB e fotos de perfil, com cache em memória e em disco | `UIImageView+AsyncLoad`, `ImageCache` |
 | **Localização** | UI em en/pt-BR; gêneros da API no idioma do device | `Strings`, `LocaleProvider` |
 | **Recomendação por IA** | Recomenda um filme a partir de um momento textual ou de dois filmes selecionados; o Gemini sugere títulos e o TMDB confirma que existem. Filmes já avaliados pela conta não são recomendados. Limite de 10 recomendações por conta em 24h, contadas a partir do primeiro pedido; ao atingir, o app informa o horário de renovação | `MovieRecommendation/`, `functions/` |
 | **Avaliação de filmes** | Nota inteira de 0 a 10, com data da avaliação | `MovieActivityRepository`, `MovieReviewView` |
-| **Reviews do usuário** | Texto opcional associado à avaliação; edição sem duplicidade | `ReviewEntity`, `MyReviews/` |
+| **Reviews do usuário** | Texto opcional associado à avaliação; edição sem duplicidade | `MovieActivityRepository`, `MyReviews/` |
 | **Atividade do usuário** | Favoritos (exigem avaliação) e watchlist por filme | `MovieActivityRepository` |
 | **Perfil e estatísticas** | Dados do usuário, filmes avaliados, horas, reviews e filme favorito; estatísticas por ano ou de todo o período, escolhidas por chips | `Profile/`, `Stats/` |
 
@@ -403,6 +405,7 @@ Firestore, separados por UID:
 - Chips horizontais abaixo do título permitem escolher o período: “Todo o período”/“All time” primeiro, seguido dos anos do mais recente para o mais antigo. Aparecem o ano atual (sempre, mesmo sem filmes) e os anos com pelo menos um filme avaliado. A tela abre no ano atual e mantém o período escolhido enquanto o app estiver aberto; ele volta ao ano atual ao entrar com outra conta ou na virada do ano.
 - Com um ano selecionado, o cabeçalho mostra o ano e “Seu ano em filmes”/“Your Year in Film”; filmes, horas, reviews, gêneros, diretor e ator consideram só os filmes avaliados naquele ano, e a atividade mostra 12 barras por mês.
 - Com “Todo o período”, o cabeçalho mostra “TODO O PERÍODO”/“ALL TIME” e “Sua vida em filmes”/“Your Life in Film”; os números somam todos os filmes, a contagem de reviews inclui todas as reviews de todos os tempos, e a seção vira “Atividade anual”, com uma barra por ano desde o primeiro ano com filmes até o ano atual (anos sem filmes aparecem zerados).
+- Quando o carregamento falha, Estatísticas, Minhas reviews, Conta e Editar perfil mostram um aviso com “Tentar novamente”/“Try again”. Nas telas com botão de voltar, ele continua visível.
 - Trocar de período não faz nova busca. As Estatísticas usam o mesmo comportamento de cache do Perfil: o loading aparece só na primeira carga da sessão, as visitas seguintes mostram o último histórico e o atualizam em segundo plano, e o cache nunca é mostrado para outra conta e é descartado na virada do ano.
 - As alterações são salvas no Firestore durante o uso do app. Visitantes podem
   navegar pelo catálogo, mas precisam entrar ou criar uma conta para avaliar,
@@ -438,6 +441,10 @@ Firestore, separados por UID:
   localizadas para login, cadastro e recuperação de senha; erros de credencial
   não revelam se um e-mail está cadastrado. Essas mensagens são apresentadas em
   um alerta nativo do iOS.
+- Excluir a conta exige digitar a senha. O Firebase confirma a senha antes de
+  qualquer dado ser apagado: cancelar ou errar a senha não exclui nada. Se a
+  exclusão falhar depois disso, parte dos dados pode já ter sido apagada, mas a
+  conta continua existindo e a exclusão pode ser repetida.
 - Os campos de senha da autenticação permitem alternar entre o texto oculto e
   visível por meio do botão de olho.
 - Durante login, cadastro ou recuperação de senha, os controles são
@@ -586,7 +593,7 @@ Armazena listas **antes** do filtro. `selectGenre()` reutiliza este cache sem re
 | Posters | `https://image.tmdb.org/t/p/w500` + `posterPath` |
 | Backdrops | `https://image.tmdb.org/t/p/w780` + `backdropPath` |
 
-Carregadas via `UIImageView.loadImage(from:)` com `URLSession.shared`.
+Carregadas via `UIImageView.loadImage(from:)` com a sessão de `ImageCache`.
 
 ### 7.4 Camada de rede
 
@@ -943,12 +950,12 @@ O app usa somente o tema escuro, definido por `UIUserInterfaceStyle = Dark` no `
 | `DestructiveRed` | Ações e estados destrutivos |
 | `GenrePink` / `GenreCyan` | Tons semânticos das barras de gêneros nas estatísticas |
 
-### Limitações do image loader
+### Image loader
 
-`UIImageView+AsyncLoad`:
-- Sem cancelamento de task no reuse (apenas limpa imagem em `prepareForReuse`)
-- Sem cache de imagens
-- `taskKey` declarado mas não utilizado
+`UIImageView+AsyncLoad` e `ImageCache`:
+- O download anterior é cancelado quando a view recebe outra imagem
+- Imagens já decodificadas ficam na memória (limite de 100 MB)
+- Arquivos baixados ficam em disco (limite de 200 MB), respeitando a validade enviada pelo servidor; o iOS pode apagá-los quando falta espaço
 
 ---
 
@@ -1017,7 +1024,7 @@ Sugestões de tópicos para a conversa com o engenheiro iOS:
 | 2 | **UseCase vs Interactor** | Regra de filtro no Interactor é suficiente? Quando extrair? |
 | 3 | **Modularização** | Monolito hoje; `architecture.md` descreve split Interface/Implementation |
 | 4 | **Testes** | Criar um target de testes unitários; o projeto ainda não tem testes automatizados |
-| 5 | **Image loading** | Trocar loader custom por Nuke/Kingfisher? Cancelamento de task? |
+| 5 | **Image loading** | Loader próprio com cache em memória e disco; avaliar Nuke/Kingfisher só se faltar recurso |
 | 6 | **Persistência** | Validar regras, índices e comportamento offline do Firestore Emulator e do projeto Firebase |
 | 7 | **iOS 17 baseline** | Permite concurrency moderna sem preocupação com retrocompat |
 | 8 | **Delegates vs closures** | Cadeia de 4 delegates na Home — alternativas? |

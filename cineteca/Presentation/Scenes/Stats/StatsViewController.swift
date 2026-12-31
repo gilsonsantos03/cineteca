@@ -35,11 +35,15 @@ final class StatsViewController: UIViewController {
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        if authGate.isAuthenticated {
-            interactor.fetchStats(request: .init())
-        } else {
+        loadStats()
+    }
+
+    private func loadStats() {
+        guard authGate.isAuthenticated else {
             customView.showGuest()
+            return
         }
+        interactor.fetchStats(request: .init())
     }
 }
 
@@ -48,6 +52,10 @@ extension StatsViewController: StatsViewDelegate {
         authGate.performAuthenticated { [weak self] in
             self?.interactor.fetchStats(request: .init())
         }
+    }
+
+    func didRequestRetry() {
+        loadStats()
     }
 
     func didSelectPeriod(at index: Int) {

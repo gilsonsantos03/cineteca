@@ -3,6 +3,7 @@ import Cartography
 
 protocol MyReviewsViewDelegate: AnyObject {
     func didTapBack()
+    func didRequestRetry()
     func didSelectReview(_ review: MyReviewsModels.ReviewCardViewModel)
 }
 
@@ -15,6 +16,7 @@ final class MyReviewsView: UIView {
     // MARK: - UI Components
 
     private lazy var contentView = MyReviewsContentView()
+    private lazy var errorView = BackNavigationErrorView()
     private lazy var loadingIndicator: UIActivityIndicatorView = {
         let indicator = UIActivityIndicatorView(style: .large)
         indicator.color = .accentYellow
@@ -36,6 +38,14 @@ final class MyReviewsView: UIView {
     private func setup() {
         backgroundColor = .appBackground
         contentView.delegate = self
+        errorView.delegate = self
+        errorView.configure(
+            viewModel: .init(
+                navigationTitle: Strings.MyReviewsScene.title,
+                errorTitle: Strings.MyReviewsScene.loadErrorTitle
+            )
+        )
+        errorView.isHidden = true
         setupSubviews()
         setupConstraints()
     }
@@ -43,11 +53,13 @@ final class MyReviewsView: UIView {
     private func setupSubviews() {
         addSubview(contentView)
         addSubview(loadingIndicator)
+        addSubview(errorView)
     }
 
     private func setupConstraints() {
         constrainContentView()
         constrainLoadingIndicator()
+        constrainErrorView()
     }
 
     private func constrainContentView() {
@@ -63,15 +75,23 @@ final class MyReviewsView: UIView {
         }
     }
 
+    private func constrainErrorView() {
+        constrain(errorView, self) { error, superview in
+            error.edges == superview.edges
+        }
+    }
+
     // MARK: - Public API
 
     func showLoading() {
         contentView.isHidden = true
+        errorView.isHidden = true
         loadingIndicator.startAnimating()
     }
 
     func showContent(content: MyReviewsModels.FetchReviews.ViewModel.Content) {
         loadingIndicator.stopAnimating()
+        errorView.isHidden = true
         contentView.configure(content: content)
         contentView.isHidden = false
     }
@@ -79,6 +99,15 @@ final class MyReviewsView: UIView {
     func showError() {
         loadingIndicator.stopAnimating()
         contentView.isHidden = true
+        errorView.isHidden = false
+    }
+}
+
+// MARK: - BackNavigationErrorViewDelegate
+
+extension MyReviewsView: BackNavigationErrorViewDelegate {
+    func didRequestRetry() {
+        delegate?.didRequestRetry()
     }
 }
 

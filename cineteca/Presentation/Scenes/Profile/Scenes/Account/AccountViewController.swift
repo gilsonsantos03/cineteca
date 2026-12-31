@@ -11,22 +11,19 @@ final class AccountViewController: UIViewController {
     private let userRepository: UserRepositoryProtocol
     private let router: AccountRoutingLogic
     private let authRepository: AuthRepositoryProtocol
-    private let authGate: AuthenticationGateProtocol
 
     init(
         customView: AccountView,
         interactor: AccountBusinessLogic,
         userRepository: UserRepositoryProtocol,
         router: AccountRoutingLogic,
-        authRepository: AuthRepositoryProtocol,
-        authGate: AuthenticationGateProtocol
+        authRepository: AuthRepositoryProtocol
     ) {
         self.customView = customView
         self.interactor = interactor
         self.userRepository = userRepository
         self.router = router
         self.authRepository = authRepository
-        self.authGate = authGate
         super.init(nibName: nil, bundle: nil)
     }
 
@@ -64,6 +61,10 @@ extension AccountViewController: AccountViewDelegate {
         router.routeBack()
     }
 
+    func didRequestRetry() {
+        interactor.fetchAccount(request: .init())
+    }
+
     func didSelectRow(action: AccountModels.RowAction) {
         switch action {
         case .logout:
@@ -97,35 +98,62 @@ extension AccountViewController: AccountViewDelegate {
             message: Strings.AccountScene.deleteConfirmation,
             preferredStyle: .alert
         )
+        let deleteAction = UIAlertAction(
+            title: Strings.AccountScene.Row.deleteAccount,
+            style: .destructive
+        ) { [weak self, weak alert] _ in
+            self?.deleteAccount(password: alert?.textFields?.first?.text ?? "")
+        }
+        deleteAction.isEnabled = false
+        alert.addTextField { [weak deleteAction] textField in
+            textField.placeholder = Strings.AuthenticationScene.password
+            textField.isSecureTextEntry = true
+            textField.textContentType = .password
+            textField.addAction(
+                UIAction { [weak textField, weak deleteAction] _ in
+                    deleteAction?.isEnabled = textField?.text?.isEmpty == false
+                },
+                for: .editingChanged
+            )
+        }
         alert.addAction(UIAlertAction(title: Strings.Common.cancel, style: .cancel))
-        alert.addAction(UIAlertAction(title: Strings.AccountScene.Row.deleteAccount, style: .destructive) { [weak self] _ in
-            self?.deleteAccount()
-        })
+        alert.addAction(deleteAction)
         present(alert, animated: true)
     }
 
-    private func deleteAccount() {
+    private func deleteAccount(password: String) {
+        setDeleting(true)
         Task { @MainActor [weak self] in
             guard let self else { return }
             do {
+                try await authRepository.reauthenticate(password: password)
                 try await userRepository.deleteCurrentUserData()
                 try await authRepository.deleteAccount()
+                setDeleting(false)
                 router.routeBack()
-            } catch AuthenticationError.deletionRequiresRecentLogin {
-                try? authRepository.signOut()
-                authGate.performAuthenticated { [weak self] in
-                    self?.deleteAccount()
-                }
+            } catch AuthenticationError.invalidCredential, AuthenticationError.invalidCredentials {
+                setDeleting(false)
+                showAlert(message: Strings.AccountScene.wrongPassword)
             } catch {
+                setDeleting(false)
                 showError(error)
             }
         }
     }
 
+    private func setDeleting(_ isDeleting: Bool) {
+        customView.setDeleting(isDeleting)
+        navigationController?.interactivePopGestureRecognizer?.isEnabled = !isDeleting
+    }
+
     private func showError(_ error: Error) {
+        showAlert(message: (error as? LocalizedError)?.errorDescription ?? error.localizedDescription)
+    }
+
+    private func showAlert(message: String) {
         let alert = UIAlertController(
             title: Strings.Common.error,
-            message: (error as? LocalizedError)?.errorDescription ?? error.localizedDescription,
+            message: message,
             preferredStyle: .alert
         )
         alert.addAction(UIAlertAction(title: Strings.Common.ok, style: .default))

@@ -3,6 +3,7 @@ import Cartography
 
 protocol AccountViewDelegate: AnyObject {
     func didTapBack()
+    func didRequestRetry()
     func didSelectRow(action: AccountModels.RowAction)
 }
 
@@ -15,6 +16,7 @@ final class AccountView: UIView {
     // MARK: - UI Components
 
     private lazy var contentView = AccountContentView()
+    private lazy var errorView = BackNavigationErrorView()
 
     private lazy var loadingIndicator: UIActivityIndicatorView = {
         let indicator = UIActivityIndicatorView(style: .large)
@@ -37,6 +39,14 @@ final class AccountView: UIView {
     private func setup() {
         backgroundColor = .appBackground
         contentView.delegate = self
+        errorView.delegate = self
+        errorView.configure(
+            viewModel: .init(
+                navigationTitle: Strings.AccountScene.title,
+                errorTitle: Strings.AccountScene.loadErrorTitle
+            )
+        )
+        errorView.isHidden = true
         setupSubviews()
         setupConstraints()
     }
@@ -44,11 +54,13 @@ final class AccountView: UIView {
     private func setupSubviews() {
         addSubview(contentView)
         addSubview(loadingIndicator)
+        addSubview(errorView)
     }
 
     private func setupConstraints() {
         constrainContentView()
         constrainLoadingIndicator()
+        constrainErrorView()
     }
 
     private func constrainContentView() {
@@ -64,15 +76,23 @@ final class AccountView: UIView {
         }
     }
 
+    private func constrainErrorView() {
+        constrain(errorView, self) { error, superview in
+            error.edges == superview.edges
+        }
+    }
+
     // MARK: - Public API
 
     func showLoading() {
         contentView.isHidden = true
+        errorView.isHidden = true
         loadingIndicator.startAnimating()
     }
 
     func showContent(content: AccountModels.FetchAccount.ViewModel.Content) {
         loadingIndicator.stopAnimating()
+        errorView.isHidden = true
         contentView.configure(content: content)
         contentView.isHidden = false
     }
@@ -80,6 +100,24 @@ final class AccountView: UIView {
     func showError() {
         loadingIndicator.stopAnimating()
         contentView.isHidden = true
+        errorView.isHidden = false
+    }
+
+    func setDeleting(_ isDeleting: Bool) {
+        contentView.isHidden = isDeleting
+        guard isDeleting else {
+            loadingIndicator.stopAnimating()
+            return
+        }
+        loadingIndicator.startAnimating()
+    }
+}
+
+// MARK: - BackNavigationErrorViewDelegate
+
+extension AccountView: BackNavigationErrorViewDelegate {
+    func didRequestRetry() {
+        delegate?.didRequestRetry()
     }
 }
 

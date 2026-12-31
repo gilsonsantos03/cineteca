@@ -36,25 +36,3 @@ struct UserReview: Sendable {
     let directorName: String?
     let reviewDate: Date?
 }
-
-extension User {
-    func applying(
-        favoriteFilm: UserFavoriteFilm?,
-        stats: UserStats,
-        reviews: [UserReview]
-    ) -> User {
-        User(
-            username: username,
-            displayName: displayName,
-            bio: bio,
-            email: email,
-            memberSince: memberSince,
-            avatarURL: avatarURL,
-            favoriteFilm: favoriteFilm,
-            stats: stats,
-            reviews: reviews,
-            recentReviews: Array(reviews.prefix(3)),
-            isAuthenticated: isAuthenticated
-        )
-    }
-}

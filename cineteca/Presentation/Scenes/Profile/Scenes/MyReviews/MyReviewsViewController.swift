@@ -85,6 +85,10 @@ extension MyReviewsViewController: MyReviewsViewDelegate {
         navigationController?.popViewController(animated: true)
     }
 
+    func didRequestRetry() {
+        interactor.fetchReviews(request: .init())
+    }
+
     func didSelectReview(_ review: MyReviewsModels.ReviewCardViewModel) {
         selectedReview = review
         reviewController = movieReviewSheetFactory.present(

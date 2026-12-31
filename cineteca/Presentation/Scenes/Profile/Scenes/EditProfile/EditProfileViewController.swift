@@ -94,6 +94,10 @@ extension EditProfileViewController: EditProfileViewDelegate {
         router.routeBack()
     }
 
+    func didRequestRetry() {
+        interactor.fetchProfile(request: .init())
+    }
+
     func didTapCancel() {
         router.routeBack()
     }

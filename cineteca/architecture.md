@@ -189,6 +189,10 @@ repositories or scene contracts.
 The Profile and Account scenes receive `AuthRepositoryProtocol` for the
 explicit sign-out action; signing out changes the Firebase session state without
 deleting the user's Firestore data.
+Account deletion calls `AuthRepositoryProtocol.reauthenticate(password:)` before
+`UserRepositoryProtocol.deleteCurrentUserData()` and `deleteAccount()`, so no
+data is deleted until Firebase accepts the password. The steps are not atomic,
+but the flow can be repeated after a failure.
 
 `AppDelegate` initializes `FirebaseApp` before constructing `AppDependencies`;
 repositories must therefore only be created after the Firebase default app is
@@ -389,6 +393,7 @@ statsView.configure(
 Put a view in `Presentation/UI/` only when **two or more scenes** compose it. One scene → `<Scene>/Subviews/`.
 
 The current shared presentation components include `ErrorStateView`,
+`BackNavigationErrorView` (My Reviews, Account and Edit Profile),
 `AvatarImageView` (Profile, Account and Edit Profile), `ChipCell`
 (composed by Home and Search) and `ChipFilterView` (Home, MovieCatalog and Stats).
 `ChipFilterView` is generic: it receives option titles and a selected index and

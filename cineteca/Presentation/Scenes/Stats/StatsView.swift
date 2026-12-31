@@ -3,6 +3,7 @@ import Cartography
 
 protocol StatsViewDelegate: AnyObject {
     func didRequestAuthentication()
+    func didRequestRetry()
     func didSelectPeriod(at index: Int)
 }
 
@@ -13,6 +14,7 @@ final class StatsView: UIView {
 
     private lazy var contentView = StatsContentView()
     private lazy var authenticationPromptView = AuthenticationPromptView()
+    private lazy var errorStateView = ErrorStateView()
 
     private lazy var loadingIndicator: UIActivityIndicatorView = {
         let indicator = UIActivityIndicatorView(style: .large)
@@ -36,6 +38,15 @@ final class StatsView: UIView {
         backgroundColor = .appBackground
         contentView.delegate = self
         authenticationPromptView.delegate = self
+        errorStateView.delegate = self
+        errorStateView.configure(
+            viewModel: .init(
+                title: Strings.StatsScene.loadErrorTitle,
+                subtitle: Strings.Common.LoadError.subtitle,
+                retryButtonTitle: Strings.Common.LoadError.retryButton
+            )
+        )
+        errorStateView.isHidden = true
         setupSubviews()
         setupConstraints()
     }
@@ -44,12 +55,14 @@ final class StatsView: UIView {
         addSubview(contentView)
         addSubview(loadingIndicator)
         addSubview(authenticationPromptView)
+        addSubview(errorStateView)
     }
 
     private func setupConstraints() {
         constrainContentView()
         constrainLoadingIndicator()
         constrainAuthenticationPromptView()
+        constrainErrorStateView()
     }
 
     private func constrainContentView() {
@@ -73,16 +86,24 @@ final class StatsView: UIView {
         }
     }
 
+    private func constrainErrorStateView() {
+        constrain(errorStateView, self) { error, superview in
+            error.edges == superview.edges
+        }
+    }
+
     // MARK: - Public API
 
     func showLoading() {
         contentView.isHidden = true
         authenticationPromptView.isHidden = true
+        errorStateView.isHidden = true
         loadingIndicator.startAnimating()
     }
 
     func showGuest() {
         contentView.isHidden = true
+        errorStateView.isHidden = true
         loadingIndicator.stopAnimating()
         authenticationPromptView.isHidden = false
     }
@@ -90,6 +111,7 @@ final class StatsView: UIView {
     func showContent(content: StatsModels.FetchStats.ViewModel.Content) {
         loadingIndicator.stopAnimating()
         authenticationPromptView.isHidden = true
+        errorStateView.isHidden = true
         contentView.configure(content: content)
         contentView.isHidden = false
     }
@@ -98,6 +120,13 @@ final class StatsView: UIView {
         loadingIndicator.stopAnimating()
         authenticationPromptView.isHidden = true
         contentView.isHidden = true
+        errorStateView.isHidden = false
+    }
+}
+
+extension StatsView: ErrorStateViewDelegate {
+    func didRequestRetry() {
+        delegate?.didRequestRetry()
     }
 }
 

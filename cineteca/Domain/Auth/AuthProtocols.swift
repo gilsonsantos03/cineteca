@@ -8,6 +8,7 @@ protocol AuthRepositoryProtocol: AnyObject, Sendable {
     func createProfileIfNeeded(username: String?) async throws
     func sendPasswordReset(to email: String) async throws
     func signOut() throws
+    func reauthenticate(password: String) async throws
     func deleteAccount() async throws
 }
 

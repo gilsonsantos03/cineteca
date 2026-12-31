@@ -3,8 +3,7 @@ import UIKit
 final class AccountConfigurator {
     static func resolve(
         userRepository: UserRepositoryProtocol,
-        authRepository: AuthRepositoryProtocol,
-        authGate: AuthenticationGateProtocol
+        authRepository: AuthRepositoryProtocol
     ) -> UIViewController {
         let presenter = AccountPresenter()
         let interactor = AccountInteractor(
@@ -18,8 +17,7 @@ final class AccountConfigurator {
             interactor: interactor,
             userRepository: userRepository,
             router: router,
-            authRepository: authRepository,
-            authGate: authGate
+            authRepository: authRepository
         )
 
         presenter.view = viewController

@@ -126,6 +126,22 @@ final class FirebaseAuthRepository: AuthRepositoryProtocol, @unchecked Sendable 
         }
     }
 
+    func reauthenticate(password: String) async throws {
+        guard FirebaseConfiguration.isConfigured else {
+            throw AuthenticationError.notConfigured
+        }
+        guard let user = Auth.auth().currentUser, let email = user.email else {
+            throw AuthenticationError.userNotAuthenticated
+        }
+
+        do {
+            let credential = EmailAuthProvider.credential(withEmail: email, password: password)
+            try await user.reauthenticate(with: credential)
+        } catch {
+            throw Self.map(error)
+        }
+    }
+
     func deleteAccount() async throws {
         guard FirebaseConfiguration.isConfigured else {
             throw AuthenticationError.notConfigured

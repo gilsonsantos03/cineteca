@@ -227,8 +227,7 @@ extension AppDependencies:
     func makeAccount() -> UIViewController {
         AccountConfigurator.resolve(
             userRepository: userRepository,
-            authRepository: authRepository,
-            authGate: authenticationCoordinator
+            authRepository: authRepository
         )
     }
 

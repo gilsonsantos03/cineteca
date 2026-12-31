@@ -108,6 +108,7 @@
 "ListsScene.RemoveError.Message" = "Não foi possível salvar a alteração. Tente novamente.";
 
 "StatsScene.Title" = "Seu ano em filmes";
+"StatsScene.LoadError.Title" = "Não foi possível carregar suas estatísticas";
 "StatsScene.FilmsWatched.Format" = "%d filmes assistidos";
 "StatsScene.GenreDistribution.Title" = "Distribuição por gênero";
 "StatsScene.Genre.Drama" = "Drama";
@@ -213,6 +214,7 @@
 "ProfileScene.Settings.Legal" = "Legal";
 
 "MyReviewsScene.Title" = "Minhas reviews";
+"MyReviewsScene.LoadError.Title" = "Não foi possível carregar suas reviews";
 "MyReviewsScene.ReviewCount.Format" = "%d reviews";
 "MyReviewsScene.UpdateError.Title" = "Não foi possível atualizar a review";
 "MyReviewsScene.UpdateError.Message" = "Não foi possível salvar suas alterações. Tente novamente.";
@@ -222,6 +224,7 @@
 "MyReviewsScene.NoComment" = "Sem comentário escrito";
 
 "EditProfileScene.Title" = "Editar perfil";
+"EditProfileScene.LoadError.Title" = "Não foi possível carregar seu perfil";
 "EditProfileScene.ChangePhotoHint" = "Toque na câmera para alterar a foto";
 "EditProfileScene.Photo.Change" = "Alterar foto de perfil";
 "EditProfileScene.Photo.Take" = "Tirar foto";
@@ -248,6 +251,7 @@
 "EditProfileScene.Error.UsernameTaken" = "Esse nome de usuário já está em uso.";
 
 "AccountScene.Title" = "Conta";
+"AccountScene.LoadError.Title" = "Não foi possível carregar sua conta";
 "AccountScene.Section.Profile" = "PERFIL";
 "AccountScene.Section.Security" = "SEGURANÇA";
 "AccountScene.Section.DangerZone" = "ZONA DE PERIGO";
@@ -258,10 +262,13 @@
 "AccountScene.Row.Logout" = "Sair";
 "AccountScene.Row.DeleteAccount" = "Excluir conta";
 "AccountScene.LogoutConfirmation" = "Tem certeza de que deseja sair?";
-"AccountScene.DeleteConfirmation" = "Isso excluirá sua conta permanentemente. Continuar?";
+"AccountScene.DeleteConfirmation" = "Isso excluirá sua conta e todos os seus dados permanentemente. Digite sua senha para confirmar.";
+"AccountScene.WrongPassword" = "Senha incorreta. Nada foi excluído.";
 "Common.Cancel" = "Cancelar";
 "Common.Error" = "Erro";
 "Common.OK" = "OK";
+"Common.LoadError.Subtitle" = "Verifique sua conexão e tente novamente.";
+"Common.LoadError.RetryButton" = "Tentar novamente";
 
 "ChangePasswordScene.Title" = "Alterar senha";
 "ChangePasswordScene.UpdatePassword" = "Atualizar senha";

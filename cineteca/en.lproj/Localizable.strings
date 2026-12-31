@@ -108,6 +108,7 @@
 "ListsScene.RemoveError.Message" = "Your change could not be saved. Please try again.";
 
 "StatsScene.Title" = "Your Year in Film";
+"StatsScene.LoadError.Title" = "Couldn't load your stats";
 "StatsScene.FilmsWatched.Format" = "%d films watched";
 "StatsScene.GenreDistribution.Title" = "Genre Distribution";
 "StatsScene.Genre.Drama" = "Drama";
@@ -213,6 +214,7 @@
 "ProfileScene.Settings.Legal" = "Legal";
 
 "MyReviewsScene.Title" = "My Reviews";
+"MyReviewsScene.LoadError.Title" = "Couldn't load your reviews";
 "MyReviewsScene.ReviewCount.Format" = "%d reviews";
 "MyReviewsScene.UpdateError.Title" = "Couldn't update review";
 "MyReviewsScene.UpdateError.Message" = "Your changes couldn't be saved. Please try again.";
@@ -222,6 +224,7 @@
 "MyReviewsScene.NoComment" = "No written comment";
 
 "EditProfileScene.Title" = "Edit Profile";
+"EditProfileScene.LoadError.Title" = "Couldn't load your profile";
 "EditProfileScene.ChangePhotoHint" = "Tap the camera to change photo";
 "EditProfileScene.Photo.Change" = "Change profile photo";
 "EditProfileScene.Photo.Take" = "Take photo";
@@ -248,6 +251,7 @@
 "EditProfileScene.Error.UsernameTaken" = "That username is already in use.";
 
 "AccountScene.Title" = "Account";
+"AccountScene.LoadError.Title" = "Couldn't load your account";
 "AccountScene.Section.Profile" = "PROFILE";
 "AccountScene.Section.Security" = "SECURITY";
 "AccountScene.Section.DangerZone" = "DANGER ZONE";
@@ -258,10 +262,13 @@
 "AccountScene.Row.Logout" = "Log out";
 "AccountScene.Row.DeleteAccount" = "Delete account";
 "AccountScene.LogoutConfirmation" = "Are you sure you want to log out?";
-"AccountScene.DeleteConfirmation" = "This permanently deletes your account. Continue?";
+"AccountScene.DeleteConfirmation" = "This permanently deletes your account and all your data. Enter your password to confirm.";
+"AccountScene.WrongPassword" = "Incorrect password. Nothing was deleted.";
 "Common.Cancel" = "Cancel";
 "Common.Error" = "Error";
 "Common.OK" = "OK";
+"Common.LoadError.Subtitle" = "Check your connection and try again.";
+"Common.LoadError.RetryButton" = "Try again";
 
 "ChangePasswordScene.Title" = "Change password";
 "ChangePasswordScene.UpdatePassword" = "Update password";

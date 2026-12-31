@@ -5,6 +5,11 @@ enum Strings {
         static var cancel: String { Localization.string("Common.Cancel") }
         static var error: String { Localization.string("Common.Error") }
         static var ok: String { Localization.string("Common.OK") }
+
+        enum LoadError {
+            static var subtitle: String { Localization.string("Common.LoadError.Subtitle") }
+            static var retryButton: String { Localization.string("Common.LoadError.RetryButton") }
+        }
     }
 
     enum UI {
@@ -181,6 +186,7 @@ enum Strings {
 
     enum StatsScene {
         static var title: String { Localization.string("StatsScene.Title") }
+        static var loadErrorTitle: String { Localization.string("StatsScene.LoadError.Title") }
         static var filmsWatchedFormat: String { Localization.string("StatsScene.FilmsWatched.Format") }
 
         enum AllTime {
@@ -282,6 +288,7 @@ enum Strings {
 
     enum MyReviewsScene {
         static var title: String { Localization.string("MyReviewsScene.Title") }
+        static var loadErrorTitle: String { Localization.string("MyReviewsScene.LoadError.Title") }
         static var reviewCountFormat: String { Localization.string("MyReviewsScene.ReviewCount.Format") }
         static var updateErrorTitle: String { Localization.string("MyReviewsScene.UpdateError.Title") }
         static var updateErrorMessage: String { Localization.string("MyReviewsScene.UpdateError.Message") }
@@ -456,6 +463,8 @@ enum Strings {
 
     enum AccountScene {
         static var title: String { Localization.string("AccountScene.Title") }
+        static var loadErrorTitle: String { Localization.string("AccountScene.LoadError.Title") }
+        static var wrongPassword: String { Localization.string("AccountScene.WrongPassword") }
 
         enum Section {
             static var profile: String { Localization.string("AccountScene.Section.Profile") }
@@ -508,6 +517,7 @@ enum Strings {
 
     enum EditProfileScene {
         static var title: String { Localization.string("EditProfileScene.Title") }
+        static var loadErrorTitle: String { Localization.string("EditProfileScene.LoadError.Title") }
         static var changePhotoHint: String { Localization.string("EditProfileScene.ChangePhotoHint") }
         static var saveChanges: String { Localization.string("EditProfileScene.SaveChanges") }
         static var cancel: String { Localization.string("EditProfileScene.Cancel") }
