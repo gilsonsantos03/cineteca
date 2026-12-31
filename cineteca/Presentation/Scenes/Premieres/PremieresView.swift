@@ -3,6 +3,9 @@ import Cartography
 
 protocol PremieresViewDelegate: AnyObject {
     func didTapBack()
+    func didSelectTab(_ tab: PremieresModels.Tab)
+    func didChangeMonth(_ month: Date)
+    func didRequestCalendarRetry()
     func didTapActivate()
     func didSelectMovie(id movieId: Int)
 }
@@ -13,46 +16,20 @@ final class PremieresView: UIView {
 
     weak var delegate: PremieresViewDelegate?
 
+    var visibleMonth: Date {
+        calendarView.visibleMonth
+    }
+
     // MARK: - UI Components
 
     private lazy var headerView = BackNavigationHeaderView(title: Strings.PremieresScene.title)
+    private lazy var tabsView = PremieresTabsView()
+    private lazy var calendarView = PremieresCalendarView()
 
-    private lazy var scrollView: UIScrollView = {
-        let scrollView = UIScrollView()
-        scrollView.showsVerticalScrollIndicator = false
-        scrollView.alwaysBounceVertical = true
-        return scrollView
-    }()
-
-    private lazy var contentStack: UIStackView = {
-        let stack = UIStackView(arrangedSubviews: [
-            activationView,
-            releasedStack,
-            upcomingStack
-        ])
-        stack.axis = .vertical
-        stack.spacing = 24
-        return stack
-    }()
-
-    private lazy var activationView: PremieresActivationView = {
-        let view = PremieresActivationView()
+    private lazy var watchlistView: PremieresWatchlistView = {
+        let view = PremieresWatchlistView()
         view.isHidden = true
         return view
-    }()
-
-    private lazy var releasedStack = makeSectionStack()
-    private lazy var upcomingStack = makeSectionStack()
-
-    private lazy var emptyStateLabel: UILabel = {
-        let label = UILabel()
-        label.text = Strings.PremieresScene.empty
-        label.font = .systemFont(ofSize: 15)
-        label.textColor = .textSecondary
-        label.textAlignment = .center
-        label.numberOfLines = 0
-        label.isHidden = true
-        return label
     }()
 
     // MARK: - Initialization
@@ -69,23 +46,25 @@ final class PremieresView: UIView {
     private func setup() {
         backgroundColor = .appBackground
         headerView.delegate = self
-        activationView.delegate = self
+        tabsView.delegate = self
+        calendarView.delegate = self
+        watchlistView.delegate = self
         setupSubviews()
         setupConstraints()
     }
 
     private func setupSubviews() {
-        addSubview(scrollView)
-        addSubview(emptyStateLabel)
         addSubview(headerView)
-        scrollView.addSubview(contentStack)
+        addSubview(tabsView)
+        addSubview(calendarView)
+        addSubview(watchlistView)
     }
 
     private func setupConstraints() {
         constrainHeaderView()
-        constrainScrollView()
-        constrainContentStack()
-        constrainEmptyStateLabel()
+        constrainTabsView()
+        constrainContentView(calendarView)
+        constrainContentView(watchlistView)
     }
 
     private func constrainHeaderView() {
@@ -96,84 +75,45 @@ final class PremieresView: UIView {
         }
     }
 
-    private func constrainScrollView() {
-        constrain(scrollView, headerView, self) { scroll, header, superview in
-            scroll.top == header.bottom + 16
-            scroll.bottom == superview.bottom
-            scroll.leading == superview.leading
-            scroll.trailing == superview.trailing
+    private func constrainTabsView() {
+        constrain(tabsView, headerView, self) { tabs, header, superview in
+            tabs.top == header.bottom + 8
+            tabs.leading == superview.leading + 20
+            tabs.trailing == superview.trailing - 20
         }
     }
 
-    private func constrainContentStack() {
-        constrain(contentStack, scrollView) { stack, scroll in
-            stack.top == scroll.top
-            stack.leading == scroll.leading + 20
-            stack.trailing == scroll.trailing - 20
-            stack.bottom == scroll.bottom - 24
-            stack.width == scroll.width - 40
-        }
-    }
-
-    private func constrainEmptyStateLabel() {
-        constrain(emptyStateLabel, self) { label, superview in
-            label.centerY == superview.centerY
-            label.leading == superview.leading + 40
-            label.trailing == superview.trailing - 40
+    private func constrainContentView(_ contentView: UIView) {
+        constrain(contentView, tabsView, self) { content, tabs, superview in
+            content.top == tabs.bottom
+            content.leading == superview.leading
+            content.trailing == superview.trailing
+            content.bottom == superview.bottom
         }
     }
 
     // MARK: - Public API
 
+    func selectTab(_ tab: PremieresModels.Tab) {
+        tabsView.select(tab)
+        calendarView.isHidden = tab != .calendar
+        watchlistView.isHidden = tab != .watchlist
+    }
+
     func showContent(viewModel: PremieresModels.FetchPremieres.ViewModel) {
-        activationView.isHidden = !viewModel.isActivationVisible
-        emptyStateLabel.isHidden = !viewModel.premieres.isEmpty || !viewModel.upcomingReleases.isEmpty
-        configure(
-            releasedStack,
-            title: Strings.PremieresScene.Release.title,
-            premieres: viewModel.premieres
-        )
-        configure(
-            upcomingStack,
-            title: Strings.PremieresScene.Upcoming.title,
-            premieres: viewModel.upcomingReleases
-        )
+        watchlistView.showContent(viewModel: viewModel)
     }
 
-    // MARK: - Helpers
-
-    private func configure(
-        _ stack: UIStackView,
-        title: String,
-        premieres: [PremieresModels.PremiereViewModel]
-    ) {
-        stack.arrangedSubviews.forEach { $0.removeFromSuperview() }
-        stack.isHidden = premieres.isEmpty
-        guard !premieres.isEmpty else { return }
-
-        stack.addArrangedSubview(makeSectionTitleLabel(text: title))
-        premieres.forEach { premiere in
-            let card = PremiereCardView()
-            card.delegate = self
-            card.configure(viewModel: premiere)
-            stack.addArrangedSubview(card)
-        }
+    func showCalendarLoading() {
+        calendarView.showLoading()
     }
 
-    private func makeSectionStack() -> UIStackView {
-        let stack = UIStackView()
-        stack.axis = .vertical
-        stack.spacing = 12
-        return stack
+    func showCalendar(days: [PremieresModels.CalendarDayViewModel]) {
+        calendarView.showDays(days)
     }
 
-    private func makeSectionTitleLabel(text: String) -> UILabel {
-        let label = UILabel()
-        label.text = text
-        label.font = .systemFont(ofSize: 18, weight: .bold)
-        label.textColor = .textPrimary
-        label.accessibilityTraits = .header
-        return label
+    func showCalendarError() {
+        calendarView.showError()
     }
 }
 
@@ -185,9 +125,26 @@ extension PremieresView: BackNavigationHeaderViewDelegate {
     }
 }
 
-// MARK: - PremieresActivationViewDelegate, PremiereCardViewDelegate
+// MARK: - PremieresTabsViewDelegate
 
-extension PremieresView: PremieresActivationViewDelegate, PremiereCardViewDelegate {
+extension PremieresView: PremieresTabsViewDelegate {
+    func didSelectTab(_ tab: PremieresModels.Tab) {
+        selectTab(tab)
+        delegate?.didSelectTab(tab)
+    }
+}
+
+// MARK: - PremieresCalendarViewDelegate, PremieresWatchlistViewDelegate
+
+extension PremieresView: PremieresCalendarViewDelegate, PremieresWatchlistViewDelegate {
+    func didChangeMonth(_ month: Date) {
+        delegate?.didChangeMonth(month)
+    }
+
+    func didRequestCalendarRetry() {
+        delegate?.didRequestCalendarRetry()
+    }
+
     func didTapActivate() {
         delegate?.didTapActivate()
     }

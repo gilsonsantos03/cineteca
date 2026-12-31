@@ -3,6 +3,9 @@ import UIKit
 @MainActor
 final class PremieresConfigurator {
     static func resolve(
+        movieRepository: MovieRepositoryProtocol,
+        genreRepository: GenreRepositoryProtocol,
+        activityRepository: MovieActivityRepositoryProtocol,
         notificationRepository: ReleaseNotificationRepositoryProtocol,
         movieDetailsBuilder: MovieDetailsBuilding,
         notificationSettingsBuilder: NotificationSettingsBuilding
@@ -10,6 +13,9 @@ final class PremieresConfigurator {
         let presenter = PremieresPresenter()
         let interactor = PremieresInteractor(
             presenter: presenter,
+            movieRepository: movieRepository,
+            genreRepository: genreRepository,
+            activityRepository: activityRepository,
             notificationRepository: notificationRepository
         )
         let router = PremieresRouter(

@@ -1,10 +1,15 @@
 import Foundation
 
 final class MovieRepository: MovieRepositoryProtocol {
-    private let networkService: NetworkServiceProtocol
+    private static let maximumReleasePages = 5
 
-    init(networkService: NetworkServiceProtocol) {
+    private let networkService: NetworkServiceProtocol
+    private let languageRepository: LanguageRepositoryProtocol
+    private let releasesCache = MovieReleasesCache()
+
+    init(networkService: NetworkServiceProtocol, languageRepository: LanguageRepositoryProtocol) {
         self.networkService = networkService
+        self.languageRepository = languageRepository
     }
 
     func fetchNowPlaying(genres: [Genre]) async throws -> [Movie] {
@@ -13,6 +18,22 @@ final class MovieRepository: MovieRepositoryProtocol {
 
     func fetchUpcoming(genres: [Genre]) async throws -> [Movie] {
         try await fetchMovies(from: .upcoming(page: 1, region: regionCode, today: Date()), genres: genres)
+    }
+
+    func fetchTheatricalReleases(from: Date, to: Date, genres: [Genre]) async throws -> [Movie] {
+        let key = MovieReleasesCache.Key(
+            language: languageRepository.fetchSelectedLanguage(),
+            region: regionCode,
+            from: from,
+            to: to
+        )
+        if let movies = await releasesCache.movies(for: key) {
+            return movies
+        }
+
+        let movies = try await fetchReleasePages(from: from, to: to, region: key.region, genres: genres)
+        await releasesCache.store(movies, for: key)
+        return movies
     }
 
     func fetchTrending(genres: [Genre]) async throws -> [Movie] {
@@ -112,6 +133,47 @@ final class MovieRepository: MovieRepositoryProtocol {
             MovieEndpoint.videos(movieId: movieId)
         )
         return response.youtubeTrailerKey()
+    }
+
+    private func fetchReleasePages(
+        from: Date,
+        to: Date,
+        region: String,
+        genres: [Genre]
+    ) async throws -> [Movie] {
+        let firstPage = try await fetchMoviePage(
+            from: .releases(page: 1, region: region, from: from, to: to),
+            page: 1,
+            genres: genres
+        )
+        let lastPage = min(firstPage.totalPages, Self.maximumReleasePages)
+        guard lastPage > 1 else { return moviesReleased(from: from, to: to, in: [firstPage]) }
+
+        let otherPages = try await withThrowingTaskGroup(of: MovieCollectionPage.self) { group in
+            for page in 2...lastPage {
+                group.addTask {
+                    try await self.fetchMoviePage(
+                        from: .releases(page: page, region: region, from: from, to: to),
+                        page: page,
+                        genres: genres
+                    )
+                }
+            }
+            return try await group.reduce(into: []) { $0.append($1) }
+        }
+        return moviesReleased(
+            from: from,
+            to: to,
+            in: [firstPage] + otherPages.sorted { $0.page < $1.page }
+        )
+    }
+
+    private func moviesReleased(from: Date, to: Date, in pages: [MovieCollectionPage]) -> [Movie] {
+        var movieIDs = Set<Int>()
+        return pages.flatMap(\.movies).filter { movie in
+            guard let releaseDate = movie.releaseDate, (from...to).contains(releaseDate) else { return false }
+            return movieIDs.insert(movie.id).inserted
+        }
     }
 
     private func fetchMovies(from endpoint: MovieEndpoint, genres: [Genre]) async throws -> [Movie] {

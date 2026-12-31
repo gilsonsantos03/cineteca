@@ -20,7 +20,10 @@ final class AppDependencies {
         self.languageRepository = LanguageRepository()
         let networkService = AppDependencies.makeTMDBNetworkService(languageRepository: languageRepository)
         self.genreRepository = GenreRepository(networkService: networkService)
-        self.movieRepository = MovieRepository(networkService: networkService)
+        self.movieRepository = MovieRepository(
+            networkService: networkService,
+            languageRepository: languageRepository
+        )
         let activityRepository = FirestoreMovieActivityRepository()
         self.movieActivityRepository = activityRepository
         let notificationRepository = ReleaseNotificationRepository(
@@ -231,6 +234,9 @@ extension AppDependencies:
 
     func makePremieres() -> UIViewController {
         PremieresConfigurator.resolve(
+            movieRepository: movieRepository,
+            genreRepository: genreRepository,
+            activityRepository: movieActivityRepository,
             notificationRepository: releaseNotificationRepository,
             movieDetailsBuilder: self,
             notificationSettingsBuilder: self

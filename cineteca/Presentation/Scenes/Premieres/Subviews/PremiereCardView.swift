@@ -117,6 +117,8 @@ final class PremiereCardView: UIView {
         movieId = viewModel.movieId
         titleLabel.text = viewModel.title
         messageLabel.text = viewModel.message
+        messageLabel.textColor = viewModel.isInWatchlist ? .accentYellow : .textSecondary
+        messageLabel.isHidden = viewModel.message.isEmpty
         posterImageView.loadImage(from: viewModel.posterURL)
         unreadIndicatorView.isHidden = !viewModel.isUnread
     }

@@ -290,6 +290,13 @@
 		A071202612300000000B0004 /* ReleaseNotificationScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = A071202612300000000F0004 /* ReleaseNotificationScheduler.swift */; };
 		A071202612300000000B0007 /* PremieresActivationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A071202612300000000F0007 /* PremieresActivationView.swift */; };
 		A071202612300000000B0008 /* PremiereCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A071202612300000000F0008 /* PremiereCardView.swift */; };
+		A071202612310000000B0010 /* MovieReleasesCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = A071202612310000000F0010 /* MovieReleasesCache.swift */; };
+		A071202612310000000B0009 /* PremieresCalendarStatusView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A071202612310000000F0009 /* PremieresCalendarStatusView.swift */; };
+		A071202612310000000B0008 /* PremieresDayHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A071202612310000000F0008 /* PremieresDayHeaderView.swift */; };
+		A071202612310000000B0007 /* PremiereCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = A071202612310000000F0007 /* PremiereCell.swift */; };
+		A071202612310000000B0006 /* PremieresCalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A071202612310000000F0006 /* PremieresCalendarView.swift */; };
+		A071202612310000000B0005 /* PremieresTabsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A071202612310000000F0005 /* PremieresTabsView.swift */; };
+		A071202612310000000B0004 /* PremieresWatchlistView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A071202612310000000F0004 /* PremieresWatchlistView.swift */; };
 		A071202612300000000B0009 /* PremieresModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A071202612300000000F0009 /* PremieresModels.swift */; };
 		A071202612300000000B0010 /* PremieresViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A071202612300000000F0010 /* PremieresViewController.swift */; };
 		A071202612300000000B0011 /* PremieresView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A071202612300000000F0011 /* PremieresView.swift */; };
@@ -589,6 +596,13 @@
 		A071202612300000000F0004 /* ReleaseNotificationScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReleaseNotificationScheduler.swift; sourceTree = "<group>"; };
 		A071202612300000000F0007 /* PremieresActivationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PremieresActivationView.swift; sourceTree = "<group>"; };
 		A071202612300000000F0008 /* PremiereCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PremiereCardView.swift; sourceTree = "<group>"; };
+		A071202612310000000F0010 /* MovieReleasesCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieReleasesCache.swift; sourceTree = "<group>"; };
+		A071202612310000000F0009 /* PremieresCalendarStatusView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PremieresCalendarStatusView.swift; sourceTree = "<group>"; };
+		A071202612310000000F0008 /* PremieresDayHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PremieresDayHeaderView.swift; sourceTree = "<group>"; };
+		A071202612310000000F0007 /* PremiereCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PremiereCell.swift; sourceTree = "<group>"; };
+		A071202612310000000F0006 /* PremieresCalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PremieresCalendarView.swift; sourceTree = "<group>"; };
+		A071202612310000000F0005 /* PremieresTabsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PremieresTabsView.swift; sourceTree = "<group>"; };
+		A071202612310000000F0004 /* PremieresWatchlistView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PremieresWatchlistView.swift; sourceTree = "<group>"; };
 		A071202612300000000F0009 /* PremieresModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PremieresModels.swift; sourceTree = "<group>"; };
 		A071202612300000000F0010 /* PremieresViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PremieresViewController.swift; sourceTree = "<group>"; };
 		A071202612300000000F0011 /* PremieresView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PremieresView.swift; sourceTree = "<group>"; };
@@ -961,6 +975,7 @@
 				UC000001000000000000007B /* UserScopedCache.swift */,
 				MR000001000000000000023B /* FirebaseMovieRecommendationRepository.swift */,
 				A071202612300000000F0003 /* ReleaseNotificationRepository.swift */,
+				A071202612310000000F0010 /* MovieReleasesCache.swift */,
 			);
 			path = Repositories;
 			sourceTree = "<group>";
@@ -1345,6 +1360,12 @@
 			children = (
 				A071202612300000000F0007 /* PremieresActivationView.swift */,
 				A071202612300000000F0008 /* PremiereCardView.swift */,
+				A071202612310000000F0009 /* PremieresCalendarStatusView.swift */,
+				A071202612310000000F0008 /* PremieresDayHeaderView.swift */,
+				A071202612310000000F0007 /* PremiereCell.swift */,
+				A071202612310000000F0006 /* PremieresCalendarView.swift */,
+				A071202612310000000F0005 /* PremieresTabsView.swift */,
+				A071202612310000000F0004 /* PremieresWatchlistView.swift */,
 			);
 			path = Subviews;
 			sourceTree = "<group>";
@@ -1526,6 +1547,13 @@
 				A071202612300000000B0010 /* PremieresViewController.swift in Sources */,
 				A071202612300000000B0009 /* PremieresModels.swift in Sources */,
 				A071202612300000000B0008 /* PremiereCardView.swift in Sources */,
+				A071202612310000000B0010 /* MovieReleasesCache.swift in Sources */,
+				A071202612310000000B0009 /* PremieresCalendarStatusView.swift in Sources */,
+				A071202612310000000B0008 /* PremieresDayHeaderView.swift in Sources */,
+				A071202612310000000B0007 /* PremiereCell.swift in Sources */,
+				A071202612310000000B0006 /* PremieresCalendarView.swift in Sources */,
+				A071202612310000000B0005 /* PremieresTabsView.swift in Sources */,
+				A071202612310000000B0004 /* PremieresWatchlistView.swift in Sources */,
 				A071202612300000000B0007 /* PremieresActivationView.swift in Sources */,
 				A071202612300000000B0004 /* ReleaseNotificationScheduler.swift in Sources */,
 				A071202612300000000B0003 /* ReleaseNotificationRepository.swift in Sources */,

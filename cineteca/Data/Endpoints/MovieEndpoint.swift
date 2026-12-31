@@ -3,6 +3,7 @@ import Foundation
 enum MovieEndpoint: URLRequestBuilder, Sendable {
     case nowPlaying(page: Int)
     case upcoming(page: Int, region: String, today: Date)
+    case releases(page: Int, region: String, from: Date, to: Date)
     case trending(page: Int)
     case topRated(page: Int)
     case featured(page: Int)
@@ -22,7 +23,7 @@ enum MovieEndpoint: URLRequestBuilder, Sendable {
         case .topRated: return "/movie/top_rated"
         case .featured: return "/movie/popular"
         case .search: return "/search/movie"
-        case .discover, .upcoming: return "/discover/movie"
+        case .discover, .upcoming, .releases: return "/discover/movie"
         case let .details(movieId): return "/movie/\(movieId)"
         case let .credits(movieId): return "/movie/\(movieId)/credits"
         case let .videos(movieId): return "/movie/\(movieId)/videos"
@@ -45,6 +46,8 @@ enum MovieEndpoint: URLRequestBuilder, Sendable {
             return [URLQueryItem(name: "page", value: String(page))]
         case let .upcoming(page, region, today):
             return upcomingQueryItems(page: page, region: region, today: today)
+        case let .releases(page, region, from, to):
+            return releasesQueryItems(page: page, region: region, from: from, to: to)
         case let .search(query):
             return [
                 URLQueryItem(name: "query", value: query),
@@ -60,13 +63,28 @@ enum MovieEndpoint: URLRequestBuilder, Sendable {
     private func upcomingQueryItems(page: Int, region: String, today: Date) -> [URLQueryItem] {
         let calendar = Calendar(identifier: .gregorian)
         let tomorrow = calendar.date(byAdding: .day, value: 1, to: today) ?? today
-        let oldestOriginalRelease = calendar.date(byAdding: .year, value: -1, to: today) ?? today
+        return theatricalQueryItems(page: page, region: region, from: tomorrow, originallyReleasedNear: today)
+    }
+
+    private func releasesQueryItems(page: Int, region: String, from: Date, to: Date) -> [URLQueryItem] {
+        theatricalQueryItems(page: page, region: region, from: from, originallyReleasedNear: from)
+            + [URLQueryItem(name: "release_date.lte", value: TMDBDate.string(from: to))]
+    }
+
+    private func theatricalQueryItems(
+        page: Int,
+        region: String,
+        from: Date,
+        originallyReleasedNear referenceDate: Date
+    ) -> [URLQueryItem] {
+        let calendar = Calendar(identifier: .gregorian)
+        let oldestOriginalRelease = calendar.date(byAdding: .year, value: -1, to: referenceDate) ?? referenceDate
 
         return [
             URLQueryItem(name: "page", value: String(page)),
             URLQueryItem(name: "region", value: region),
             URLQueryItem(name: "with_release_type", value: "2|3"),
-            URLQueryItem(name: "release_date.gte", value: TMDBDate.string(from: tomorrow)),
+            URLQueryItem(name: "release_date.gte", value: TMDBDate.string(from: from)),
             URLQueryItem(name: "primary_release_date.gte", value: TMDBDate.string(from: oldestOriginalRelease)),
             URLQueryItem(name: "sort_by", value: "popularity.desc")
         ]

@@ -134,7 +134,11 @@ one at a time, so a watchlist change made during a sync is always picked up by t
 next one. `AppDependencies` triggers it on session and watchlist changes, and
 `SceneDelegate` when the app becomes active; scenes never trigger it. The
 repository posts `releaseNoticesDidChange`, which Home observes to update the premieres button
-and Premieres observes to reload its lists while visible.
+and Premieres observes to reload its selected tab while visible.
+The Premieres calendar does not use this repository for its movies: it reads
+`MovieRepositoryProtocol.fetchTheatricalReleases`, which loads one month at a time
+and keeps it in `MovieReleasesCache` for 6 hours, keyed by language, region and
+period. Watchlist highlights come from `MovieActivityRepositoryProtocol`.
 `ReleaseNotificationScheduler` (Application) is the only type that schedules
 through `UserNotifications`, because it needs localized text. `AppDelegate`
 handles notification taps and keeps the movie ID until the root is installed.

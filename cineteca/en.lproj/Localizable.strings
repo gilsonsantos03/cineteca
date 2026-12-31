@@ -273,6 +273,12 @@
 
 "PremieresScene.Title" = "Premieres";
 "PremieresScene.Empty" = "Add upcoming movies to your watchlist to see here when they premiere.";
+"PremieresScene.Tab.Calendar" = "Calendar";
+"PremieresScene.Tab.Watchlist" = "My watchlist";
+"PremieresScene.Calendar.InWatchlist" = "On your watchlist";
+"PremieresScene.Calendar.ShowAll" = "Show full month";
+"PremieresScene.Calendar.Empty" = "No premieres found this month.";
+"PremieresScene.Calendar.Error" = "We couldn't load this month's premieres.";
 "PremieresScene.Activation.Message" = "Get a notification on your iPhone when a movie on your watchlist premieres.";
 "PremieresScene.Activation.Button" = "Turn on notifications";
 "PremieresScene.Upcoming.Title" = "Awaiting premiere";

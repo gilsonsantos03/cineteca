@@ -394,6 +394,18 @@ enum Strings {
         static var title: String { Localization.string("PremieresScene.Title") }
         static var empty: String { Localization.string("PremieresScene.Empty") }
 
+        enum Tab {
+            static var calendar: String { Localization.string("PremieresScene.Tab.Calendar") }
+            static var watchlist: String { Localization.string("PremieresScene.Tab.Watchlist") }
+        }
+
+        enum Calendar {
+            static var inWatchlist: String { Localization.string("PremieresScene.Calendar.InWatchlist") }
+            static var showAll: String { Localization.string("PremieresScene.Calendar.ShowAll") }
+            static var empty: String { Localization.string("PremieresScene.Calendar.Empty") }
+            static var error: String { Localization.string("PremieresScene.Calendar.Error") }
+        }
+
         enum Activation {
             static var message: String { Localization.string("PremieresScene.Activation.Message") }
             static var button: String { Localization.string("PremieresScene.Activation.Button") }
