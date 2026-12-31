@@ -26,7 +26,7 @@ extension EditProfilePresenter: EditProfilePresentationLogic {
                             backdropURL: $0.backdropURL
                         )
                     },
-                    avatarImageName: user.avatarImageName
+                    avatarURL: user.avatarURL
                 )
             ))
         case .error:
@@ -38,6 +38,8 @@ extension EditProfilePresenter: EditProfilePresentationLogic {
         switch response {
         case .success:
             view?.displaySaveProfile(viewModel: .success)
+        case .photoError:
+            view?.displaySaveProfile(viewModel: .photoError)
         case let .error(error):
             view?.displaySaveProfile(viewModel: .error(error))
         }

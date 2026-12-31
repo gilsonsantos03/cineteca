@@ -223,6 +223,16 @@
 
 "EditProfileScene.Title" = "Editar perfil";
 "EditProfileScene.ChangePhotoHint" = "Toque na câmera para alterar a foto";
+"EditProfileScene.Photo.Change" = "Alterar foto de perfil";
+"EditProfileScene.Photo.Take" = "Tirar foto";
+"EditProfileScene.Photo.Choose" = "Escolher da galeria";
+"EditProfileScene.Photo.Remove" = "Remover foto";
+"EditProfileScene.Photo.OpenSettings" = "Abrir Ajustes";
+"EditProfileScene.Photo.CameraDenied.Title" = "Acesso à câmera desativado";
+"EditProfileScene.Photo.CameraDenied.Message" = "Para tirar uma foto, permita o acesso à câmera nos Ajustes.";
+"EditProfileScene.Photo.LoadError.Title" = "Não foi possível usar esta foto";
+"EditProfileScene.Photo.LoadError.Message" = "Tente novamente ou escolha outra foto.";
+"EditProfileScene.Photo.UploadError.Message" = "Não foi possível enviar a foto. Verifique sua conexão e tente novamente.";
 "EditProfileScene.SaveChanges" = "Salvar alterações";
 "EditProfileScene.Cancel" = "Cancelar";
 "EditProfileScene.FavoriteFilm.Badge" = "MEU FILME FAVORITO";
@@ -233,7 +243,7 @@
 "EditProfileScene.Field.DisplayName" = "NOME DE EXIBIÇÃO";
 "EditProfileScene.Field.Bio" = "BIO";
 "EditProfileScene.Error.Title" = "Não foi possível salvar o perfil";
-"EditProfileScene.Error.Message" = "Confira o nome de usuário e tente novamente.";
+"EditProfileScene.Error.Message" = "Verifique sua conexão e tente novamente.";
 "EditProfileScene.Error.InvalidUsername" = "Use de 3 a 20 letras, números ou sublinhados.";
 "EditProfileScene.Error.UsernameTaken" = "Esse nome de usuário já está em uso.";
 

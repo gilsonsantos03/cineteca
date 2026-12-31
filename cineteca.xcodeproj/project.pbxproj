@@ -311,6 +311,10 @@
 		A071202612300000000B0021 /* NotificationSettingsPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A071202612300000000F0021 /* NotificationSettingsPresenter.swift */; };
 		A071202612300000000B0022 /* NotificationSettingsRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A071202612300000000F0022 /* NotificationSettingsRouter.swift */; };
 		A071202612300000000B0023 /* NotificationSettingsConfigurator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A071202612300000000F0023 /* NotificationSettingsConfigurator.swift */; };
+		A0712026123100000A0B0001 /* AvatarImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0712026123100000A0F0001 /* AvatarImageView.swift */; };
+		A0712026123100000A0B0002 /* ProfilePhotoEncoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0712026123100000A0F0002 /* ProfilePhotoEncoder.swift */; };
+		A0712026123100000A0B0003 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = A0712026123100000A0F0003 /* InfoPlist.strings */; };
+		A0712026123100000A0B0004 /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = A0712026123100000A0C0004 /* FirebaseStorage */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -617,6 +621,10 @@
 		A071202612300000000F0021 /* NotificationSettingsPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationSettingsPresenter.swift; sourceTree = "<group>"; };
 		A071202612300000000F0022 /* NotificationSettingsRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationSettingsRouter.swift; sourceTree = "<group>"; };
 		A071202612300000000F0023 /* NotificationSettingsConfigurator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationSettingsConfigurator.swift; sourceTree = "<group>"; };
+		A0712026123100000A0F0001 /* AvatarImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarImageView.swift; sourceTree = "<group>"; };
+		A0712026123100000A0F0002 /* ProfilePhotoEncoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfilePhotoEncoder.swift; sourceTree = "<group>"; };
+		A0712026123100000A0F0005 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		A0712026123100000A0F0006 /* pt-BR */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = "pt-BR.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -625,6 +633,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				44684C143090284800BE67AD /* FirebaseFunctions in Frameworks */,
+				A0712026123100000A0B0004 /* FirebaseStorage in Frameworks */,
 				44684C133090284800BE67AD /* FirebaseAppCheck in Frameworks */,
 				4411DD403085952C0098CBF6 /* FirebaseFirestore in Frameworks */,
 				4411DD3F3085952C0098CBF6 /* FirebaseAuth in Frameworks */,
@@ -803,6 +812,7 @@
 				AA000001000000000000001C /* SceneDelegate.swift */,
 				AA000001000000000000003B /* Info.plist */,
 				CC000001000000000000007D /* Localizable.strings */,
+				A0712026123100000A0F0003 /* InfoPlist.strings */,
 				442CB04A2FF5EF91004FCC82 /* Keys.plist */,
 				CC000001000000000000007B /* Assets.xcassets */,
 				E8C1821E570378887CD854F1 /* cineteca.entitlements */,
@@ -889,6 +899,7 @@
 				UI000001000000000000001B /* BackNavigationHeaderView.swift */,
 				UI000001000000000000002B /* PasswordFormFieldView.swift */,
 				UI000001000000000000003B /* ErrorStateView.swift */,
+				A0712026123100000A0F0001 /* AvatarImageView.swift */,
 				UI000001000000000000004B /* ChipCell.swift */,
 				442CB0722FFC8302004FCC82 /* ChipFilterView.swift */,
 				4A1687C5F6900AF3DCD87AC2 /* AuthenticationPromptView.swift */,
@@ -1058,6 +1069,7 @@
 				EP00000100000000000000DB /* EditProfilePresenter.swift */,
 				EP00000100000000000000EB /* EditProfileRouter.swift */,
 				EP00000100000000000000FB /* EditProfileConfigurator.swift */,
+				A0712026123100000A0F0002 /* ProfilePhotoEncoder.swift */,
 			);
 			path = EditProfile;
 			sourceTree = "<group>";
@@ -1406,6 +1418,7 @@
 				35F66191A53A42F77CA71207 /* FirebaseFirestore */,
 				MR000001000000000000004A /* FirebaseAppCheck */,
 				MR000001000000000000005A /* FirebaseFunctions */,
+				A0712026123100000A0C0004 /* FirebaseStorage */,
 			);
 			productName = cineteca;
 			productReference = AA000001000000000000000A /* cineteca.app */;
@@ -1456,6 +1469,7 @@
 			files = (
 				442CB04B2FF5EF91004FCC82 /* Keys.plist in Resources */,
 				CC000001000000000000007C /* Localizable.strings in Resources */,
+				A0712026123100000A0B0003 /* InfoPlist.strings in Resources */,
 				CC000001000000000000007A /* Assets.xcassets in Resources */,
 				444CB41430033EE6000410E2 /* architecture.md in Resources */,
 				444CB41530033EE6000410E2 /* README.md in Resources */,
@@ -1658,6 +1672,8 @@
 				EP000001000000000000010C000000000000001A /* EditProfileContentView.swift in Sources */,
 				EP000001000000000000011C000000000000001A /* EditProfileHeaderView.swift in Sources */,
 				EP000001000000000000012C000000000000001A /* EditProfileAvatarView.swift in Sources */,
+				A0712026123100000A0B0001 /* AvatarImageView.swift in Sources */,
+				A0712026123100000A0B0002 /* ProfilePhotoEncoder.swift in Sources */,
 				EP000001000000000000013C000000000000001A /* EditProfileFormFieldView.swift in Sources */,
 				EP000001000000000000015C000000000000001A /* EditProfileFavoriteFilmView.swift in Sources */,
 				UI000001000000000000001B000000000000001A /* BackNavigationHeaderView.swift in Sources */,
@@ -1775,6 +1791,15 @@
 				CC000001000000000000005F /* pt-BR */,
 			);
 			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+		A0712026123100000A0F0003 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A0712026123100000A0F0005 /* en */,
+				A0712026123100000A0F0006 /* pt-BR */,
+			);
+			name = InfoPlist.strings;
 			sourceTree = "<group>";
 		};
 /* End PBXVariantGroup section */
@@ -2022,6 +2047,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = BBA6BD772BA1B47E5F29580C /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseFunctions;
+		};
+		A0712026123100000A0C0004 /* FirebaseStorage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BBA6BD772BA1B47E5F29580C /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseStorage;
 		};
 /* End XCSwiftPackageProductDependency section */
 

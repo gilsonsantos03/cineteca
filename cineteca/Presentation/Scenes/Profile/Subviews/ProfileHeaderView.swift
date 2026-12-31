@@ -33,14 +33,7 @@ final class ProfileHeaderView: UIView {
         return view
     }()
 
-    private lazy var avatarImageView: UIImageView = {
-        let imageView = UIImageView()
-        imageView.contentMode = .scaleAspectFill
-        imageView.clipsToBounds = true
-        imageView.backgroundColor = .cardBackground
-        imageView.tintColor = .textSecondary
-        return imageView
-    }()
+    private lazy var avatarImageView = AvatarImageView(frame: .zero)
 
     private lazy var usernameLabel: UILabel = {
         let label = UILabel()
@@ -137,11 +130,7 @@ final class ProfileHeaderView: UIView {
     func configure(viewModel: ProfileModels.HeaderViewModel) {
         usernameLabel.text = viewModel.username
         memberSinceLabel.text = viewModel.memberSinceText
-        if let imageName = viewModel.avatarImageName, let image = UIImage(named: imageName) {
-            avatarImageView.image = image
-        } else {
-            avatarImageView.image = UIImage(systemName: "person.fill")
-        }
+        avatarImageView.configure(url: viewModel.avatarURL)
     }
 
     // MARK: - Hit Testing

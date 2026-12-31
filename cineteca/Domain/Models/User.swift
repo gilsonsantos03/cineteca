@@ -6,7 +6,7 @@ struct User: Sendable {
     let bio: String
     let email: String
     let memberSince: Date
-    let avatarImageName: String?
+    let avatarURL: URL?
     let favoriteFilm: UserFavoriteFilm?
     let stats: UserStats
     let reviews: [UserReview]
@@ -49,7 +49,7 @@ extension User {
             bio: bio,
             email: email,
             memberSince: memberSince,
-            avatarImageName: avatarImageName,
+            avatarURL: avatarURL,
             favoriteFilm: favoriteFilm,
             stats: stats,
             reviews: reviews,

@@ -28,7 +28,7 @@ extension AccountPresenter: AccountPresentationLogic {
             profileCard: AccountModels.ProfileCardViewModel(
                 username: user.username,
                 email: user.email,
-                avatarImageName: user.avatarImageName
+                avatarURL: user.avatarURL
             ),
             profileSection: AccountModels.SectionViewModel(
                 title: Strings.AccountScene.Section.profile,

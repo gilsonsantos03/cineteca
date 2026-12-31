@@ -1,5 +1,6 @@
 import FirebaseAuth
 import FirebaseFirestore
+import FirebaseStorage
 import Foundation
 
 final class FirestoreUserRepository: UserRepositoryProtocol, @unchecked Sendable {
@@ -7,16 +8,21 @@ final class FirestoreUserRepository: UserRepositoryProtocol, @unchecked Sendable
     private static let usernameTakenErrorCode = 1
 
     private let firestore: Firestore
+    private let storage: Storage
     private let activityRepository: FirestoreMovieActivityRepository
     private let notificationRepository: ReleaseNotificationRepositoryProtocol
     private let cache = UserScopedCache<User>()
 
     init(
         firestore: Firestore = .firestore(),
+        storage: Storage = .storage(),
         activityRepository: FirestoreMovieActivityRepository,
         notificationRepository: ReleaseNotificationRepositoryProtocol
     ) {
         self.firestore = firestore
+        self.storage = storage
+        storage.maxUploadRetryTime = 30
+        storage.maxOperationRetryTime = 15
         self.activityRepository = activityRepository
         self.notificationRepository = notificationRepository
     }
@@ -121,12 +127,37 @@ final class FirestoreUserRepository: UserRepositoryProtocol, @unchecked Sendable
             data["favoriteFilmTitle"] = ""
             data["favoriteBackdropURL"] = NSNull()
         }
-        try await claimUsername(
-            username,
-            for: firestore.collection("users").document(firebaseUser.uid),
-            userID: firebaseUser.uid,
-            profileData: data
-        )
+
+        var uploadedAvatar: StorageReference?
+        switch update.avatar {
+        case .unchanged:
+            break
+        case let .replace(jpegData):
+            let avatar = try await uploadAvatar(jpegData, for: firebaseUser.uid)
+            uploadedAvatar = avatar.reference
+            data["avatarURL"] = avatar.url.absoluteString
+        case .remove:
+            data["avatarURL"] = NSNull()
+        }
+
+        do {
+            try await claimUsername(
+                username,
+                for: firestore.collection("users").document(firebaseUser.uid),
+                userID: firebaseUser.uid,
+                profileData: data
+            )
+        } catch let error as UserProfileError {
+            try? await uploadedAvatar?.delete()
+            throw error
+        }
+
+        switch update.avatar {
+        case .unchanged:
+            break
+        case .replace, .remove:
+            try? await deleteAvatars(for: firebaseUser.uid, except: uploadedAvatar)
+        }
         return try await fetchCurrentUser()
     }
 
@@ -145,6 +176,12 @@ final class FirestoreUserRepository: UserRepositoryProtocol, @unchecked Sendable
             userSnapshot.data()?["username"] as? String ?? ""
         )
         let username = normalizedUsername.isEmpty ? nil : normalizedUsername
+        if Self.url(userSnapshot.data()?["avatarURL"]) != nil {
+            try await deleteAvatars(for: userID)
+        } else {
+            try? await deleteAvatars(for: userID)
+        }
+
         let activityCollection = userDocument.collection("activities")
         while true {
             let activities = try await activityCollection.limit(to: 400).getDocuments()
@@ -163,6 +200,37 @@ final class FirestoreUserRepository: UserRepositoryProtocol, @unchecked Sendable
         try await batch.commit()
         cache.clear()
         await notificationRepository.deleteData(for: userID)
+    }
+
+    private func avatarFolder(for userID: String) -> StorageReference {
+        storage.reference().child("users/\(userID)/avatar")
+    }
+
+    private func uploadAvatar(
+        _ jpegData: Data,
+        for userID: String
+    ) async throws -> (reference: StorageReference, url: URL) {
+        let reference = avatarFolder(for: userID).child("\(UUID().uuidString).jpg")
+        let metadata = StorageMetadata()
+        metadata.contentType = "image/jpeg"
+        metadata.cacheControl = "private, max-age=31536000"
+
+        do {
+            _ = try await reference.putDataAsync(jpegData, metadata: metadata)
+            return (reference, try await reference.downloadURL())
+        } catch {
+            throw UserAvatarUploadError()
+        }
+    }
+
+    private func deleteAvatars(
+        for userID: String,
+        except currentAvatar: StorageReference? = nil
+    ) async throws {
+        let avatars = try await avatarFolder(for: userID).listAll().items
+        for avatar in avatars where avatar.fullPath != currentAvatar?.fullPath {
+            try await avatar.delete()
+        }
     }
 
     private func claimUsername(
@@ -261,7 +329,7 @@ final class FirestoreUserRepository: UserRepositoryProtocol, @unchecked Sendable
             bio: profile["bio"] as? String ?? "",
             email: profile["email"] as? String ?? firebaseUser.email ?? "",
             memberSince: date(profile["memberSince"]) ?? Date(),
-            avatarImageName: profile["avatarImageName"] as? String,
+            avatarURL: url(profile["avatarURL"]),
             favoriteFilm: favoriteFilm,
             stats: UserStats(
                 filmsCount: ratedActivities.count,
@@ -281,7 +349,7 @@ final class FirestoreUserRepository: UserRepositoryProtocol, @unchecked Sendable
             "bio": "",
             "email": user.email ?? "",
             "memberSince": Timestamp(date: Date()),
-            "avatarImageName": NSNull(),
+            "avatarURL": NSNull(),
             "favoriteMovieId": 0,
             "favoriteFilmTitle": "",
             "favoriteBackdropURL": NSNull()
@@ -295,7 +363,7 @@ final class FirestoreUserRepository: UserRepositoryProtocol, @unchecked Sendable
             bio: "",
             email: "",
             memberSince: Date(),
-            avatarImageName: nil,
+            avatarURL: nil,
             favoriteFilm: nil,
             stats: UserStats(filmsCount: 0, hoursWatched: 0, reviewsCount: 0),
             reviews: [],

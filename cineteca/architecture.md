@@ -98,6 +98,15 @@ The profile's favorite film is a separate `users/{uid}` field managed by
 dialog and persisted with the scene's Save action; it must not be inferred from
 `users/{uid}/activities/{movieId}.isFavorite`.
 
+The profile photo is part of the same `updateProfile` call, as a
+`UserAvatarUpdate` (`unchanged`, `replace` or `remove`). `FirestoreUserRepository`
+uploads the JPEG to `users/{uid}/avatar/{uuid}.jpg` in Firebase Storage before
+writing `users/{uid}.avatarURL`, and deletes the other files in that folder only
+after the write succeeds. Storage and Firestore are not atomic: a leftover file is
+removed by the next photo change or by account deletion. File names are unique,
+so a cached image never shows a previous photo. Presentation owns the pickers and
+the image downscaling, and never touches the Storage SDK.
+
 The editable username is stored normalized in `users/{uid}.username` and
 reserved in `usernames/{username}`. `FirestoreUserRepository` updates both
 documents in one transaction, and Firestore rules require the reservation to
@@ -379,7 +388,8 @@ statsView.configure(
 
 Put a view in `Presentation/UI/` only when **two or more scenes** compose it. One scene → `<Scene>/Subviews/`.
 
-The current shared presentation components include `ErrorStateView`, `ChipCell`
+The current shared presentation components include `ErrorStateView`,
+`AvatarImageView` (Profile, Account and Edit Profile), `ChipCell`
 (composed by Home and Search) and `ChipFilterView` (Home, MovieCatalog and Stats).
 `ChipFilterView` is generic: it receives option titles and a selected index and
 reports `didSelectOption(at:)`; each scene maps the index to its own meaning

@@ -81,7 +81,8 @@
 
 ### Frameworks Apple utilizados
 
-`UIKit`, `Foundation`, `FirebaseAuth` e `FirebaseFirestore` — sem SwiftUI,
+`UIKit`, `Foundation`, `PhotosUI`, `AVFoundation`, `FirebaseAuth`,
+`FirebaseFirestore` e `FirebaseStorage` — sem SwiftUI,
 Combine, Keychain ou UserDefaults.
 
 ### Baseline arquitetural
@@ -373,6 +374,12 @@ Firestore, separados por UID:
   O username é validado e reservado na mesma etapa; se a reserva falhar, a
   conta recém-criada e os dados temporários são removidos para que o usuário
   possa tentar novamente.
+- A foto de perfil é alterada no Edit Profile, pelo botão de câmera, que abre um menu nativo com “Tirar foto”, “Escolher da galeria” e, quando há foto, “Remover foto”. “Tirar foto” só aparece em aparelhos com câmera.
+- A câmera pede permissão no primeiro uso; se ela estiver negada, um aviso oferece abrir os Ajustes. A galeria usa o seletor do sistema e não pede acesso à biblioteca de fotos.
+- A foto escolhida aparece imediatamente no Edit Profile, mas só é enviada ou removida ao tocar em “Salvar alterações”; cancelar ou voltar descarta a escolha. Se o envio falhar, nada do perfil é salvo e um aviso permite tentar de novo.
+- Enquanto o Edit Profile salva, o botão “Salvar alterações” mostra um indicador de carregamento e os campos e demais ações do formulário ficam bloqueados até a resposta do servidor.
+- A foto é convertida para JPEG com até 512 px no maior lado e sem os metadados originais, como a localização. Ela aparece no Perfil, em Conta e no Edit Profile; sem foto, o ícone padrão é exibido.
+- Trocar ou remover a foto apaga os arquivos anteriores do Firebase Storage, e excluir a conta apaga todas as fotos do usuário. Se a limpeza após uma troca falhar, ela é refeita na próxima alteração de foto ou na exclusão da conta.
 - O filme favorito do perfil é definido no Edit Profile, usando a busca em um diálogo, e só é persistido quando o usuário toca em “Salvar alterações”, independentemente do favorito de uma atividade de filme.
 - Com um filme favorito definido, o card no Perfil é clicável e navega para Movie Details. Sem filme, o card não é clicável e orienta o usuário a tocar no lápis para escolher um em Edit Profile.
 - Edit Profile abre preenchido com o perfil em cache, sem loading e sem nova busca; o loading e a busca só ocorrem quando não há cache. Diferentemente das telas de leitura, ele não atualiza em segundo plano, para não sobrescrever o que o usuário está digitando. Por isso, uma alteração feita em outro aparelho pode não aparecer se o Perfil ainda não tiver sido atualizado.
@@ -386,7 +393,7 @@ Firestore, separados por UID:
 - Curtir, watchlist e avaliação só mudam na tela depois que o servidor confirma. Cada gravação faz uma única ida ao servidor, e o resultado é lido da cópia local do Firestore; o servidor só é consultado quando essa cópia não existe. A review aberta em Avaliar e a exigência de nota para curtir também usam essa cópia, atualizada ao abrir Movie Details, então uma mudança feita em outro aparelho com a tela já aberta só aparece ao reabri-la.
 - Na avaliação, cada mudança de nota responde com uma vibração curta de seleção.
 - O campo de busca mostra um botão para limpar o texto durante a edição. Tocar fora do campo, rolar os resultados ou abrir os filtros fecha o teclado.
-- O app responde com vibração quando uma ação é concluída: leve ao curtir, alterar a watchlist ou remover de Listas, de sucesso ao salvar uma avaliação e de erro quando uma dessas ações falha. A vibração segue os ajustes do iOS e não ocorre em aparelhos sem suporte.
+- O app responde com vibração quando uma ação é concluída: leve ao curtir, alterar a watchlist ou remover de Listas, de sucesso ao salvar uma avaliação ou o perfil e de erro quando uma dessas ações falha. A vibração segue os ajustes do iOS e não ocorre em aparelhos sem suporte.
 - Botões de ícone pequenos, como voltar, fechar, editar e lixeira, têm área de toque de até 44x44 pt, maior que o desenho visível.
 - Quando não há reviews, o Perfil exibe um estado vazio na seção de reviews e “Minhas reviews” exibe um estado vazio próprio; no Perfil, “Ver tudo” fica oculto.
 - O Perfil exibe o indicador de carregamento apenas na primeira carga da sessão. Nas visitas seguintes, mostra imediatamente o último perfil carregado e o atualiza em segundo plano; se essa atualização falhar, o conteúdo anterior é mantido. Esse cache fica em memória no repositório de usuário, associado ao UID: só é usado enquanto a mesma conta estiver logada, nunca é mostrado para outra conta, e excluir a conta o apaga. Ele não persiste entre aberturas do app.
@@ -436,6 +443,10 @@ Firestore, separados por UID:
 - Durante login, cadastro ou recuperação de senha, os controles são
   desabilitados e o botão principal exibe um indicador de carregamento até o
   Firebase responder.
+- As regras em `storage.rules` permitem que cada usuário leia, crie e apague
+  somente as próprias fotos, em JPEG de até 1 MB. A URL de download gravada no
+  perfil contém um token: quem tiver a URL completa consegue abrir a foto. O
+  Storage precisa estar ativado no projeto Firebase e as regras publicadas.
 - As regras em `firestore.rules` permitem acesso somente ao próprio UID; o
   `firebase.json` também configura Auth e Firestore Emulator para testes locais.
 
@@ -513,10 +524,13 @@ Firebase Authentication identifica o usuário. O Firestore mantém:
 
 | Caminho | Conteúdo |
 |---|---|
-| `users/{uid}` | Username, perfil, preferências de perfil e dados básicos da conta |
+| `users/{uid}` | Username, perfil, URL da foto (`avatarURL`), preferências de perfil e dados básicos da conta |
 | `users/{uid}/activities/{movieId}` | Metadados do filme, nota, review, favorito e watchlist |
 | `usernames/{username}` | Reserva única do username e UID proprietário |
 | `movieRecommendationRateLimits/{sha256(uid)}` | Por janela de 24h, recomendações entregues (máx. 10) e tentativas (máx. 30) |
+
+O Firebase Storage mantém a foto de perfil em
+`users/{uid}/avatar/{uuid}.jpg`.
 
 `FirestoreUserRepository`, `FirestoreMovieActivityRepository` e
 `FirestoreStatsRepository` escondem o SDK atrás dos contratos de domínio. Não

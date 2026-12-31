@@ -21,12 +21,9 @@ final class AccountProfileCardView: UIView {
         return view
     }()
 
-    private lazy var avatarImageView: UIImageView = {
-        let imageView = UIImageView()
-        imageView.contentMode = .scaleAspectFill
-        imageView.clipsToBounds = true
+    private lazy var avatarImageView: AvatarImageView = {
+        let imageView = AvatarImageView(frame: .zero)
         imageView.backgroundColor = .appBackground
-        imageView.tintColor = .textSecondary
         return imageView
     }()
 
@@ -117,10 +114,6 @@ final class AccountProfileCardView: UIView {
     func configure(viewModel: AccountModels.ProfileCardViewModel) {
         usernameLabel.text = viewModel.username
         emailLabel.text = viewModel.email
-        if let imageName = viewModel.avatarImageName, let image = UIImage(named: imageName) {
-            avatarImageView.image = image
-        } else {
-            avatarImageView.image = UIImage(systemName: "person.fill")
-        }
+        avatarImageView.configure(url: viewModel.avatarURL)
     }
 }

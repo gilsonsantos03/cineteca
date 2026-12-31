@@ -512,6 +512,19 @@ enum Strings {
         static var saveChanges: String { Localization.string("EditProfileScene.SaveChanges") }
         static var cancel: String { Localization.string("EditProfileScene.Cancel") }
 
+        enum Photo {
+            static var change: String { Localization.string("EditProfileScene.Photo.Change") }
+            static var take: String { Localization.string("EditProfileScene.Photo.Take") }
+            static var choose: String { Localization.string("EditProfileScene.Photo.Choose") }
+            static var remove: String { Localization.string("EditProfileScene.Photo.Remove") }
+            static var openSettings: String { Localization.string("EditProfileScene.Photo.OpenSettings") }
+            static var cameraDeniedTitle: String { Localization.string("EditProfileScene.Photo.CameraDenied.Title") }
+            static var cameraDeniedMessage: String { Localization.string("EditProfileScene.Photo.CameraDenied.Message") }
+            static var loadErrorTitle: String { Localization.string("EditProfileScene.Photo.LoadError.Title") }
+            static var loadErrorMessage: String { Localization.string("EditProfileScene.Photo.LoadError.Message") }
+            static var uploadErrorMessage: String { Localization.string("EditProfileScene.Photo.UploadError.Message") }
+        }
+
         enum FavoriteFilm {
             static var badge: String { Localization.string("EditProfileScene.FavoriteFilm.Badge") }
             static var change: String { Localization.string("EditProfileScene.FavoriteFilm.Change") }

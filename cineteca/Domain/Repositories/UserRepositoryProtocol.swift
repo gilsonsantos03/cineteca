@@ -5,7 +5,16 @@ struct UserProfileUpdate: Sendable {
     let displayName: String
     let bio: String
     let favoriteFilm: UserFavoriteFilm?
+    let avatar: UserAvatarUpdate
 }
+
+enum UserAvatarUpdate: Sendable {
+    case unchanged
+    case replace(jpegData: Data)
+    case remove
+}
+
+struct UserAvatarUploadError: Error {}
 
 enum UserProfileError: LocalizedError, Equatable {
     case invalidUsername

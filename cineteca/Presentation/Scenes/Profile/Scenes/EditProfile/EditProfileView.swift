@@ -8,7 +8,8 @@ protocol EditProfileViewDelegate: AnyObject {
         username: String,
         displayName: String,
         bio: String,
-        favoriteFilm: EditProfileModels.FavoriteFilmViewModel?
+        favoriteFilm: EditProfileModels.FavoriteFilmViewModel?,
+        photoChange: EditProfileModels.PhotoChange
     )
     func didTapChangePhoto()
     func didTapChangeFavoriteFilm()
@@ -19,6 +20,9 @@ final class EditProfileView: UIView {
     // MARK: - Properties
 
     weak var delegate: EditProfileViewDelegate?
+
+    var hasPhoto: Bool { contentView.hasPhoto }
+    var photoMenuSourceView: UIView { contentView.photoMenuSourceView }
 
     // MARK: - UI Components
 
@@ -97,6 +101,18 @@ final class EditProfileView: UIView {
     func setSaving(_ isSaving: Bool) {
         contentView.setSaving(isSaving)
     }
+
+    func setPhotoLoading(_ isLoading: Bool) {
+        contentView.setPhotoLoading(isLoading)
+    }
+
+    func setPhoto(jpegData: Data) {
+        contentView.setPhoto(jpegData: jpegData)
+    }
+
+    func removePhoto() {
+        contentView.removePhoto()
+    }
 }
 
 // MARK: - EditProfileContentViewDelegate
@@ -114,13 +130,15 @@ extension EditProfileView: EditProfileContentViewDelegate {
         username: String,
         displayName: String,
         bio: String,
-        favoriteFilm: EditProfileModels.FavoriteFilmViewModel?
+        favoriteFilm: EditProfileModels.FavoriteFilmViewModel?,
+        photoChange: EditProfileModels.PhotoChange
     ) {
         delegate?.didTapSave(
             username: username,
             displayName: displayName,
             bio: bio,
-            favoriteFilm: favoriteFilm
+            favoriteFilm: favoriteFilm,
+            photoChange: photoChange
         )
     }
 

@@ -223,6 +223,16 @@
 
 "EditProfileScene.Title" = "Edit Profile";
 "EditProfileScene.ChangePhotoHint" = "Tap the camera to change photo";
+"EditProfileScene.Photo.Change" = "Change profile photo";
+"EditProfileScene.Photo.Take" = "Take photo";
+"EditProfileScene.Photo.Choose" = "Choose from library";
+"EditProfileScene.Photo.Remove" = "Remove photo";
+"EditProfileScene.Photo.OpenSettings" = "Open Settings";
+"EditProfileScene.Photo.CameraDenied.Title" = "Camera access is off";
+"EditProfileScene.Photo.CameraDenied.Message" = "To take a photo, allow camera access in Settings.";
+"EditProfileScene.Photo.LoadError.Title" = "Unable to use this photo";
+"EditProfileScene.Photo.LoadError.Message" = "Try again or choose another photo.";
+"EditProfileScene.Photo.UploadError.Message" = "Your photo could not be uploaded. Check your connection and try again.";
 "EditProfileScene.SaveChanges" = "Save changes";
 "EditProfileScene.Cancel" = "Cancel";
 "EditProfileScene.FavoriteFilm.Badge" = "MY FAVORITE FILM";
@@ -233,7 +243,7 @@
 "EditProfileScene.Field.DisplayName" = "DISPLAY NAME";
 "EditProfileScene.Field.Bio" = "BIO";
 "EditProfileScene.Error.Title" = "Unable to save profile";
-"EditProfileScene.Error.Message" = "Check your username and try again.";
+"EditProfileScene.Error.Message" = "Check your connection and try again.";
 "EditProfileScene.Error.InvalidUsername" = "Use 3 to 20 letters, numbers, or underscores.";
 "EditProfileScene.Error.UsernameTaken" = "That username is already in use.";
 

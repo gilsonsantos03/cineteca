@@ -11,6 +11,8 @@ final class EditProfileAvatarView: UIView {
 
     weak var delegate: EditProfileAvatarViewDelegate?
 
+    var photoMenuSourceView: UIView { cameraButton }
+
     // MARK: - UI Components
 
     private lazy var avatarContainerView: UIView = {
@@ -22,14 +24,7 @@ final class EditProfileAvatarView: UIView {
         return view
     }()
 
-    private lazy var avatarImageView: UIImageView = {
-        let imageView = UIImageView()
-        imageView.contentMode = .scaleAspectFill
-        imageView.clipsToBounds = true
-        imageView.backgroundColor = .cardBackground
-        imageView.tintColor = .textSecondary
-        return imageView
-    }()
+    private lazy var avatarImageView = AvatarImageView(frame: .zero)
 
     private lazy var cameraButton: UIButton = {
         let button = MinimumHitAreaButton(type: .system)
@@ -38,8 +33,16 @@ final class EditProfileAvatarView: UIView {
         button.tintColor = .black
         button.backgroundColor = .accentYellow
         button.layer.cornerRadius = 16
+        button.accessibilityLabel = Strings.EditProfileScene.Photo.change
         button.addTarget(self, action: #selector(didTapChangePhoto), for: .touchUpInside)
         return button
+    }()
+
+    private lazy var loadingIndicator: UIActivityIndicatorView = {
+        let indicator = UIActivityIndicatorView(style: .medium)
+        indicator.color = .accentYellow
+        indicator.hidesWhenStopped = true
+        return indicator
     }()
 
     private lazy var hintLabel: UILabel = {
@@ -71,6 +74,7 @@ final class EditProfileAvatarView: UIView {
     private func setupSubviews() {
         addSubview(avatarContainerView)
         avatarContainerView.addSubview(avatarImageView)
+        avatarContainerView.addSubview(loadingIndicator)
         addSubview(cameraButton)
         addSubview(hintLabel)
     }
@@ -78,6 +82,7 @@ final class EditProfileAvatarView: UIView {
     private func setupConstraints() {
         constrainAvatarContainerView()
         constrainAvatarImageView()
+        constrainLoadingIndicator()
         constrainCameraButton()
         constrainHintLabel()
     }
@@ -94,6 +99,13 @@ final class EditProfileAvatarView: UIView {
     private func constrainAvatarImageView() {
         constrain(avatarImageView, avatarContainerView) { image, container in
             image.edges == container.edges
+        }
+    }
+
+    private func constrainLoadingIndicator() {
+        constrain(loadingIndicator, avatarContainerView) { indicator, container in
+            indicator.centerX == container.centerX
+            indicator.centerY == container.centerY
         }
     }
 
@@ -117,12 +129,25 @@ final class EditProfileAvatarView: UIView {
 
     // MARK: - Configure
 
-    func configure(avatarImageName: String?) {
-        if let imageName = avatarImageName, let image = UIImage(named: imageName) {
-            avatarImageView.image = image
-        } else {
-            avatarImageView.image = UIImage(systemName: "person.fill")
+    func configure(avatarURL: URL?) {
+        avatarImageView.configure(url: avatarURL)
+    }
+
+    func configure(photo: UIImage?) {
+        avatarImageView.configure(image: photo)
+    }
+
+    func setLoading(_ isLoading: Bool) {
+        avatarImageView.alpha = isLoading ? 0.4 : 1
+        guard isLoading else {
+            loadingIndicator.stopAnimating()
+            return
         }
+        loadingIndicator.startAnimating()
+    }
+
+    func setChangePhotoEnabled(_ isEnabled: Bool) {
+        cameraButton.isEnabled = isEnabled
     }
 
     // MARK: - Actions

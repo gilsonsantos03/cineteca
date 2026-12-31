@@ -45,7 +45,7 @@ extension UserEntity {
             bio: bio ?? "",
             email: email ?? "",
             memberSince: memberSince,
-            avatarImageName: avatarImageName,
+            avatarURL: nil,
             favoriteFilm: favoriteFilm,
             stats: UserStats(
                 filmsCount: Int(filmsCount),

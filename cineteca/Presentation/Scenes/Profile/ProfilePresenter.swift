@@ -50,7 +50,7 @@ extension ProfilePresenter: ProfilePresentationLogic {
             header: ProfileModels.HeaderViewModel(
                 username: user.displayName.isEmpty ? user.username : user.displayName,
                 memberSinceText: memberSinceText,
-                avatarImageName: user.avatarImageName
+                avatarURL: user.avatarURL
             ),
             favoriteFilm: favoriteFilm,
             stats: ProfileModels.StatsViewModel(

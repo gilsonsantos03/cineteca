@@ -52,10 +52,13 @@ extension EditProfileInteractor: EditProfileBusinessLogic {
                                 title: $0.title,
                                 backdropURL: $0.backdropURL
                             )
-                        }
+                        },
+                        avatar: makeAvatarUpdate(from: request.photoChange)
                     )
                 )
                 response = .success
+            } catch is UserAvatarUploadError {
+                response = .photoError
             } catch let error as UserProfileError {
                 response = .error(error)
             } catch {
@@ -67,4 +70,14 @@ extension EditProfileInteractor: EditProfileBusinessLogic {
         }
     }
 
+    private func makeAvatarUpdate(from photoChange: EditProfileModels.PhotoChange) -> UserAvatarUpdate {
+        switch photoChange {
+        case .unchanged:
+            return .unchanged
+        case let .selected(jpegData):
+            return .replace(jpegData: jpegData)
+        case .removed:
+            return .remove
+        }
+    }
 }

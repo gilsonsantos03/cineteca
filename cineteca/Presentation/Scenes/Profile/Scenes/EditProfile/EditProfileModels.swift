@@ -18,7 +18,7 @@ enum EditProfileModels {
                 let displayName: String
                 let bio: String
                 let favoriteFilm: FavoriteFilmViewModel?
-                let avatarImageName: String?
+                let avatarURL: URL?
             }
         }
     }
@@ -29,17 +29,26 @@ enum EditProfileModels {
             let displayName: String
             let bio: String
             let favoriteFilm: FavoriteFilmViewModel?
+            let photoChange: PhotoChange
         }
 
         enum Response {
             case success
+            case photoError
             case error(UserProfileError?)
         }
 
         enum ViewModel {
             case success
+            case photoError
             case error(UserProfileError?)
         }
+    }
+
+    enum PhotoChange: Equatable {
+        case unchanged
+        case selected(jpegData: Data)
+        case removed
     }
 
     struct FavoriteFilmViewModel: Equatable {

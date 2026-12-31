@@ -30,7 +30,7 @@ enum AccountModels {
     struct ProfileCardViewModel {
         let username: String
         let email: String
-        let avatarImageName: String?
+        let avatarURL: URL?
     }
 
     struct SectionViewModel {

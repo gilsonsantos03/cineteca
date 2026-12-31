@@ -26,7 +26,7 @@ enum ProfileModels {
     struct HeaderViewModel {
         let username: String
         let memberSinceText: String
-        let avatarImageName: String?
+        let avatarURL: URL?
     }
 
     struct FavoriteFilmViewModel {

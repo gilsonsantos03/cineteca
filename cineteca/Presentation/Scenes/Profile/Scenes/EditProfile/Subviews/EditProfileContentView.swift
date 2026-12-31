@@ -8,7 +8,8 @@ protocol EditProfileContentViewDelegate: AnyObject {
         username: String,
         displayName: String,
         bio: String,
-        favoriteFilm: EditProfileModels.FavoriteFilmViewModel?
+        favoriteFilm: EditProfileModels.FavoriteFilmViewModel?,
+        photoChange: EditProfileModels.PhotoChange
     )
     func didTapChangePhoto()
     func didTapChangeFavoriteFilm()
@@ -19,6 +20,19 @@ final class EditProfileContentView: UIView {
     // MARK: - Properties
 
     weak var delegate: EditProfileContentViewDelegate?
+
+    var photoMenuSourceView: UIView { avatarView.photoMenuSourceView }
+
+    var hasPhoto: Bool {
+        switch photoChange {
+        case .unchanged:
+            return savedAvatarURL != nil
+        case .selected:
+            return true
+        case .removed:
+            return false
+        }
+    }
 
     // MARK: - UI Components
 
@@ -64,8 +78,16 @@ final class EditProfileContentView: UIView {
         button.titleLabel?.font = .systemFont(ofSize: 16, weight: .semibold)
         button.backgroundColor = .accentYellow
         button.layer.cornerRadius = 22
+        button.accessibilityLabel = Strings.EditProfileScene.saveChanges
         button.addTarget(self, action: #selector(didTapSave), for: .touchUpInside)
         return button
+    }()
+
+    private lazy var savingIndicator: UIActivityIndicatorView = {
+        let indicator = UIActivityIndicatorView(style: .medium)
+        indicator.color = .black
+        indicator.hidesWhenStopped = true
+        return indicator
     }()
 
     private lazy var cancelButton: UIButton = {
@@ -84,7 +106,11 @@ final class EditProfileContentView: UIView {
     private var savedBio = ""
     private var savedFavoriteFilm: EditProfileModels.FavoriteFilmViewModel?
     private var selectedFavoriteFilm: EditProfileModels.FavoriteFilmViewModel?
-    private var isSaveEnabled = false
+    private var savedAvatarURL: URL?
+    private var photoChange = EditProfileModels.PhotoChange.unchanged
+    private var hasChanges = false
+    private var isSaving = false
+    private var isPhotoLoading = false
 
     // MARK: - Initialization
 
@@ -125,12 +151,14 @@ final class EditProfileContentView: UIView {
         contentStack.addArrangedSubview(makeFieldsContainer())
         contentStack.addArrangedSubview(makeButtonsContainer())
         contentStack.addArrangedSubview(makeSpacer(height: 24))
+        saveButton.addSubview(savingIndicator)
     }
 
     private func setupConstraints() {
         constrainHeaderView()
         constrainScrollView()
         constrainContentStack()
+        constrainSavingIndicator()
     }
 
     private func constrainHeaderView() {
@@ -160,6 +188,13 @@ final class EditProfileContentView: UIView {
         }
     }
 
+    private func constrainSavingIndicator() {
+        constrain(savingIndicator, saveButton) { indicator, button in
+            indicator.centerX == button.centerX
+            indicator.centerY == button.centerY
+        }
+    }
+
     // MARK: - Configure
 
     func configure(content: EditProfileModels.FetchProfile.ViewModel.Content) {
@@ -168,18 +203,44 @@ final class EditProfileContentView: UIView {
         savedBio = content.bio
         savedFavoriteFilm = content.favoriteFilm
         selectedFavoriteFilm = content.favoriteFilm
-        avatarView.configure(avatarImageName: content.avatarImageName)
+        savedAvatarURL = content.avatarURL
+        photoChange = .unchanged
+        avatarView.configure(avatarURL: content.avatarURL)
         favoriteFilmView.configure(viewModel: content.favoriteFilm)
         usernameField.configure(text: content.username)
         displayNameField.configure(text: content.displayName)
         bioField.configure(text: content.bio)
-        updateSaveButton(isEnabled: false)
+        hasChanges = false
+        updateControls()
     }
 
     func setSaving(_ isSaving: Bool) {
-        saveButton.isEnabled = !isSaving && isSaveEnabled
-        cancelButton.isEnabled = !isSaving
-        saveButton.alpha = isSaving ? 0.6 : (isSaveEnabled ? 1 : 0.6)
+        self.isSaving = isSaving
+        saveButton.setTitle(isSaving ? nil : Strings.EditProfileScene.saveChanges, for: .normal)
+        if isSaving {
+            savingIndicator.startAnimating()
+        } else {
+            savingIndicator.stopAnimating()
+        }
+        updateControls()
+    }
+
+    func setPhotoLoading(_ isLoading: Bool) {
+        isPhotoLoading = isLoading
+        avatarView.setLoading(isLoading)
+        updateControls()
+    }
+
+    func setPhoto(jpegData: Data) {
+        photoChange = .selected(jpegData: jpegData)
+        avatarView.configure(photo: UIImage(data: jpegData))
+        evaluateChanges()
+    }
+
+    func removePhoto() {
+        photoChange = savedAvatarURL == nil ? .unchanged : .removed
+        avatarView.configure(photo: nil)
+        evaluateChanges()
     }
 
     // MARK: - Actions
@@ -190,7 +251,8 @@ final class EditProfileContentView: UIView {
             username: usernameField.currentText(),
             displayName: displayNameField.currentText(),
             bio: bioField.currentText(),
-            favoriteFilm: selectedFavoriteFilm
+            favoriteFilm: selectedFavoriteFilm,
+            photoChange: photoChange
         )
     }
 
@@ -237,11 +299,12 @@ final class EditProfileContentView: UIView {
         let savedUsername = savedUsername.trimmingCharacters(in: .whitespacesAndNewlines)
         let savedDisplayName = savedDisplayName.trimmingCharacters(in: .whitespacesAndNewlines)
         let savedBio = savedBio.trimmingCharacters(in: .whitespacesAndNewlines)
-        let hasChanges = username != savedUsername
+        hasChanges = username != savedUsername
             || displayName != savedDisplayName
             || bio != savedBio
             || selectedFavoriteFilm != savedFavoriteFilm
-        updateSaveButton(isEnabled: hasChanges)
+            || photoChange != .unchanged
+        updateControls()
     }
 
     func setFavoriteFilm(_ favoriteFilm: EditProfileModels.FavoriteFilmViewModel) {
@@ -250,10 +313,13 @@ final class EditProfileContentView: UIView {
         evaluateChanges()
     }
 
-    private func updateSaveButton(isEnabled: Bool) {
-        isSaveEnabled = isEnabled
-        saveButton.isEnabled = isEnabled
-        saveButton.alpha = isEnabled ? 1 : 0.6
+    private func updateControls() {
+        let isSaveEnabled = hasChanges && !isSaving && !isPhotoLoading
+        saveButton.isEnabled = isSaveEnabled
+        saveButton.alpha = isSaveEnabled || isSaving ? 1 : 0.6
+        contentStack.isUserInteractionEnabled = !isSaving
+        cancelButton.isEnabled = !isSaving
+        avatarView.setChangePhotoEnabled(!isSaving && !isPhotoLoading)
     }
 }
 
